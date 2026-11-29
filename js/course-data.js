@@ -307,7 +307,7 @@ const MODULES = [
             {
                 title: 'שבוע 2',
                 days: [
-                    { title: 'לזהות את הלקוחות העקשנים והרדוקים', seq: 'יום 1', videoId: 'iHCMZU2zJ2A' },
+                    { title: 'לזהות את הלקוחות העקשנים והרדוקים', seq: 'יום 1', videoId: 'tqmR4Iv1zJY', origVideoId: 'iHCMZU2zJ2A' },
                     { title: 'לזהות את החלק שרוצה להצליח', seq: 'יום 2', videoId: 'i0dwyo9eQy8' },
                     { title: 'לזהות את הפרמטר הלא מדויק בלקוח', seq: 'יום 3', videoId: 'p0e6e2AUyuU' },
                     { title: 'למפות את ההשלכות של שינוי אמונה', seq: 'יום 4', videoId: 'lXUYBzs0Q3w' },
