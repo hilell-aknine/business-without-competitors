@@ -301,7 +301,7 @@ const MODULES = [
                     { title: 'לבנות חווייה שיוצרת מעבר טבעי של אמונות', seq: 'יום 2', videoId: 'ssTEN8tXRWU', origVideoId: 'DFfhc3xWzNk' },
                     { title: 'לעצב חווייה שמכבדת את שני הקולות', seq: 'יום 3', videoId: 'rvnoKPzUABk', origVideoId: '-rb6xNj06pk' },
                     { title: 'לסדר את הידע ולהנגיש אותו בלי הצפה', seq: 'יום 4', videoId: 'YZ_GJTq3Qc0', origVideoId: '72-A93-KVSE' },
-                    { title: 'לבנות חווייה משנה זהות לקוח', seq: 'יום 5', videoId: '1RDdiaTmvUg' }
+                    { title: 'לבנות חווייה משנה זהות לקוח', seq: 'יום 5', videoId: 'XUVo8jrDx7Y', origVideoId: '1RDdiaTmvUg' }
                 ]
             },
             {
