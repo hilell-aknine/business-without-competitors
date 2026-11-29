@@ -32,7 +32,7 @@
      קבועים
      ================================================================ */
 
-  var TABS = ['about', 'transcript', 'ai', 'resources', 'practice', 'quiz', 'notes'];
+  var TABS = ['about', 'transcript', 'ai', 'case', 'resources', 'practice', 'quiz', 'notes'];
   var DEFAULT_TAB = 'about';
   var LAST_TAB_KEY = 'bwc_lesson_tab_last';
 
@@ -215,6 +215,11 @@
     if (window.LessonTranscript) window.LessonTranscript.render(panes.transcript, opts.getLessonKey());
   }
 
+  /* טאב מקרה הבוחן (2026-11-29): נבנה ב-js/case-study.js. */
+  function renderCase() {
+    if (window.LessonCaseStudy) window.LessonCaseStudy.render(panes['case'], opts.getLessonKey());
+  }
+
   /** מסמן הטמעה כלא-עדכנית. הטעינה בפועל תקרה רק כשנכנסים לטאב. */
   function invalidateEmbeds() {
     Object.keys(embeds).forEach(function (k) {
@@ -272,6 +277,7 @@
 
     if (embeds[name]) mountEmbed(embeds[name]);
     if (name === 'transcript') renderTranscript();
+    if (name === 'case') renderCase();
 
     /* מביאים את הרצועה לראש המסך. בלי זה, בטלפון, סרגל "בדוק תשובה"
        של התרגול (position:fixed בתחתית המסגרת) יכול לנחות מתחת לקצה
@@ -397,6 +403,7 @@
         /* נשארנו על התמלול → מחליפים לתמלול של השיעור החדש.
            (במעבר טאב activate() כבר רינדר — לא מושכים פעמיים.) */
         if (active === 'transcript') renderTranscript();
+        if (active === 'case') renderCase();
       }
       invalidateEmbeds();
     },

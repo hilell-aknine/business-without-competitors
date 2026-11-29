@@ -18,6 +18,8 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY ||
 export const CAPS = {
   sandbox: Number(process.env.SANDBOX_DAILY_CAP) || 40,
   transcribe: Number(process.env.TRANSCRIBE_DAILY_CAP) || 20,
+  // 2026-11-29, case study: each 'find' runs up to 4 web searches. Feedback counts too.
+  casestudy: Number(process.env.CASESTUDY_DAILY_CAP) || 15,
   // Practice game, levels 2-3 (api/game-coach.js, migration 016).
   game_judge: Number(process.env.GAME_JUDGE_DAILY_CAP) || 30,
   game_hint: Number(process.env.GAME_HINT_DAILY_CAP) || 3,
@@ -25,7 +27,7 @@ export const CAPS = {
 
 // The game kinds are counted by their own RPC (016), so the game does not
 // depend on which of 014 / 016 was run last. Same table, same rules.
-const RPC = { game_judge: 'game_consume', game_hint: 'game_consume' };
+const RPC = { game_judge: 'game_consume', game_hint: 'game_consume', casestudy: 'casestudy_consume' };
 
 const memory = new Map(); // `${day}|${userId}|${kind}` -> count
 
