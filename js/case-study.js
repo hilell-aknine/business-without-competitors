@@ -113,7 +113,7 @@
   function renderLoading(pane) {
     pane.innerHTML = '<div class="cs__loading" role="status">' +
       '<i class="fa-solid fa-circle-notch" aria-hidden="true"></i>' +
-      '<span>מחפש מקרה אמיתי שמתאים לשיעור… זה לוקח בערך חצי דקה</span></div>';
+      '<span>מחפש וקורא מקורות כדי למצוא מקרה אמיתי שמתאים לשיעור… זה לוקח בערך דקה</span></div>';
   }
 
   function renderCase(pane, entry) {

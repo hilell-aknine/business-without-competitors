@@ -23,8 +23,8 @@
 // than shown as fact.
 //
 // Auth: Supabase JWT. Guard: origin allowlist + 12 req/min/IP. Quota: a daily
-// per-learner cap ('casestudy', CASESTUDY_DAILY_CAP, default 10) because each
-// 'find' runs up to 4 web searches on Hillel's key.
+// per-learner cap ('casestudy', CASESTUDY_DAILY_CAP, default 15) because each
+// 'find' runs up to 5 web searches on Opus 5.5 on Hillel's key (~$0.20-0.35).
 
 import { passesGuard, requireAuth } from './_lib/guard.js';
 import { consume, CAPS } from './_lib/quota.js';
@@ -32,10 +32,14 @@ import { loadKb } from './_lib/kb.js';
 import { callAI } from './_lib/providers.js';
 
 const ANTHROPIC_KEY = process.env.ANTHROPIC_API_KEY || '';
-const MODEL = process.env.CASESTUDY_MODEL || 'claude-haiku-4-5';
-const MAX_SEARCHES = 4;
+// 2026-11-29, Hillel: quality over cost -> Opus 5.5 (the current Opus) with
+// adaptive thinking. Thinking can't be disabled on it; depth is set by effort.
+const MODEL = process.env.CASESTUDY_MODEL || 'claude-opus-5-5';
+const EFFORT = process.env.CASESTUDY_EFFORT || 'high';
+const MAX_SEARCHES = 5;
 const LESSON_CHARS = 16000;       // transcript sample sent to the model
-const FIND_TIMEOUT_MS = 80000;    // vercel.json gives the function 90s
+const FIND_TIMEOUT_MS = 170000;   // vercel.json maxDuration is 180s (was 90; raised for this search)
+const MAX_CONTINUES = 2;          // pause_turn continuations of a long search turn
 const MAX_EXCLUDE = 8;
 const MAX_ANSWER_CHARS = 6000;
 
@@ -98,35 +102,57 @@ async function searchCase(lessonTitle, transcript, exclude) {
     transcript,
   ].filter(Boolean).join('\n');
 
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), FIND_TIMEOUT_MS);
-  let res;
-  try {
-    res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      signal: ctl.signal,
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': ANTHROPIC_KEY,
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        max_tokens: 3000,
-        system: findSystem(),
-        messages: [{ role: 'user', content: user }],
-        tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: MAX_SEARCHES }],
-      }),
-    });
-  } finally {
-    clearTimeout(timer);
+  const deadline = Date.now() + FIND_TIMEOUT_MS;
+  const messages = [{ role: 'user', content: user }];
+  const blocks = [];
+  let data = null;
+  // A server-tool turn can come back as pause_turn: send the assistant content
+  // back unchanged and the API resumes where it stopped.
+  for (let round = 0; round <= MAX_CONTINUES; round++) {
+    const left = deadline - Date.now();
+    if (left < 15000) break;
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), left);
+    let res;
+    try {
+      res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        signal: ctl.signal,
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': ANTHROPIC_KEY,
+          'anthropic-version': '2023-06-01',
+          // If a safety classifier declines, the API retries on a fallback model.
+          'anthropic-beta': 'server-side-fallback-2026-07-01',
+        },
+        body: JSON.stringify({
+          model: MODEL,
+          max_tokens: 16000,
+          output_config: { effort: EFFORT },
+          fallbacks: 'default',
+          system: findSystem(),
+          messages,
+          tools: [{ type: 'web_search_20260209', name: 'web_search', max_uses: MAX_SEARCHES }],
+        }),
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!res.ok) {
+      console.error(`[case-study] anthropic ${res.status}: ${(await res.text()).slice(0, 300)}`);
+      return null;
+    }
+    data = await res.json();
+    const content = Array.isArray(data?.content) ? data.content : [];
+    blocks.push(...content);
+    if (data.stop_reason === 'refusal') {
+      console.error('[case-study] refusal', JSON.stringify(data.stop_details || {}));
+      return null;
+    }
+    if (data.stop_reason !== 'pause_turn') break;
+    messages.push({ role: 'assistant', content });
   }
-  if (!res.ok) {
-    console.error(`[case-study] anthropic ${res.status}: ${(await res.text()).slice(0, 300)}`);
-    return null;
-  }
-  const data = await res.json();
-  const blocks = Array.isArray(data?.content) ? data.content : [];
+  if (!data) return null;
   const seen = new Set();
   for (const b of blocks) {
     if (b.type === 'web_search_tool_result' && Array.isArray(b.content)) {
@@ -137,7 +163,7 @@ async function searchCase(lessonTitle, transcript, exclude) {
     }
   }
   const text = blocks.filter(b => b.type === 'text').map(b => b.text).join('');
-  console.log(`[case-study] model=${MODEL} searches=${data?.usage?.server_tool_use?.web_search_requests ?? '?'} in=${data?.usage?.input_tokens} out=${data?.usage?.output_tokens} urls=${seen.size}`);
+  console.log(`[case-study] model=${data?.model || MODEL} effort=${EFFORT} stop=${data?.stop_reason} searches=${data?.usage?.server_tool_use?.web_search_requests ?? '?'} in=${data?.usage?.input_tokens} out=${data?.usage?.output_tokens} urls=${seen.size}`);
   return { text, seen };
 }
 
@@ -219,7 +245,7 @@ async function doFeedback(res, lessonKey, lesson, body) {
     'קטע מתמלול השיעור:',
     sampleTranscript(lesson.text, 9000),
   ].filter(Boolean).join('\n');
-  const result = await callAI(system, answer, { maxTokens: 900 });
+  const result = await callAI(system, answer, { model: MODEL, maxTokens: 4000, budgetMs: 80000 });
   if (!result || !result.text) {
     res.status(503).json({ ok: false, reason: 'all_providers_failed' });
     return;
