@@ -309,7 +309,7 @@ const MODULES = [
                 days: [
                     { title: 'לזהות את הלקוחות העקשנים והרדוקים', seq: 'יום 1', videoId: 'tqmR4Iv1zJY', origVideoId: 'iHCMZU2zJ2A' },
                     { title: 'לזהות את החלק שרוצה להצליח', seq: 'יום 2', videoId: '4HaX3cLs0pY', origVideoId: 'i0dwyo9eQy8' },
-                    { title: 'לזהות את הפרמטר הלא מדויק בלקוח', seq: 'יום 3', videoId: 'p0e6e2AUyuU' },
+                    { title: 'לזהות את הפרמטר הלא מדויק בלקוח', seq: 'יום 3', videoId: 'ih0K7Te00aY', origVideoId: 'p0e6e2AUyuU' },
                     { title: 'למפות את ההשלכות של שינוי אמונה', seq: 'יום 4', videoId: 'lXUYBzs0Q3w' },
                     { title: 'לנסח שאלות שמפצחות אמונות קיימות', seq: 'יום 5', videoId: '3oxYZo4TM9M' }
                 ]
@@ -450,7 +450,7 @@ const TRACKS = [
             { key: 'm4-0-2', mi: 4, wi: 0, di: 2, videoId: '_XpNiXeOg3Y', origVideoId: 'DO_YqMtyvWY', title: 'שיח מנהיגות בפתח הפיצוח האטומי', context: 'מודול 5 · שבוע 1' },
             { key: 'm4-2-2', mi: 4, wi: 2, di: 2, videoId: 'mGDhy22jnX4', origVideoId: 'S5K4bFR4-LI', title: 'קולות הזהב — אמפתיה עם החלק שמתנגד', context: 'מודול 5 · שבוע 3' },
             { key: 'm5-0-2', mi: 5, wi: 0, di: 2, videoId: 'rvnoKPzUABk', origVideoId: '-rb6xNj06pk', title: 'להיכנס לנעליים של משפיען', context: 'מודול 6 · שבוע 1' },
-            { key: 'm5-1-2', mi: 5, wi: 1, di: 2, videoId: 'p0e6e2AUyuU', title: 'רגע לפני כתיבת מסע הלקוח', context: 'מודול 6 · שבוע 2' },
+            { key: 'm5-1-2', mi: 5, wi: 1, di: 2, videoId: 'ih0K7Te00aY', origVideoId: 'p0e6e2AUyuU', title: 'רגע לפני כתיבת מסע הלקוח', context: 'מודול 6 · שבוע 2' },
             { key: 'm5-2-2', mi: 5, wi: 2, di: 2, videoId: 'krW4Nmi3mjY', title: 'הכלי לניתוח מודעות', context: 'מודול 6 · שבוע 3' },
             { key: 'm6-0-2', mi: 6, wi: 0, di: 2, videoId: 'JF6T2reo99w', title: 'שיח מנהיגות בחודש ההמראה', context: 'מודול 7 · שבוע 1' },
             { key: 'm7-0-2', mi: 7, wi: 0, di: 2, videoId: 'ywomR2G4UF8', title: 'ההתנגדויות שלנו לאופטימיזציה', context: 'מודול 8 · שבוע 1' },
