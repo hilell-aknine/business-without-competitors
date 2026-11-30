@@ -319,7 +319,7 @@ const MODULES = [
                 days: [
                     { title: 'להפוך שיח מנהיגות לתוכן שיווקי', seq: 'יום 1', videoId: 'i2_RkVPNhrs', origVideoId: 'rxncW0-72Vo' },
                     { title: 'לכתוב הוק שמפתח לופ חייב לסגור', seq: 'יום 2', videoId: 'j7t0A8squKE', origVideoId: 'c8EZrhI0A1k' },
-                    { title: 'לבדוק אם הטקסט משקף את כל החלקים', seq: 'יום 3', videoId: 'krW4Nmi3mjY' },
+                    { title: 'לבדוק אם הטקסט משקף את כל החלקים', seq: 'יום 3', videoId: 'YUfpe3SAm48', origVideoId: 'krW4Nmi3mjY' },
                     { title: 'לתכנן תוכן שמסווה שינוי אמונה', seq: 'יום 4', videoId: 'VujmXNeg-7Y' },
                     { title: 'יום 5 - משימת הטמעה', videoId: 'Y1yaJD6B2bw' }
                 ]
@@ -451,7 +451,7 @@ const TRACKS = [
             { key: 'm4-2-2', mi: 4, wi: 2, di: 2, videoId: 'mGDhy22jnX4', origVideoId: 'S5K4bFR4-LI', title: 'קולות הזהב — אמפתיה עם החלק שמתנגד', context: 'מודול 5 · שבוע 3' },
             { key: 'm5-0-2', mi: 5, wi: 0, di: 2, videoId: 'rvnoKPzUABk', origVideoId: '-rb6xNj06pk', title: 'להיכנס לנעליים של משפיען', context: 'מודול 6 · שבוע 1' },
             { key: 'm5-1-2', mi: 5, wi: 1, di: 2, videoId: 'ih0K7Te00aY', origVideoId: 'p0e6e2AUyuU', title: 'רגע לפני כתיבת מסע הלקוח', context: 'מודול 6 · שבוע 2' },
-            { key: 'm5-2-2', mi: 5, wi: 2, di: 2, videoId: 'krW4Nmi3mjY', title: 'הכלי לניתוח מודעות', context: 'מודול 6 · שבוע 3' },
+            { key: 'm5-2-2', mi: 5, wi: 2, di: 2, videoId: 'YUfpe3SAm48', origVideoId: 'krW4Nmi3mjY', title: 'הכלי לניתוח מודעות', context: 'מודול 6 · שבוע 3' },
             { key: 'm6-0-2', mi: 6, wi: 0, di: 2, videoId: 'JF6T2reo99w', title: 'שיח מנהיגות בחודש ההמראה', context: 'מודול 7 · שבוע 1' },
             { key: 'm7-0-2', mi: 7, wi: 0, di: 2, videoId: 'ywomR2G4UF8', title: 'ההתנגדויות שלנו לאופטימיזציה', context: 'מודול 8 · שבוע 1' },
             { key: 'm7-1-2', mi: 7, wi: 1, di: 2, videoId: 'Kf0FkRXN-hk', title: 'שיח מנהיגות בשוטף — להפוך את זה להרגל', context: 'מודול 8 · שבוע 2' },
