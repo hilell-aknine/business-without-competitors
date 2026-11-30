@@ -310,7 +310,7 @@ const MODULES = [
                     { title: 'לזהות את הלקוחות העקשנים והרדוקים', seq: 'יום 1', videoId: 'tqmR4Iv1zJY', origVideoId: 'iHCMZU2zJ2A' },
                     { title: 'לזהות את החלק שרוצה להצליח', seq: 'יום 2', videoId: '4HaX3cLs0pY', origVideoId: 'i0dwyo9eQy8' },
                     { title: 'לזהות את הפרמטר הלא מדויק בלקוח', seq: 'יום 3', videoId: 'ih0K7Te00aY', origVideoId: 'p0e6e2AUyuU' },
-                    { title: 'למפות את ההשלכות של שינוי אמונה', seq: 'יום 4', videoId: 'lXUYBzs0Q3w' },
+                    { title: 'למפות את ההשלכות של שינוי אמונה', seq: 'יום 4', videoId: 'L2ursvC3TFI', origVideoId: 'lXUYBzs0Q3w' },
                     { title: 'לנסח שאלות שמפצחות אמונות קיימות', seq: 'יום 5', videoId: '3oxYZo4TM9M' }
                 ]
             },
