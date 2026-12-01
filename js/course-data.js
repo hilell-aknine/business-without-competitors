@@ -341,7 +341,7 @@ const MODULES = [
                 title: 'שבוע 1',
                 days: [
                     { title: 'לזהות את הפרסונה שמעוררת את רגש המטרה', seq: 'יום 1', videoId: 'IpciVCJ-dDw', origVideoId: 'tAREaFEN_Xs' },
-                    { title: 'יום 2', videoId: 'SzR81xK6-w4' },
+                    { title: 'יום 2', videoId: 'FWCCAS2vjBE', origVideoId: 'SzR81xK6-w4' },
                     { title: 'לבחור צעד קדימה משותף לאחר הרגעה', seq: 'יום 3', videoId: 'JF6T2reo99w' },
                     { title: 'לנעול עסקה באמצעות רגע המרה', seq: 'יום 4', videoId: 'j5xpoc9rxFI' },
                     { title: 'לכתוב תוכן עם שקיפות', seq: 'יום 5', videoId: '8nnpNBWhjC8' }
