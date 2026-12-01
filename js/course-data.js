@@ -320,7 +320,7 @@ const MODULES = [
                     { title: 'להפוך שיח מנהיגות לתוכן שיווקי', seq: 'יום 1', videoId: 'i2_RkVPNhrs', origVideoId: 'rxncW0-72Vo' },
                     { title: 'לכתוב הוק שמפתח לופ חייב לסגור', seq: 'יום 2', videoId: 'j7t0A8squKE', origVideoId: 'c8EZrhI0A1k' },
                     { title: 'לבדוק אם הטקסט משקף את כל החלקים', seq: 'יום 3', videoId: 'YUfpe3SAm48', origVideoId: 'krW4Nmi3mjY' },
-                    { title: 'לתכנן תוכן שמסווה שינוי אמונה', seq: 'יום 4', videoId: 'VujmXNeg-7Y' },
+                    { title: 'לתכנן תוכן שמסווה שינוי אמונה', seq: 'יום 4', videoId: 'XAlNM9ldbFU', origVideoId: 'VujmXNeg-7Y' },
                     { title: 'יום 5 - משימת הטמעה', videoId: 'Y1yaJD6B2bw' }
                 ]
             }
