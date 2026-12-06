@@ -350,7 +350,7 @@ const MODULES = [
             {
                 title: 'שבוע 2',
                 days: [
-                    { title: 'לסגור את הלופ המחשבתי בדרך להמרה', seq: 'יום 1', videoId: 'nm5LRSBd2xU' },
+                    { title: 'לסגור את הלופ המחשבתי בדרך להמרה', seq: 'יום 1', videoId: 'fnRiQj1_Id4', origVideoId: 'nm5LRSBd2xU' },
                     { title: 'לכתוב כותרות לדף ההרשמה', seq: 'יום 2', videoId: 'rocEFQj0BW8' },
                     { title: 'יום 3 (צביקה)', videoId: 'r5MEF0ZC6xI' },
                     { title: 'לכתוב קריאה לפעולה לצעד הבא', seq: 'יום 4', videoId: 'S_5BJjT-Lss' },
