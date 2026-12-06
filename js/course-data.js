@@ -342,7 +342,7 @@ const MODULES = [
                 days: [
                     { title: 'לזהות את הפרסונה שמעוררת את רגש המטרה', seq: 'יום 1', videoId: 'IpciVCJ-dDw', origVideoId: 'tAREaFEN_Xs' },
                     { title: 'יום 2', videoId: 'FWCCAS2vjBE', origVideoId: 'SzR81xK6-w4' },
-                    { title: 'לבחור צעד קדימה משותף לאחר הרגעה', seq: 'יום 3', videoId: 'JF6T2reo99w' },
+                    { title: 'לבחור צעד קדימה משותף לאחר הרגעה', seq: 'יום 3', videoId: 'qWKU5jkIxr0', origVideoId: 'JF6T2reo99w' },
                     { title: 'לנעול עסקה באמצעות רגע המרה', seq: 'יום 4', videoId: 'j5xpoc9rxFI' },
                     { title: 'לכתוב תוכן עם שקיפות', seq: 'יום 5', videoId: '8nnpNBWhjC8' }
                 ]
@@ -452,7 +452,7 @@ const TRACKS = [
             { key: 'm5-0-2', mi: 5, wi: 0, di: 2, videoId: 'rvnoKPzUABk', origVideoId: '-rb6xNj06pk', title: 'להיכנס לנעליים של משפיען', context: 'מודול 6 · שבוע 1' },
             { key: 'm5-1-2', mi: 5, wi: 1, di: 2, videoId: 'ih0K7Te00aY', origVideoId: 'p0e6e2AUyuU', title: 'רגע לפני כתיבת מסע הלקוח', context: 'מודול 6 · שבוע 2' },
             { key: 'm5-2-2', mi: 5, wi: 2, di: 2, videoId: 'YUfpe3SAm48', origVideoId: 'krW4Nmi3mjY', title: 'הכלי לניתוח מודעות', context: 'מודול 6 · שבוע 3' },
-            { key: 'm6-0-2', mi: 6, wi: 0, di: 2, videoId: 'JF6T2reo99w', title: 'שיח מנהיגות בחודש ההמראה', context: 'מודול 7 · שבוע 1' },
+            { key: 'm6-0-2', mi: 6, wi: 0, di: 2, videoId: 'qWKU5jkIxr0', origVideoId: 'JF6T2reo99w', title: 'שיח מנהיגות בחודש ההמראה', context: 'מודול 7 · שבוע 1' },
             { key: 'm7-0-2', mi: 7, wi: 0, di: 2, videoId: 'ywomR2G4UF8', title: 'ההתנגדויות שלנו לאופטימיזציה', context: 'מודול 8 · שבוע 1' },
             { key: 'm7-1-2', mi: 7, wi: 1, di: 2, videoId: 'Kf0FkRXN-hk', title: 'שיח מנהיגות בשוטף — להפוך את זה להרגל', context: 'מודול 8 · שבוע 2' },
             { key: 'm7-2-2', mi: 7, wi: 2, di: 2, videoId: 'M6KvJ_DsQtA', title: 'שיח מנהיגות בשוטף — סיכום המסלול', context: 'מודול 8 · שבוע 3', note: 'הקלטה נוספת של אותו תוכן כמו השיעור הקודם. כך זה מופיע בקורס המקורי.' }
