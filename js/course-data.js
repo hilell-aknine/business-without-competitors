@@ -344,7 +344,7 @@ const MODULES = [
                     { title: 'יום 2', videoId: 'FWCCAS2vjBE', origVideoId: 'SzR81xK6-w4' },
                     { title: 'לבחור צעד קדימה משותף לאחר הרגעה', seq: 'יום 3', videoId: 'qWKU5jkIxr0', origVideoId: 'JF6T2reo99w' },
                     { title: 'לנעול עסקה באמצעות רגע המרה', seq: 'יום 4', videoId: 'WKEjaTM4vXQ', origVideoId: 'j5xpoc9rxFI' },
-                    { title: 'לכתוב תוכן עם שקיפות', seq: 'יום 5', videoId: '8nnpNBWhjC8' }
+                    { title: 'לכתוב תוכן עם שקיפות', seq: 'יום 5', videoId: 't5h7XdEgNSM', origVideoId: '8nnpNBWhjC8' }
                 ]
             },
             {
