@@ -353,7 +353,7 @@ const MODULES = [
                     { title: 'לסגור את הלופ המחשבתי בדרך להמרה', seq: 'יום 1', videoId: 'fnRiQj1_Id4', origVideoId: 'nm5LRSBd2xU' },
                     { title: 'לכתוב כותרות לדף ההרשמה', seq: 'יום 2', videoId: 'qRejUuN2tcI', origVideoId: 'rocEFQj0BW8' },
                     { title: 'יום 3 (צביקה)', videoId: '1GyWW5feglU', origVideoId: 'r5MEF0ZC6xI' },
-                    { title: 'לכתוב קריאה לפעולה לצעד הבא', seq: 'יום 4', videoId: 'S_5BJjT-Lss' },
+                    { title: 'לכתוב קריאה לפעולה לצעד הבא', seq: 'יום 4', videoId: 'a30ZMiMZMoI', origVideoId: 'S_5BJjT-Lss' },
                     { title: 'לכתוב כותרות ובולטים לתוכן הטרנספורמציה', seq: 'יום 5', videoId: 'bbf51qGA9Rs' }
                 ]
             },
