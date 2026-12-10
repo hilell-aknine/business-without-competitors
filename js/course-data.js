@@ -363,7 +363,7 @@ const MODULES = [
                     { title: 'להפוך שיחת פתיחה למעמד השפעה', seq: 'יום 1', videoId: 'OrZEXIjMyE8', origVideoId: 'W7TxKE0_CmE' },
                     { title: 'לשלב בונוסים קטנים בתהליך המכירה', seq: 'יום 2', videoId: 'zZHVcj11E9M', origVideoId: 'NqONCVKUkdY' },
                     { title: 'יום 3 - שיח מנהיגות', videoId: 'nJRIJ1s4_jI', origVideoId: 'I6SXkuFspgc' },
-                    { title: 'לנסח שלושה סוגי השלכות ללקוח', seq: 'יום 4', videoId: '_6IgiSGTyBs' },
+                    { title: 'לנסח שלושה סוגי השלכות ללקוח', seq: 'יום 4', videoId: 'gjcmdsKhsV0', origVideoId: '_6IgiSGTyBs' },
                     { title: 'יום 5', videoId: null, aiToolUrl: 'https://chatgpt.com/g/g-xmPI79ykE-shykh-mnhygvt-kly-zr', aiToolLabel: 'כלי AI: שיח מנהיגות בזמן אמת' }
                 ]
             }
