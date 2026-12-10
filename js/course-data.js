@@ -360,7 +360,7 @@ const MODULES = [
             {
                 title: 'שבוע 3',
                 days: [
-                    { title: 'להפוך שיחת פתיחה למעמד השפעה', seq: 'יום 1', videoId: 'W7TxKE0_CmE' },
+                    { title: 'להפוך שיחת פתיחה למעמד השפעה', seq: 'יום 1', videoId: 'OrZEXIjMyE8', origVideoId: 'W7TxKE0_CmE' },
                     { title: 'לשלב בונוסים קטנים בתהליך המכירה', seq: 'יום 2', videoId: 'NqONCVKUkdY' },
                     { title: 'יום 3 - שיח מנהיגות', videoId: 'I6SXkuFspgc' },
                     { title: 'לנסח שלושה סוגי השלכות ללקוח', seq: 'יום 4', videoId: '_6IgiSGTyBs' },
