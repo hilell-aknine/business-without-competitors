@@ -380,11 +380,11 @@ const MODULES = [
             {
                 title: 'שבוע 1',
                 days: [
-                    { title: 'לשפר ביצועים בעזרת טסטים מתמשכים', seq: 'יום 1', videoId: 'T_F70IIDWlM' },
-                    { title: 'לזהות חסמים ולמצוא שותפים משלימים', seq: 'יום 2', videoId: 'GoOd3flvBlw' },
-                    { title: 'לזהות התנגדויות אישיות לאופטימיזציה', seq: 'יום 3', videoId: 'ywomR2G4UF8' },
-                    { title: 'לבנות תהליך אופטימיזציה אסטרטגית', seq: 'יום 4', videoId: 'E1pbPim9BVI' },
-                    { title: 'לזהות מודעה מנצחת ולבצע טסט', seq: 'יום 5', videoId: 'SglPX6TLAGY' }
+                    { title: 'לשפר ביצועים בעזרת טסטים מתמשכים', seq: 'יום 1', videoId: 'bFOgXiWJte0', origVideoId: 'T_F70IIDWlM' },
+                    { title: 'לזהות חסמים ולמצוא שותפים משלימים', seq: 'יום 2', videoId: 'KkAnSOOszqQ', origVideoId: 'GoOd3flvBlw' },
+                    { title: 'לזהות התנגדויות אישיות לאופטימיזציה', seq: 'יום 3', videoId: 'I9esF3JrWTE', origVideoId: 'ywomR2G4UF8' },
+                    { title: 'לבנות תהליך אופטימיזציה אסטרטגית', seq: 'יום 4', videoId: '58shJCB6EDw', origVideoId: 'E1pbPim9BVI' },
+                    { title: 'לזהות מודעה מנצחת ולבצע טסט', seq: 'יום 5', videoId: '6INpU09EfII', origVideoId: 'SglPX6TLAGY' }
                 ]
             },
             {
@@ -453,7 +453,7 @@ const TRACKS = [
             { key: 'm5-1-2', mi: 5, wi: 1, di: 2, videoId: 'ih0K7Te00aY', origVideoId: 'p0e6e2AUyuU', title: 'רגע לפני כתיבת מסע הלקוח', context: 'מודול 6 · שבוע 2' },
             { key: 'm5-2-2', mi: 5, wi: 2, di: 2, videoId: 'YUfpe3SAm48', origVideoId: 'krW4Nmi3mjY', title: 'הכלי לניתוח מודעות', context: 'מודול 6 · שבוע 3' },
             { key: 'm6-0-2', mi: 6, wi: 0, di: 2, videoId: 'qWKU5jkIxr0', origVideoId: 'JF6T2reo99w', title: 'שיח מנהיגות בחודש ההמראה', context: 'מודול 7 · שבוע 1' },
-            { key: 'm7-0-2', mi: 7, wi: 0, di: 2, videoId: 'ywomR2G4UF8', title: 'ההתנגדויות שלנו לאופטימיזציה', context: 'מודול 8 · שבוע 1' },
+            { key: 'm7-0-2', mi: 7, wi: 0, di: 2, videoId: 'I9esF3JrWTE', origVideoId: 'ywomR2G4UF8', title: 'ההתנגדויות שלנו לאופטימיזציה', context: 'מודול 8 · שבוע 1' },
             { key: 'm7-1-2', mi: 7, wi: 1, di: 2, videoId: 'Kf0FkRXN-hk', title: 'שיח מנהיגות בשוטף — להפוך את זה להרגל', context: 'מודול 8 · שבוע 2' },
             { key: 'm7-2-2', mi: 7, wi: 2, di: 2, videoId: 'M6KvJ_DsQtA', title: 'שיח מנהיגות בשוטף — סיכום המסלול', context: 'מודול 8 · שבוע 3', note: 'הקלטה נוספת של אותו תוכן כמו השיעור הקודם. כך זה מופיע בקורס המקורי.' }
         ]

@@ -179,12 +179,57 @@
     return { status: 200, data: { ok: true, text, truncated: true, cut } };
   }
 
+  // 2026-12-12: this block used `.proto__error` (pale red text on a pale red
+  // card), which left the sub-line nearly unreadable in the light theme. It now
+  // has its own class with token colours that hold in both themes.
   function loginRequiredBlock() {
     return `
-      <div class="proto__error" style="border-color:rgba(var(--brand-hi-rgb),.4);">
-        <strong>הכלים האישיים פתוחים למי שמחובר.</strong><br>
-        ההתחברות חינמית ולוקחת חצי דקה, והיא גם שומרת לך את ההתקדמות.
-        <br><button data-action="open-login" style="margin-top:.6rem;">התחברות / הרשמה</button>
+      <div class="proto__login" role="status">
+        <strong class="proto__login-title">הכלים האישיים פתוחים למי שמחובר.</strong>
+        <span class="proto__login-sub">ההתחברות חינמית ולוקחת חצי דקה, והיא גם שומרת לך את ההתקדמות.</span>
+        <button type="button" class="proto__login-btn" data-action="open-login">התחברות / הרשמה</button>
+      </div>`;
+  }
+
+  // ---- Sample answer for visitors who are not signed in (2026-12-12) ----
+  // The teacher tab used to greet a guest with an empty box, and the first thing
+  // they learned was that it is locked. This shows what the teacher does, with
+  // NO server call: a fixed question and a fixed answer.
+  // Source: lesson m0-0-0 ("פתיחה לתוכנית ההכשרה", opening video, Zvika and Tamar).
+  // Every sentence below restates what is said in that transcript (api/_kb/m0-0-0.json):
+  //  - first 4-5 months: mindset and psychology, building a real strategy, no tactics yet
+  //  - Zvika's own example: the first 3-4 months of building his earlier program, no ad / webinar / video
+  //  - "patience on the edge of superhuman"; entering from survival mode ("double income in
+  //    3 months") means you will not persist; the way to persist is to leave the survival mind
+  //  - Tamar: motivation runs out at some point, so the work is to be wrapped in a frame that keeps it
+  //  - the program opens gradually, no binge; finishing in 8 months is not required, 1 to 1.5 years is fine
+  const SAMPLE_LESSON = { key: 'm0-0-0', title: 'פתיחה לתוכנית ההכשרה' };
+  const SAMPLE_QUESTION = 'למה התוכנית הזאת קשה יותר מקורסים דיגיטליים רגילים, ואיך מצליחים להתמיד בה?';
+  const SAMPLE_ANSWER = [
+    '**מה שנאמר בשיעור:** צביקה מסביר שהתהליך הזה קשה יותר כמעט מכל קורס דיגיטלי שעשה, מכמה סיבות.',
+    '- **בארבעה-חמישה החודשים הראשונים לא עובדים טקטיקה.** עובדים על מיינדסט ופסיכולוגיה ובונים אסטרטגיה אמיתית. צביקה נותן דוגמה מהתוכנית שבנה בעצמו: בשלושה-ארבעה החודשים הראשונים הוא לא כתב אף מודעה ולא יצר וובינר או סרטון, וכשהגיע לטקטיקה זה כבר היה קל.',
+    '- **זה דורש סבלנות.** מי שנכנס מתוך מוח הישרדותי, בגישה של "אני חייב להכפיל הכנסה בשלושה חודשים", לא יצליח להתמיד. לדבריו, הדרך היחידה להתמיד היא לצאת מהמוח ההישרדותי.',
+    '- **המוטיבציה נגמרת בשלב כלשהו.** תמר מסבירה שהיא באה כדי לעטוף את התהליך במסגרת ששומרת על המוטיבציה לאורך זמן, ושעושה אותו עם פחות שיפוטיות עצמית.',
+    '**ובקצב:** התוכנית נפתחת בהדרגה ואי אפשר לעשות בה בינג׳. לא חייבים לסיים תוך שמונה חודשים, אפשר גם בשנה או בשנה וחצי, והתכנים נשארים פתוחים.'
+  ].join('\n');
+
+  function sampleBlock() {
+    return `
+      <div class="proto__sample" data-role="sample">
+        <div class="proto__sample-tag"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> לדוגמה: כך המורה עונה</div>
+        <div class="proto__chat-msg proto__chat-msg--user">${escapeHtml(SAMPLE_QUESTION)}</div>
+        <div class="proto__chat-msg proto__chat-msg--ai">${renderMarkdown(SAMPLE_ANSWER)}
+          <div class="proto__sources"><span>התשובה לקוחה מהשיעור:</span>
+            <button type="button" class="proto__source" data-action="goto-lesson" data-lesson="${SAMPLE_LESSON.key}">
+              <i class="fa-solid fa-play" aria-hidden="true"></i>${escapeHtml(SAMPLE_LESSON.title)}
+            </button>
+          </div>
+        </div>
+        <div class="proto__login" role="status">
+          <strong class="proto__login-title">רוצים לשאול על השיעור הזה?</strong>
+          <span class="proto__login-sub">התחברו (חינם, חצי דקה) והמורה יענה על השאלות שלכם, מתוך החומר של הקורס.</span>
+          <button type="button" class="proto__login-btn" data-action="open-login">התחברות / הרשמה</button>
+        </div>
       </div>`;
   }
 
@@ -446,6 +491,12 @@
       const token = await authToken();
       if (!token) {
         const log = coachLog();
+        // The sample already carries the login prompt: open the sign-in directly
+        // instead of stacking a second, identical notice under it.
+        if (log && log.querySelector('.proto__sample')) {
+          if (typeof window.openLoginModal === 'function') window.openLoginModal();
+          return;
+        }
         if (log) { log.insertAdjacentHTML('beforeend', loginRequiredBlock()); log.scrollTop = log.scrollHeight; }
         return;
       }
@@ -707,6 +758,15 @@
     });
 
     paint();
+
+    // Guests with an empty chat get the fixed sample answer (no server call).
+    if (!coach.messages.length) {
+      authToken().then((token) => {
+        const log = coachLog();
+        if (token || !log || coach.messages.length || log.querySelector('.proto__sample')) return;
+        log.insertAdjacentHTML('beforeend', sampleBlock());
+      });
+    }
   }
 
   window.Protocol = { render };

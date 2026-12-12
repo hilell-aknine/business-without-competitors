@@ -1,0 +1,254 @@
+/* ==========================================================================
+   ux-fixes.css — fixes from the live UX review of 2026-12-12.
+
+   Feature sheet, same rule as home-intro.css / module-feed.css: tokens only,
+   no new colours, logical properties for direction. Not a fourth CSS system.
+
+   1. a lesson whose video was taken down           (.v1-video.is-dead, #videoDead)
+   2. practice on a phone                            (.lt-mobilegame)
+   3. a one-line "what is this" strip on the home    (.v1-strip)
+   4. the AI teacher for a visitor who is signed out (.proto__sample, .proto__login)
+   5. clean-up: lesson bar, floating buttons         (.v1-navbar, .v1-fabs)
+   ========================================================================== */
+
+/* ---------- 1. Video taken down: branded card instead of YouTube's error ---------- */
+
+.v1-video.is-dead {
+  background: linear-gradient(160deg, rgba(var(--brand-rgb), .16), rgba(var(--brand-rgb), .05)), var(--bg-card);
+  aspect-ratio: auto;
+  min-height: 15rem;
+  box-shadow: none;
+}
+
+.v1-video.is-dead iframe { display: none; }
+
+.v1-video__dead[hidden] { display: none; }
+
+.v1-video__dead {
+  position: relative;
+  z-index: 1;
+  min-height: inherit;
+  padding: 2.2rem 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.v1-video__dead-icon {
+  width: 3.4rem;
+  height: 3.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-full, 999px);
+  background: rgba(var(--brand-rgb), .14);
+  border: 1px solid var(--border-gold);
+  color: var(--accent-gold);
+  font-size: 1.35rem;
+}
+
+.v1-video__dead-title {
+  margin: .2rem 0 0;
+  font-size: clamp(1.15rem, 4.6vw, 1.45rem);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.v1-video__dead-text {
+  margin: 0;
+  max-width: 34ch;
+  line-height: 1.7;
+  font-size: .95rem;
+  color: var(--text-secondary);
+}
+
+.v1-video__dead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .55rem;
+  margin-top: .4rem;
+}
+
+/* Poster stand-in (js/video-guard.js): keep the shape of the real thumbnail. */
+img.is-placeholder { object-fit: cover; }
+
+/* ---------- 2. Practice on a phone: one button to the full-screen game ---------- */
+
+.lt-mobilegame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .7rem;
+  padding: 2rem 1.1rem;
+  text-align: center;
+}
+
+.lt-mobilegame__icon {
+  width: 3.4rem;
+  height: 3.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-full, 999px);
+  background: rgba(var(--brand-rgb), .14);
+  border: 1px solid var(--border-gold);
+  color: var(--accent-gold);
+  font-size: 1.35rem;
+}
+
+.lt-mobilegame__title { margin: 0; font-size: 1.2rem; font-weight: 700; color: var(--text-primary); }
+
+.lt-mobilegame__text {
+  margin: 0;
+  max-width: 32ch;
+  line-height: 1.7;
+  font-size: .95rem;
+  color: var(--text-secondary);
+}
+
+.lt-mobilegame__cta { margin-top: .3rem; justify-content: center; min-height: 3rem; }
+
+/* ---------- 3. Home: one line that says what this is ---------- */
+
+.v1-strip {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .6rem 1rem;
+  margin-bottom: .9rem;
+  border-radius: var(--radius-xl);
+  background: rgba(var(--brand-rgb), .09);
+  border: 1px solid rgba(var(--brand-rgb), .28);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: .9rem;
+  line-height: 1.4;
+  min-width: 0;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.v1-strip[hidden] { display: none; }
+
+.v1-strip:hover,
+.v1-strip:focus-visible { border-color: var(--border-gold); background: rgba(var(--brand-rgb), .14); }
+
+.v1-strip > i:first-child { color: var(--accent-gold); flex-shrink: 0; }
+
+.v1-strip__txt {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v1-strip__txt b { color: var(--accent-gold); font-weight: 700; }
+
+.v1-strip__go { color: var(--text-secondary); flex-shrink: 0; font-size: .8rem; }
+
+@media (max-width: 560px) {
+  .v1-strip { font-size: .82rem; padding: .5rem .8rem; }
+  .v1-strip__more { display: none; }
+}
+
+/* ---------- 4. AI teacher for a signed-out visitor ---------- */
+
+.proto__sample {
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  padding: .2rem 0 .4rem;
+}
+
+.proto__sample-tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .25rem .75rem;
+  border-radius: var(--radius-full, 999px);
+  background: rgba(var(--brand-rgb), .12);
+  border: 1px solid rgba(var(--brand-rgb), .35);
+  color: var(--accent-gold);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+/* The lock notice. Own class: it used to inherit `.proto__error` (pale red on
+   pale red), and the sub-line was close to invisible in the light theme. */
+.proto__login {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .35rem;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  background: rgba(var(--brand-rgb), .10);
+  border: 1px solid rgba(var(--brand-rgb), .38);
+  color: var(--text-primary);
+}
+
+.proto__login-title { font-size: .95rem; font-weight: 700; color: var(--text-primary); }
+
+.proto__login-sub { font-size: .88rem; line-height: 1.6; color: var(--text-secondary); }
+
+.proto__login-btn {
+  margin-top: .4rem;
+  min-height: 2.5rem;
+  padding: .45rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-gold);
+  background: rgba(var(--brand-rgb), .16);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.proto__login-btn:hover { background: rgba(var(--brand-rgb), .26); }
+
+/* ---------- 5. Clean-up ---------- */
+
+/* `.v1-navbar{display:flex}` outranked the [hidden] attribute, so on the home
+   (no lesson) the bar showed "שיעור — מתוך —" with empty buttons. */
+.v1-navbar[hidden] { display: none; }
+
+@media (max-width: 768px) {
+  /* Counter + "mark done" on top, then two equal buttons: icon + a short label,
+     nothing clipped. */
+  .v1-navbar { flex-wrap: wrap; gap: .5rem; }
+
+  .v1-navbar__center {
+    order: -1;
+    flex: 1 0 100%;
+    justify-content: space-between;
+  }
+
+  .v1-navbar__sep { display: none; }
+
+  .v1-navbar > .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    gap: .45rem;
+  }
+
+  .v1-navbar__lbl strong { white-space: nowrap; }
+
+  .v1-navbar__pre { display: none; }
+
+  #markCompleteBtn { white-space: nowrap; }
+
+  /* Floating buttons sit on top of the answer buttons and the "next" button of
+     the embedded practice and quiz. Hidden there, and only while a lesson is
+     open (the :has() guard keeps them on the home view). */
+  body[data-lt-tab="practice"]:has(#lessonTabs:not([hidden])) .v1-fabs,
+  body[data-lt-tab="quiz"]:has(#lessonTabs:not([hidden])) .v1-fabs { display: none; }
+}
+
+/* The sample answer is the whole point of the empty teacher tab: it must not hide
+   behind the chat log's own scrollbar. (A real conversation keeps the 320px scroll.) */
+.proto__chat-log:has(.proto__sample) { max-height: none; overflow: visible; }

@@ -95,7 +95,14 @@ body > header.gnav {
   font-weight: 900;
 }
 
+/* 2026-12-12 (UX review): on a phone the header was an icon and two buttons with
+   no name anywhere. The brand text now stays; it only drops on very narrow screens. */
 @media (max-width: 480px) {
+  .gnav__brand-text {
+    font-size: 0.88rem;
+  }
+}
+@media (max-width: 340px) {
   .gnav__brand-text {
     display: none;
   }

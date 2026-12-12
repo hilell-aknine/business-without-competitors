@@ -41,7 +41,8 @@
 <link rel="stylesheet" href="css/empty-state.css">
 <!-- Feature sheet, tokens only — same rule as track.css / admin.css. -->
 <link rel="stylesheet" href="css/home-intro.css">
-<link rel="stylesheet" href="css/global-nav.css?v=4">
+<link rel="stylesheet" href="css/ux-fixes.css?v=2">
+<link rel="stylesheet" href="css/global-nav.css?v=5">
 <link rel="stylesheet" href="css/a11y.css">
 <style>
   /* ==================== TOKENS ==================== */
@@ -929,6 +930,16 @@
       </a>
     </section>
 
+    <!-- WHAT IS THIS — one line for a first-time visitor (2026-12-12, UX review).
+         The home screen opened on "continue learning" with no word on what the
+         product is. Guests only: a member already knows. Hidden together with the
+         hero while a lesson is open (setHomeIntroVisible). -->
+    <a class="v1-strip" id="homeStrip" data-audience="guest" href="hub.html" aria-label="על הקורס">
+      <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+      <span class="v1-strip__txt">פורטל הלמידה של <b>עסק ללא מתחרים</b> · <span id="stripCount">131</span> שיעורים<span class="v1-strip__more">, תרגול, מבחנים ומורה AI</span></span>
+      <i class="fa-solid fa-arrow-left v1-strip__go" aria-hidden="true"></i>
+    </a>
+
     <!-- HERO -->
     <section class="v1-hero" id="hero" aria-label="המשך ללמוד">
       <div class="v1-hero__orb"></div>
@@ -1055,6 +1066,18 @@
     <section class="v1-video" id="videoSection" data-area="player" data-src="index.html (נגן שיעור)">
       <button class="v1-video__close" onclick="closeVideo()" aria-label="סגור"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       <iframe id="videoFrame" src="about:blank" title="נגן וידאו של השיעור" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <!-- Shown instead of YouTube's own error when the lesson's video was taken down
+           (js/video-guard.js decides). Everything else in the lesson stays usable. -->
+      <div class="v1-video__dead" id="videoDead" hidden role="status">
+        <span class="v1-video__dead-icon" aria-hidden="true"><i class="fa-solid fa-clapperboard"></i></span>
+        <h3 class="v1-video__dead-title">סרטון ההסבר בהכנה</h3>
+        <p class="v1-video__dead-text">הסרטון של השיעור הזה עדיין לא זמין. כל השאר פתוח לך כבר עכשיו:</p>
+        <div class="v1-video__dead-actions">
+          <button type="button" class="btn btn--clear btn--sm" data-dead-tab="about"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> אודות השיעור</button>
+          <button type="button" class="btn btn--clear btn--sm" data-dead-tab="practice"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> תרגול</button>
+          <button type="button" class="btn btn--clear btn--sm" data-dead-tab="quiz"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> מבחן</button>
+        </div>
+      </div>
     </section>
 
     <!-- VARIANTS (e.g. צביקה / תמר) -->
@@ -1073,7 +1096,7 @@
         <button class="btn btn--clear btn--sm" id="markCompleteBtn"><i class="fa-solid fa-check"></i> סמן כהושלם</button>
       </div>
       <button class="btn btn--gold" id="nextBtn">
-        <span class="v1-navbar__lbl"><strong>השיעור הבא</strong><small id="nextName">—</small></span>
+        <span class="v1-navbar__lbl"><strong><span class="v1-navbar__pre">השיעור </span>הבא</strong><small id="nextName">—</small></span>
         <i class="fa-solid fa-arrow-left"></i>
       </button>
     </div>
@@ -1239,6 +1262,7 @@
 </div>
 
 <script src="js/course-data.js"></script>
+<script src="js/video-guard.js?v=2"></script>
 <script src="js/sandbox-entry.js?v=1"></script>
 <!-- Single source of truth for totals, percentage and streak. Must come after
      course-data.js: every number it returns is derived from MODULES/SEMINARS. -->
@@ -1250,7 +1274,7 @@
 <script src="js/protocol.js"></script>
 <script src="js/lesson-transcript.js" defer></script>
 <script src="js/case-study.js" defer></script>
-<script src="js/lesson-tabs.js?v=3" defer></script>
+<script src="js/lesson-tabs.js?v=4" defer></script>
 <script>
 // ===== State =====
 let currentType = null; // 'seminar' | 'module'
@@ -1413,7 +1437,7 @@ function renderSidebar(filter=''){
           const key = `m${mi}-${wi}-${di}`;
           const done = completedLessons.includes(key);
           const active = currentType === 'module' && currentMi === mi && currentWi === wi && currentDi === di;
-          const thumb = `<img src="https://img.youtube.com/vi/${day.videoId}/mqdefault.jpg" loading="lazy" alt="" onerror="this.style.display='none'">`;
+          const thumb = `<img src="${window.bwcVideoGuard ? bwcVideoGuard.poster(day.videoId) : `https://img.youtube.com/vi/${day.videoId}/mqdefault.jpg`}" loading="lazy" alt="" onerror="window.bwcThumbFail&&bwcThumbFail(this)" onload="window.bwcThumbCheck&&bwcThumbCheck(this)">`;
           const overlay = done
             ? `<i class="fa-solid fa-check v1-les__check"></i>`
             : (active ? `<i class="fa-solid fa-play v1-les__play"></i>` : '');
@@ -1472,7 +1496,7 @@ function renderSidebar(filter=''){
         if (q && !lesson.title.toLowerCase().includes(q) && !trk.title.toLowerCase().includes(q) && !(trk.host || '').toLowerCase().includes(q)) return '';
         const done = completedLessons.includes(lesson.key);
         const active = currentType === 'module' && currentMi === lesson.mi && currentWi === lesson.wi && currentDi === lesson.di;
-        const thumb = `<img src="https://img.youtube.com/vi/${lesson.videoId}/mqdefault.jpg" loading="lazy" alt="" onerror="this.style.display='none'">`;
+        const thumb = `<img src="${window.bwcVideoGuard ? bwcVideoGuard.poster(lesson.videoId) : `https://img.youtube.com/vi/${lesson.videoId}/mqdefault.jpg`}" loading="lazy" alt="" onerror="window.bwcThumbFail&&bwcThumbFail(this)" onload="window.bwcThumbCheck&&bwcThumbCheck(this)">`;
         const overlay = done
           ? `<i class="fa-solid fa-check v1-les__check"></i>`
           : (active ? `<i class="fa-solid fa-play v1-les__play"></i>` : '');
@@ -1527,7 +1551,7 @@ function renderSidebar(filter=''){
         const done = completedLessons.includes(key);
         const active = currentType === 'seminar' && currentSi === si && currentPi === pi;
         const thumb = part.videoId
-          ? `<img src="https://img.youtube.com/vi/${part.videoId}/mqdefault.jpg" loading="lazy" alt="" onerror="this.style.display='none'">`
+          ? `<img src="${window.bwcVideoGuard ? bwcVideoGuard.poster(part.videoId) : `https://img.youtube.com/vi/${part.videoId}/mqdefault.jpg`}" loading="lazy" alt="" onerror="window.bwcThumbFail&&bwcThumbFail(this)" onload="window.bwcThumbCheck&&bwcThumbCheck(this)">`
           : `<i class="fa-solid fa-circle-play"></i>`;
         const overlay = done
           ? `<i class="fa-solid fa-check v1-les__check"></i>`
@@ -1717,7 +1741,16 @@ function renderHero(){
   const heroImg = document.getElementById('heroPreviewImg');
   heroImg.src = `https://img.youtube.com/vi/${next.videoId}/maxresdefault.jpg`;
   heroImg.alt = `תצוגה מקדימה של השיעור: ${next.title}`;
-  heroImg.onerror = function(){ this.src = `https://img.youtube.com/vi/${next.videoId}/hqdefault.jpg`; };
+  heroImg.removeAttribute('data-ph');
+  heroImg.onload = function(){ if (window.bwcThumbCheck) bwcThumbCheck(this); };
+  heroImg.onerror = function(){
+    if (this.src.indexOf('/maxresdefault.jpg') !== -1) this.src = `https://img.youtube.com/vi/${next.videoId}/hqdefault.jpg`;
+    else if (window.bwcThumbFail) bwcThumbFail(this);
+  };
+  // The floating AI button (home) opens THIS lesson in the teacher tab.
+  window.__bwcHeroNext = { item: next, secs: resumeSecs };
+  const stripN = document.getElementById('stripCount');
+  if (stripN && flatLessons.length) stripN.textContent = flatLessons.length;
 
   document.getElementById('heroDoneCount').textContent = done;
   document.getElementById('heroTotalCount').textContent = total;
@@ -2451,7 +2484,23 @@ function ensureVideoFrame(){
 function setHomeIntroVisible(visible){
   const intro = document.getElementById('homeIntro');
   if (intro) intro.hidden = !visible;
+  const strip = document.getElementById('homeStrip');
+  if (strip) strip.hidden = !visible;
 }
+
+// Dead-video card: swaps the player for a branded card (see #videoDead).
+function setVideoGone(sec, gone){
+  sec.classList.toggle('is-dead', gone);
+  const card = document.getElementById('videoDead');
+  if (card) card.hidden = !gone;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-dead-tab]');
+  if (!b) return;
+  if (window.LessonTabs) window.LessonTabs.open(b.getAttribute('data-dead-tab'));
+  const tabs = document.querySelector('.v1-tabs');
+  if (tabs) tabs.scrollIntoView({behavior:'smooth', block:'start'});
+});
 
 /**
  * The single entry point that puts a video on screen.
@@ -2463,6 +2512,32 @@ function openPlayer(autoplay){
   if (!currentVideoId) return;
   const sec = document.getElementById('videoSection');
   if (!sec) return;
+
+  // Is the video still there? Asked once per id, cached. Until the verdict is in
+  // we neither consume the resume position nor touch the iframe; the call simply
+  // repeats itself once the answer exists. A slow network never blocks (2.5s cap).
+  const guard = window.bwcVideoGuard;
+  if (guard && !guard.known(currentVideoId)) {
+    const asked = currentVideoId;
+    guard.check(asked).then(() => { if (currentVideoId === asked) openPlayer(autoplay); });
+    return;
+  }
+  const gone = !!(guard && guard.isDead(currentVideoId));
+  setVideoGone(sec, gone);
+  if (gone) {
+    stopResumeTicker();
+    try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (_) {}
+    ytPlayer = null;
+    window.__bwcYtPlayer = null;
+    pendingResumeSeconds = 0;
+    const f = ensureVideoFrame();
+    if (f) f.src = 'about:blank';
+    sec.classList.add('show');
+    const h = document.getElementById('hero');
+    if (h) h.style.display = 'none';
+    setHomeIntroVisible(false);
+    return;
+  }
 
   const startAt = Math.max(0, Math.floor(pendingResumeSeconds || 0));
   pendingResumeSeconds = 0;   // consumed — a normal click always starts at 0
@@ -2505,7 +2580,10 @@ function playCurrent(){
   }, 80);
   // Auto-mark complete after 45s
   if (window.__completeTimer) clearTimeout(window.__completeTimer);
-  window.__completeTimer = setTimeout(() => markCurrentComplete('auto'), 45000);
+  window.__completeTimer = setTimeout(() => {
+    if (window.bwcVideoGuard && window.bwcVideoGuard.isDead(currentVideoId)) return;   // nothing was watched
+    markCurrentComplete('auto');
+  }, 45000);
 }
 
 function closeVideo(){
@@ -2527,6 +2605,7 @@ function closeVideo(){
   const frame = ensureVideoFrame();
   if (frame) frame.src = 'about:blank';
   sec.classList.remove('show');
+  setVideoGone(sec, false);
   document.getElementById('hero').style.display = '';
   setHomeIntroVisible(true);
   if (window.__completeTimer) clearTimeout(window.__completeTimer);
@@ -2665,9 +2744,25 @@ searchInput.addEventListener('keydown', e => {
 
 // ===== FAB AI =====
 document.getElementById('fabAi').addEventListener('click', () => {
+  // On the home view no lesson is open, so there are no tabs and the button used
+  // to do nothing. It now opens the lesson the hero is pointing at (the saved
+  // position, or the next lesson in line), without starting playback, and lands
+  // on its teacher tab.
+  let fromHome = false;
+  if (currentType === null && window.__bwcHeroNext && window.__bwcHeroNext.item) {
+    fromHome = true;
+    const h = window.__bwcHeroNext;
+    if (h.item.type === 'seminar') selectSeminar(h.item.si, h.item.pi);
+    else selectLesson(h.item.mi, h.item.wi, h.item.di);
+    pendingResumeSeconds = Math.max(0, Math.floor(h.secs || 0));
+    openPlayer(false);
+  }
   if (window.LessonTabs) window.LessonTabs.open('ai');
-  const tabs = document.querySelector('.v1-tabs');
-  if (tabs) tabs.scrollIntoView({behavior:'smooth', block:'center'});
+  // From home the hero collapses a moment later (after the video check), so wait for the layout to settle.
+  setTimeout(() => {
+    const tabs = document.querySelector('.v1-tabs');
+    if (tabs) tabs.scrollIntoView({behavior:'smooth', block:'start'});
+  }, fromHome ? 450 : 0);
 });
 
 // ===== Mobile sidebar drawer =====

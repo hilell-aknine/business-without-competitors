@@ -144,9 +144,36 @@
      הטמעות (iframe)
      ================================================================ */
 
+  /* בטלפון (עד 768px) תרגול בתוך iframe הוא לא שמיש: הסרגל התחתון של המשחק
+     והמקלדת מכסים את האפשרויות. שם מוצג כפתור שפותח את התרגול במסך מלא
+     (pages/game.html?lesson=...), ובדסקטופ ההטמעה נשארת כמו שהייתה. */
+  var MOBILE_MQ = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+  function isMobile() { return !!(MOBILE_MQ && MOBILE_MQ.matches); }
+
+  function mountMobileGame(spec, pane) {
+    var key = opts.getLessonKey();
+    pane.classList.remove('lt__pane--flush');
+    pane.innerHTML = '' +
+      '<div class="lt-mobilegame">' +
+        '<div class="lt-mobilegame__icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></div>' +
+        '<h3 class="lt-mobilegame__title">תרגול השיעור</h3>' +
+        '<p class="lt-mobilegame__text">התרגול נפתח במסך מלא, כדי שיהיה נוח לענות מהטלפון. בסיום חוזרים לכאן.</p>' +
+        '<a class="btn btn--gold lt-mobilegame__cta" href="pages/game.html?lesson=' + encodeURIComponent(key) + '">' +
+          '<i class="fa-solid fa-expand" aria-hidden="true"></i> פתח תרגול במסך מלא</a>' +
+      '</div>';
+    spec.wrap = null;
+    spec.frame = null;
+    spec.loadedUrl = null;
+  }
+
   function mountEmbed(spec) {
     var pane = panes[spec.pane];
     if (!pane) return;
+
+    if (spec.pane === 'practice' && isMobile() && opts.getLessonKey()) {
+      mountMobileGame(spec, pane);
+      return;
+    }
 
     var url = spec.url();
 
@@ -224,7 +251,12 @@
   function invalidateEmbeds() {
     Object.keys(embeds).forEach(function (k) {
       var spec = embeds[k];
-      if (!spec.frame) { spec.loadedUrl = null; return; }
+      if (!spec.frame) {
+        spec.loadedUrl = null;
+        /* בטלפון אין iframe, אבל הכרטיס מחזיק את מפתח השיעור: מרעננים אותו */
+        if (k === 'practice' && active === k && isMobile()) mountEmbed(spec);
+        return;
+      }
       if (spec.loadedUrl !== spec.url()) {
         /* אם הטאב פתוח כרגע — מרעננים מיד; אחרת ממתינים לכניסה */
         if (active === k) mountEmbed(spec);
@@ -260,6 +292,8 @@
     if (name === active && !o.force) return;
 
     active = name;
+    /* מאפשר ל-CSS להסתיר את הכפתורים הצפים בזמן תרגול ומבחן (ux-fixes.css) */
+    document.body.setAttribute('data-lt-tab', name);
 
     TABS.forEach(function (t) {
       var btn = tabButtons[t];
@@ -352,6 +386,13 @@
       });
 
       booted = true;
+
+      /* מעבר בין טלפון לדסקטופ (סיבוב מסך, שינוי גודל חלון) באמצע תרגול */
+      if (MOBILE_MQ) {
+        var onMq = function () { if (active === 'practice') mountEmbed(embeds.practice); };
+        if (MOBILE_MQ.addEventListener) MOBILE_MQ.addEventListener('change', onMq);
+        else if (MOBILE_MQ.addListener) MOBILE_MQ.addListener(onMq);
+      }
 
       /* טאב פתיחה: hash > זיכרון פר-שיעור > ברירת מחדל.
          הזיכרון הגלובלי (LAST_TAB_KEY) הוסר ב-2026-09-22: מספיק שפתחת פעם אחת
