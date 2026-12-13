@@ -440,8 +440,7 @@
                                 '<div class="prog-bar__fill" style="width:' + stats.pct + '%"></div>' +
                               '</div>' +
                               '<div class="prog-meta">' + stats.done + ' מתוך ' + stats.total + ' שיעורים (' + stats.pct + '%)</div>' +
-                            '</div>' +
-                            '<div class="quiz-badge ' + escHtml(badgeCls) + '">' + escHtml(badgeText) + '</div>';
+                            '</div>';
                         modulesList.appendChild(row);
                     });
                 }
@@ -609,10 +608,6 @@
             <div class="stat-card glass-card">
                 <span class="stat-card__value" id="statLessons" aria-label="שיעורים שהושלמו">…</span>
                 <span class="stat-card__label">שיעורים הושלמו</span>
-            </div>
-            <div class="stat-card glass-card">
-                <span class="stat-card__value" id="statQuizzes" aria-label="מבחנים שעברתי">…</span>
-                <span class="stat-card__label">מבחנים עברתי</span>
             </div>
             <div class="stat-card glass-card">
                 <span class="stat-card__value" id="statXP">…</span>

@@ -19,8 +19,7 @@
   var PRIMARY_ITEMS = [
     { id: 'home',     label: 'בית',       icon: 'fa-house',         path: 'index.html' },
     { id: 'library',  label: 'ספרייה',    icon: 'fa-book-open',     path: 'pages/library.html' },
-    { id: 'practice', label: 'תרגול',     icon: 'fa-dumbbell',      path: 'pages/game.html' },
-    { id: 'quiz',     label: 'מבחנים',    icon: 'fa-graduation-cap', path: 'pages/quiz.html', accent: true }
+    { id: 'practice', label: 'תרגול',     icon: 'fa-dumbbell',      path: 'pages/game.html', newTab: true, accent: true }
   ];
 
   /** Items that live inside the "More" (⋯) dropdown. */
@@ -73,6 +72,7 @@
       '<a href="' + escapeHtml(resolveHref(item)) + '"' +
       ' class="' + classes.join(' ') + '"' +
       (isActive ? ' aria-current="page"' : '') +
+      (item.newTab ? ' target="_blank" rel="noopener"' : '') +
       ' data-gnav-item="' + escapeHtml(item.id) + '">' +
         '<i class="fa-solid ' + escapeHtml(item.icon) + '" aria-hidden="true"></i>' +
         '<span>' + escapeHtml(item.label) + '</span>' +

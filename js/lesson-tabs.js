@@ -32,7 +32,7 @@
      קבועים
      ================================================================ */
 
-  var TABS = ['about', 'transcript', 'ai', 'case', 'resources', 'practice', 'quiz', 'notes'];
+  var TABS = ['about', 'transcript', 'ai', 'case', 'practice', 'notes'];
   var DEFAULT_TAB = 'about';
   var LAST_TAB_KEY = 'bwc_lesson_tab_last';
 
@@ -71,19 +71,6 @@
           'למפת התרגול המלאה'
         );
       }
-    },
-    quiz: {
-      pane: 'quiz',
-      cls: 'lt-embed--quiz',
-      title: 'מבחן המודול',
-      wrap: null,
-      frame: null,
-      loadedUrl: null,
-      url: function () {
-        var mi = opts.getModuleIdx();
-        return 'pages/quiz.html?embed=1' + (mi >= 0 ? '&quiz=' + mi : '');
-      },
-      blank: function () { return null; }   // רשימת המבחנים תמיד שימושית
     }
   };
 
@@ -157,9 +144,9 @@
       '<div class="lt-mobilegame">' +
         '<div class="lt-mobilegame__icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></div>' +
         '<h3 class="lt-mobilegame__title">תרגול השיעור</h3>' +
-        '<p class="lt-mobilegame__text">התרגול נפתח במסך מלא, כדי שיהיה נוח לענות מהטלפון. בסיום חוזרים לכאן.</p>' +
-        '<a class="btn btn--gold lt-mobilegame__cta" href="pages/game.html?lesson=' + encodeURIComponent(key) + '">' +
-          '<i class="fa-solid fa-expand" aria-hidden="true"></i> פתח תרגול במסך מלא</a>' +
+        '<p class="lt-mobilegame__text">התרגול נפתח בטאב חדש, והפורטל נשאר פתוח כאן. בסיום סוגרים את הטאב וחוזרים.</p>' +
+        '<a class="btn btn--gold lt-mobilegame__cta" target="_blank" rel="noopener" href="pages/game.html?lesson=' + encodeURIComponent(key) + '">' +
+          '<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> פתח תרגול בטאב חדש</a>' +
       '</div>';
     spec.wrap = null;
     spec.frame = null;
@@ -170,7 +157,7 @@
     var pane = panes[spec.pane];
     if (!pane) return;
 
-    if (spec.pane === 'practice' && isMobile() && opts.getLessonKey()) {
+    if (spec.pane === 'practice' && opts.getLessonKey()) {
       mountMobileGame(spec, pane);
       return;
     }
@@ -254,7 +241,7 @@
       if (!spec.frame) {
         spec.loadedUrl = null;
         /* בטלפון אין iframe, אבל הכרטיס מחזיק את מפתח השיעור: מרעננים אותו */
-        if (k === 'practice' && active === k && isMobile()) mountEmbed(spec);
+        if (k === 'practice' && active === k) mountEmbed(spec);
         return;
       }
       if (spec.loadedUrl !== spec.url()) {
@@ -405,7 +392,7 @@
         /* טעינת דף לא נוחתת לבד בתוך מבחן או תרגול. מי שחוזר לפורטל חוזר
            ללמוד, וזיכרון של "פעם פתחת פה מבחן" לא מצדיק לפתוח לו אותו שוב
            בלי שביקש. בתוך הסשן המעבר בין שיעורים עדיין שומר על הרצף. */
-        if (remembered && remembered !== 'quiz' && remembered !== 'practice') start = remembered;
+        if (remembered && remembered !== 'practice') start = remembered;
       }
 
       activate(start || DEFAULT_TAB, { push: false, force: true, initial: true });

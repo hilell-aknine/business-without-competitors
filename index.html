@@ -936,7 +936,7 @@
          hero while a lesson is open (setHomeIntroVisible). -->
     <a class="v1-strip" id="homeStrip" data-audience="guest" href="hub.html" aria-label="על הקורס">
       <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-      <span class="v1-strip__txt">פורטל הלמידה של <b>עסק ללא מתחרים</b> · <span id="stripCount">131</span> שיעורים<span class="v1-strip__more">, תרגול, מבחנים ומורה AI</span></span>
+      <span class="v1-strip__txt">פורטל הלמידה של <b>עסק ללא מתחרים</b> · <span id="stripCount">131</span> שיעורים<span class="v1-strip__more">, תרגול ומורה AI</span></span>
       <i class="fa-solid fa-arrow-left v1-strip__go" aria-hidden="true"></i>
     </a>
 
@@ -1036,7 +1036,7 @@
           <div class="v1-intro__card">
             <i class="fa-solid fa-dumbbell" aria-hidden="true"></i>
             <h3>תרגול, לא רק צפייה</h3>
-            <p>אתגרים קצרים בסגנון דואולינגו ומבחן לכל מודול, כדי לוודא שהחומר באמת נכנס.</p>
+            <p>אתגרים קצרים בסגנון דואולינגו, כדי לוודא שהחומר באמת נכנס.</p>
           </div>
           <div class="v1-intro__card">
             <i class="fa-solid fa-comments" aria-hidden="true"></i>
@@ -1075,7 +1075,6 @@
         <div class="v1-video__dead-actions">
           <button type="button" class="btn btn--clear btn--sm" data-dead-tab="about"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> אודות השיעור</button>
           <button type="button" class="btn btn--clear btn--sm" data-dead-tab="practice"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> תרגול</button>
-          <button type="button" class="btn btn--clear btn--sm" data-dead-tab="quiz"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> מבחן</button>
         </div>
       </div>
     </section>
@@ -1117,9 +1116,7 @@
         <button class="lt__tab" type="button" role="tab" data-tab="transcript" id="ltTabTranscript" aria-controls="ltPaneTranscript" aria-selected="false" tabindex="-1"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> תמלול</button>
         <button class="lt__tab" type="button" role="tab" data-tab="ai"        id="ltTabAi"        aria-controls="ltPaneAi"        aria-selected="false" tabindex="-1"><i class="fa-solid fa-robot" aria-hidden="true"></i> מורה AI</button>
         <button class="lt__tab" type="button" role="tab" data-tab="case"      id="ltTabCase"      aria-controls="ltPaneCase"      aria-selected="false" tabindex="-1"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> מקרה בוחן</button>
-        <button class="lt__tab" type="button" role="tab" data-tab="resources" id="ltTabResources" aria-controls="ltPaneResources" aria-selected="false" tabindex="-1"><i class="fa-solid fa-download" aria-hidden="true"></i> חומרים</button>
         <button class="lt__tab" type="button" role="tab" data-tab="practice"  id="ltTabPractice"  aria-controls="ltPanePractice"  aria-selected="false" tabindex="-1"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> תרגול</button>
-        <button class="lt__tab" type="button" role="tab" data-tab="quiz"      id="ltTabQuiz"      aria-controls="ltPaneQuiz"      aria-selected="false" tabindex="-1"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> מבחן</button>
         <button class="lt__tab" type="button" role="tab" data-tab="notes"     id="ltTabNotes"     aria-controls="ltPaneNotes"     aria-selected="false" tabindex="-1"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> הערות</button>
       </div>
 
@@ -1166,22 +1163,9 @@
            מתוך /api/case-study (צד שרת, דורש התחברות, מכסה יומית). -->
       <div class="lt__pane" data-pane="case" id="ltPaneCase" role="tabpanel" aria-labelledby="ltTabCase" tabindex="0" hidden></div>
 
-      <!-- Resources -->
-      <div class="lt__pane" data-pane="resources" id="ltPaneResources" role="tabpanel" aria-labelledby="ltTabResources" tabindex="0" hidden>
-        <div id="resourcesContent">
-          <div class="v1-ai__placeholder">
-            <i class="fa-solid fa-download"></i>
-            <p>בחרו שיעור או מודול כדי לראות את החומרים הזמינים</p>
-          </div>
-        </div>
-      </div>
-
       <!-- Practice — מריץ את js/practice.js עצמו על אתגרי השיעור הנוכחי.
            הפריים נבנה בכניסה הראשונה לטאב ואז חי; יציאה וחזרה לא מאבדות סבב. -->
       <div class="lt__pane" data-pane="practice" id="ltPanePractice" role="tabpanel" aria-labelledby="ltTabPractice" tabindex="0" hidden></div>
-
-      <!-- Quiz — מריץ את pages/quiz.html עצמו על מבחן המודול הנוכחי. -->
-      <div class="lt__pane" data-pane="quiz" id="ltPaneQuiz" role="tabpanel" aria-labelledby="ltTabQuiz" tabindex="0" hidden></div>
 
       <!-- Notes -->
       <div class="lt__pane" data-pane="notes" id="ltPaneNotes" role="tabpanel" aria-labelledby="ltTabNotes" tabindex="0" hidden>
@@ -1621,7 +1605,6 @@ function goHome(){
   document.getElementById('aboutMeta').innerHTML = '';
   renderAboutEmptyState();
   document.getElementById('aiContent').innerHTML = `<div class="v1-ai__placeholder"><i class="fa-solid fa-robot"></i><p>בחר שיעור כדי להפעיל את פרוטוקול הלמידה</p></div>`;
-  document.getElementById('resourcesContent').innerHTML = `<div class="v1-ai__placeholder"><i class="fa-solid fa-download"></i><p>בחרו שיעור או מודול כדי לראות את החומרים הזמינים</p></div>`;
   if (window.LessonNotes) window.LessonNotes.render(null);
   document.getElementById('variantsBar').hidden = true;
   renderSidebar(document.getElementById('lessonSearch').value);
@@ -1710,7 +1693,7 @@ function renderHero(){
   }
   if (ctaTextEl) {
     ctaTextEl.textContent = allDone
-      ? 'תרגול ומבחנים'
+      ? 'תרגול'
       : resumeItem ? (resumeLabel ? `המשך מ${resumeLabel}` : 'המשך ללמוד')
       : freshStart ? 'תיכנס לשיעור'
       : 'המשך ללמוד';
@@ -2196,6 +2179,7 @@ function updateAITab(){
 
 function updateResourcesTab(){
   const c = document.getElementById('resourcesContent');
+  if (!c) return; // טאב החומרים הוסר (13.12.2026)
   const cards = [];
   if (currentType === 'seminar') {
     const sem = SEMINARS[currentSi];
