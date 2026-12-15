@@ -17,7 +17,7 @@ const uploaded = read(path.join(W, 'uploaded.json'));
 const FILE = new URL('../js/course-data.js', import.meta.url);
 let src = fs.readFileSync(FILE, 'utf8');
 const ctx = {};
-vm.runInNewContext(src + '\nthis.MODULES = MODULES;', ctx);
+vm.runInNewContext(src + '\nthis.MODULES = MODULES; this.SEMINARS = SEMINARS;', ctx);
 
 let swapped = 0, skipped = 0;
 const problems = [];
@@ -25,7 +25,9 @@ for (const job of jobs) {
   const up = uploaded[String(job.n)];
   if (!up || !up.vid) continue;
   const m = /^m(\d+)-(\d+)-(\d+)$/.exec(job.key);
-  const day = m && ctx.MODULES[+m[1]]?.weeks[+m[2]]?.days[+m[3]];
+  const s = /^s(\d+)-(\d+)$/.exec(job.key); // seminar part, e.g. s1-2
+  const day = m ? ctx.MODULES[+m[1]]?.weeks[+m[2]]?.days[+m[3]]
+    : s ? ctx.SEMINARS[+s[1]]?.parts[+s[2]] : null;
   if (!day) { problems.push(`${job.key}: no such lesson`); continue; }
   if (day.videoId === up.vid) { skipped++; continue; }
   const old = day.videoId;
