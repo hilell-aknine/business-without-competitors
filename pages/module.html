@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="../assets/css/design-tokens.css">
     <link rel="stylesheet" href="../css/shared.css">
+    <link rel="stylesheet" href="../css/covers.css?v=1">
     <link rel="stylesheet" href="../css/global-nav.css?v=4">
     <!-- Feature sheet, tokens only — same pattern as admin.css / track.css.
          Deliberately NOT a fourth CSS system. -->
@@ -107,7 +108,7 @@
 
     // Render hero
     document.getElementById('pageHero').innerHTML = `
-        <div class="hero-icon"><i class="fa-solid ${mod.icon}"></i></div>
+        <img class="cover-art" src="../assets/covers/module-${moduleId + 1}.webp" width="1600" height="900" alt="" fetchpriority="high">
         <div class="hero-badge">
             <span>מודול ${moduleId + 1} מתוך ${MODULES.length}</span>
         </div>

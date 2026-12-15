@@ -1,0 +1,23 @@
+/* covers.css — opening illustrations for the 8 modules and 7 seminars.
+   Files: assets/covers/module-1..8.webp, seminar-1..7.webp (16:9). */
+.cover-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-2xl);
+    border: 1px solid rgba(var(--fg-rgb), 0.08);
+    background: #EAF7FC;
+}
+
+.page-hero .cover-art {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto 1.6rem;
+}
+
+.seminar-section > .cover-art { max-width: 760px; margin: 0 auto 1.5rem; }
+
+/* The art is drawn on ice; on the dark theme it is dimmed slightly. */
+:root[data-theme="dark"] .cover-art { filter: brightness(0.88); }
