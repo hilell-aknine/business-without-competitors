@@ -402,7 +402,7 @@ const MODULES = [
                 days: [
                     { title: 'לבנות תוכנית אופטימיזציה רבעונית', seq: 'יום 1', videoId: 'jSw9ohAykIM', origVideoId: '1ywXUls5nw8' },
                     { title: 'ליישם ארבעת ההרגלים ברבעון', seq: 'יום 2', videoId: 'Qmsh1GNnoXk', origVideoId: 'zT6Gv8xmAYk' },
-                    { title: 'לכתוב שיח מנהיגות יומי', seq: 'יום 3', videoId: 'M6KvJ_DsQtA' },
+                    { title: 'לכתוב שיח מנהיגות יומי', seq: 'יום 3', videoId: '4VEREmuMPW8', origVideoId: 'M6KvJ_DsQtA' },
                     { title: 'לעצב למידה מותאמת אישית בעזרת AI', seq: 'יום 4', videoId: 'R9tTco5eyis' },
                     { title: 'לאפיין ולשפר תהליכים קיימים', seq: 'יום 5', videoId: 'H2Nrq1p_kgo' }
                 ]
@@ -455,7 +455,7 @@ const TRACKS = [
             { key: 'm6-0-2', mi: 6, wi: 0, di: 2, videoId: 'qWKU5jkIxr0', origVideoId: 'JF6T2reo99w', title: 'שיח מנהיגות בחודש ההמראה', context: 'מודול 7 · שבוע 1' },
             { key: 'm7-0-2', mi: 7, wi: 0, di: 2, videoId: 'I9esF3JrWTE', origVideoId: 'ywomR2G4UF8', title: 'ההתנגדויות שלנו לאופטימיזציה', context: 'מודול 8 · שבוע 1' },
             { key: 'm7-1-2', mi: 7, wi: 1, di: 2, videoId: 'EljEs6dIR4o', origVideoId: 'Kf0FkRXN-hk', title: 'שיח מנהיגות בשוטף — להפוך את זה להרגל', context: 'מודול 8 · שבוע 2' },
-            { key: 'm7-2-2', mi: 7, wi: 2, di: 2, videoId: 'M6KvJ_DsQtA', title: 'שיח מנהיגות בשוטף — סיכום המסלול', context: 'מודול 8 · שבוע 3', note: 'הקלטה נוספת של אותו תוכן כמו השיעור הקודם. כך זה מופיע בקורס המקורי.' }
+            { key: 'm7-2-2', mi: 7, wi: 2, di: 2, videoId: '4VEREmuMPW8', origVideoId: 'M6KvJ_DsQtA', title: 'שיח מנהיגות בשוטף — סיכום המסלול', context: 'מודול 8 · שבוע 3', note: 'הקלטה נוספת של אותו תוכן כמו השיעור הקודם. כך זה מופיע בקורס המקורי.' }
         ]
     }
 ];
