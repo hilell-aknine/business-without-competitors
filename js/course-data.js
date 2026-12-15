@@ -392,7 +392,7 @@ const MODULES = [
                 days: [
                     { title: 'לשפר CTR של מודעות קיימות', seq: 'יום 1', videoId: '6QOE8MT0_kw', origVideoId: 'u_Ep1exYO14' },
                     { title: 'לבנות הצעת אופטימיזציה אטומית', seq: 'יום 2', videoId: 'qCQcM9To_4E' },
-                    { title: 'לכתוב שיחת מנהיגות שבועית', seq: 'יום 3', videoId: 'Kf0FkRXN-hk' },
+                    { title: 'לכתוב שיחת מנהיגות שבועית', seq: 'יום 3', videoId: 'EljEs6dIR4o', origVideoId: 'Kf0FkRXN-hk' },
                     { title: 'לזהות שינויים זמניים באסטרטגיה', seq: 'יום 4', videoId: 'zEioiTvMpA4' },
                     { title: 'להוסיף השלכות ספציפיות בטסטים', seq: 'יום 5', videoId: 'sM_xS8r6ggQ' }
                 ]
@@ -454,7 +454,7 @@ const TRACKS = [
             { key: 'm5-2-2', mi: 5, wi: 2, di: 2, videoId: 'YUfpe3SAm48', origVideoId: 'krW4Nmi3mjY', title: 'הכלי לניתוח מודעות', context: 'מודול 6 · שבוע 3' },
             { key: 'm6-0-2', mi: 6, wi: 0, di: 2, videoId: 'qWKU5jkIxr0', origVideoId: 'JF6T2reo99w', title: 'שיח מנהיגות בחודש ההמראה', context: 'מודול 7 · שבוע 1' },
             { key: 'm7-0-2', mi: 7, wi: 0, di: 2, videoId: 'I9esF3JrWTE', origVideoId: 'ywomR2G4UF8', title: 'ההתנגדויות שלנו לאופטימיזציה', context: 'מודול 8 · שבוע 1' },
-            { key: 'm7-1-2', mi: 7, wi: 1, di: 2, videoId: 'Kf0FkRXN-hk', title: 'שיח מנהיגות בשוטף — להפוך את זה להרגל', context: 'מודול 8 · שבוע 2' },
+            { key: 'm7-1-2', mi: 7, wi: 1, di: 2, videoId: 'EljEs6dIR4o', origVideoId: 'Kf0FkRXN-hk', title: 'שיח מנהיגות בשוטף — להפוך את זה להרגל', context: 'מודול 8 · שבוע 2' },
             { key: 'm7-2-2', mi: 7, wi: 2, di: 2, videoId: 'M6KvJ_DsQtA', title: 'שיח מנהיגות בשוטף — סיכום המסלול', context: 'מודול 8 · שבוע 3', note: 'הקלטה נוספת של אותו תוכן כמו השיעור הקודם. כך זה מופיע בקורס המקורי.' }
         ]
     }
