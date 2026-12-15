@@ -400,7 +400,7 @@ const MODULES = [
             {
                 title: 'שבוע 3',
                 days: [
-                    { title: 'לבנות תוכנית אופטימיזציה רבעונית', seq: 'יום 1', videoId: '1ywXUls5nw8' },
+                    { title: 'לבנות תוכנית אופטימיזציה רבעונית', seq: 'יום 1', videoId: 'jSw9ohAykIM', origVideoId: '1ywXUls5nw8' },
                     { title: 'ליישם ארבעת ההרגלים ברבעון', seq: 'יום 2', videoId: 'zT6Gv8xmAYk' },
                     { title: 'לכתוב שיח מנהיגות יומי', seq: 'יום 3', videoId: 'M6KvJ_DsQtA' },
                     { title: 'לעצב למידה מותאמת אישית בעזרת AI', seq: 'יום 4', videoId: 'R9tTco5eyis' },
