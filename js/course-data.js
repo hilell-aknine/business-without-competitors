@@ -394,7 +394,7 @@ const MODULES = [
                     { title: 'לבנות הצעת אופטימיזציה אטומית', seq: 'יום 2', videoId: 'qCQcM9To_4E' },
                     { title: 'לכתוב שיחת מנהיגות שבועית', seq: 'יום 3', videoId: 'EljEs6dIR4o', origVideoId: 'Kf0FkRXN-hk' },
                     { title: 'לזהות שינויים זמניים באסטרטגיה', seq: 'יום 4', videoId: '2rc0-aIr8fM', origVideoId: 'zEioiTvMpA4' },
-                    { title: 'להוסיף השלכות ספציפיות בטסטים', seq: 'יום 5', videoId: 'sM_xS8r6ggQ' }
+                    { title: 'להוסיף השלכות ספציפיות בטסטים', seq: 'יום 5', videoId: '8jL1nsIrtcA', origVideoId: 'sM_xS8r6ggQ' }
                 ]
             },
             {
