@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   // YouTube ids of the 10X explainers. null = not made yet.
-  var VIDEOS = { 0: null, 1: null, 2: null };
+  var VIDEOS = { 0: 'NtUQxDmxbsQ', 1: null, 2: null };
   var PATHS = {
     habit: { icon: '🔁', title: 'צימוד הרגלים', desc: 'מלבישים דבר אחד קטן מהמודל על הרגל שכבר יש לך.' },
     roleplay: { icon: '🎬', title: 'סימולציה', desc: 'המורה משחק דמות, אתה מיישם את המודל בשיחה ומקבל פידבק.' },
