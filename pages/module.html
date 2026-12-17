@@ -144,6 +144,10 @@
             resourcesHtml += `<a href="${tool.url}" target="_blank" class="resource-link gold-link"><i class="fa-solid ${tool.icon}"></i> ${tool.label}</a>`;
         });
     }
+    // לימוד 10X: test on the first three modules (2026-12-17)
+    if (moduleId <= 2) {
+        resourcesHtml += `<a href="limud.html?m=${moduleId}" class="resource-link gold-link"><i class="fa-solid fa-bolt"></i> לימוד 10X: סרטון ותרגול</a>`;
+    }
     document.getElementById('resourcesBar').innerHTML = resourcesHtml;
 
     // Render weeks

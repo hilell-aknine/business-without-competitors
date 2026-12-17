@@ -1,0 +1,33 @@
+/* limud.css: pages/limud.html (לימוד 10X). Adds to sandbox.css, brand channels only. */
+.lmd-mods { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; margin-top: .6rem; }
+.lmd-mods a { text-decoration: none; display: inline-flex; align-items: center; }
+.lmd-mods a[aria-current] { background: rgba(var(--brand-rgb), .12); border-color: rgb(var(--brand-rgb)); font-weight: 700; }
+.lmd-video { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: rgba(var(--brand2-rgb), .1); display: grid; place-items: center; text-align: center; }
+.lmd-video iframe { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; }
+.lmd-video p { margin: 0; padding: 1rem; line-height: 1.6; }
+.lmd-sum { line-height: 1.75; margin: 0 0 1rem; }
+.lmd-step { border: 1px solid rgba(var(--fg-rgb), .12); border-radius: 14px; margin-top: .55rem; background: rgba(var(--bg-rgb), .45); }
+.lmd-step summary { display: flex; gap: .7rem; align-items: center; padding: .75rem .85rem; cursor: pointer; font-weight: 700; list-style: none; min-block-size: 44px; }
+.lmd-step summary::-webkit-details-marker { display: none; }
+.lmd-step summary::after { content: '+'; margin-inline-start: auto; font-size: 1.2rem; color: rgb(var(--brand-rgb)); }
+.lmd-step[open] summary::after { content: '−'; }
+.lmd-step summary:focus-visible, .lmd-check input:focus-visible, .lmd-path:focus-visible { outline: 2px solid rgb(var(--brand-rgb)); outline-offset: 2px; }
+.lmd-n { flex: 0 0 30px; block-size: 30px; border-radius: 50%; display: grid; place-items: center; font-size: .85rem; border: 2px solid rgba(var(--fg-rgb), .2); }
+.lmd-n.is-hit, .lmd-hits li.is-hit { background: rgb(var(--brand2-rgb)); border-color: rgb(var(--brand2-rgb)); color: rgb(var(--on-brand-rgb)); }
+.lmd-step__body { padding: 0 1rem 1rem; line-height: 1.7; font-size: .95rem; }
+.lmd-step__body p { margin: .5rem 0; }
+.lmd-src { padding: .6rem .85rem; background: rgba(var(--brand2-rgb), .09); border-radius: 10px; }
+.lmd-src a { color: rgb(var(--brand2-rgb)); }
+.lmd-tr { margin: .4rem 0 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
+.lmd-bar { block-size: 8px; border-radius: 99px; background: rgba(var(--fg-rgb), .1); overflow: hidden; margin: .6rem 0; }
+.lmd-bar i { display: block; block-size: 100%; background: rgb(var(--brand2-rgb)); transition: inline-size .3s; }
+.lmd-check { display: flex; gap: .7rem; align-items: flex-start; padding: .55rem 0; line-height: 1.55; cursor: pointer; }
+.lmd-check input { inline-size: 22px; block-size: 22px; flex: 0 0 22px; accent-color: rgb(var(--brand2-rgb)); }
+.lmd-paths { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+.lmd-path { text-align: start; font: inherit; color: inherit; cursor: pointer; padding: .9rem; border-radius: 14px; background: rgba(var(--bg-rgb), .6); border: 1px solid rgba(var(--fg-rgb), .18); line-height: 1.55; }
+.lmd-path:hover { border-color: rgb(var(--brand-rgb)); }
+.lmd-path b { display: block; margin-bottom: .2rem; }
+.lmd-path span { font-size: .87rem; }
+.lmd-hits { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 .8rem; padding: 0; list-style: none; }
+.lmd-hits li { font-size: .78rem; padding: .2rem .6rem; border-radius: 99px; border: 1px solid rgba(var(--fg-rgb), .18); }
+@media (prefers-reduced-motion: reduce) { .lmd-bar i { transition: none; } }
