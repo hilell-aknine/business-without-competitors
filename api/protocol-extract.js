@@ -9,7 +9,7 @@
 
 import { callAI, streamToClient } from './_lib/providers.js';
 import { STAGE1_SYSTEM } from './_lib/prompts.js';
-import { fetchTranscript } from './transcript.js';
+import { fetchTranscript } from './_lib/transcript.js';
 import { passesGuard, requireAuth } from './_lib/guard.js';
 import { loadKb } from './_lib/kb.js';
 

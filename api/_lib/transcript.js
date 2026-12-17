@@ -2,7 +2,7 @@
 // Strategy: scrape the watch page, find captionTracks, request the JSON3 transcript.
 // Returns { ok: true, transcript } or { ok: false, reason }.
 
-import { passesGuard, requireAuth } from './_lib/guard.js';
+import { passesGuard, requireAuth } from './guard.js';
 
 const transcriptCache = new Map(); // videoId -> { ts, transcript }
 const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
