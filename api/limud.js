@@ -32,6 +32,8 @@ function modelText(m) {
     out.push(`טעות נפוצה: ${s.mistake}`, '');
   }
   out.push('צ\'ק-ליסט:', ...m.checklist.map(c => `- ${c.q} (שלב ${c.step})`));
+  // What the finished video got wrong or left out; the model above is the correct version.
+  if (m.videoFixes) out.push('', 'דיוקים לסרטון שהלומד ראה (אם הוא מצטט את הסרטון, הגרסה כאן היא הנכונה):', ...m.videoFixes.map(x => `- ${x}`));
   return out.join('\n');
 }
 

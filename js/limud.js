@@ -71,6 +71,13 @@
       : '<p><strong>הסרטון עוד לא מוכן.</strong><br>בינתיים אפשר לקרוא כאן את המודל ולתרגל עם המורה.</p>') + '</div>';
   }
 
+  // Where the finished video differs from the course.
+  function fixesHtml() {
+    if (!VIDEOS[idx] || !model.videoFixes) return '';
+    return '<details class="lmd-step"><summary>דיוקים לסרטון לפי הקורס</summary><div class="lmd-step__body"><ul class="lmd-tr">' +
+      model.videoFixes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></details>';
+  }
+
   function stepHtml(s) {
     var e = s.sourceExample;
     return '<details class="lmd-step"><summary><span class="lmd-n" data-n="' + s.n + '">' + s.n + '</span>' + esc(s.name) + '</summary><div class="lmd-step__body">' +
@@ -83,7 +90,7 @@
 
   function render() {
     view.innerHTML =
-      '<section class="sbx-card"><h2>1. הסרטון</h2>' + videoHtml() + '</section>' +
+      '<section class="sbx-card"><h2>1. הסרטון</h2>' + videoHtml() + fixesHtml() + '</section>' +
       '<section class="sbx-card"><h2>2. המודל: ' + esc(model.modelName) + '</h2><p class="lmd-sum">' + esc(model.modelSummary) + '</p>' + model.steps.map(stepHtml).join('') + '</section>' +
       '<section class="sbx-card"><h2>3. צ\'ק-ליסט</h2><p class="sbx-hint" id="lmdCount"></p><div class="lmd-bar"><i id="lmdBar"></i></div>' +
       model.checklist.map(function (c, i) {
