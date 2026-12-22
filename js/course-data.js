@@ -237,7 +237,7 @@ const MODULES = [
                     { title: 'להגדיר את נקודת התיקון של הלקוח', seq: 'יום 2', videoId: 'F_KXh0ZZB0M' },
                     { title: 'יום 3 (צביקה)', videoId: 'yhMCeGOe1YA' },
                     { title: 'להגדיר את ההרגלים האטומים של הלקוח', seq: 'יום 4', videoId: 'UQge4OvcvqA' },
-                    { title: 'יום 5 - משימת הטמעה', videoId: 'hPNvwNpgJaE' }
+                    { title: 'יום 5 - משימת הטמעה', videoId: 'bsLzRdle1fA', origVideoId: 'hPNvwNpgJaE' }
                 ]
             }
         ]
