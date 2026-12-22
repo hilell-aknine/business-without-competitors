@@ -236,7 +236,7 @@ const MODULES = [
                     { title: 'לזהות את המוצר שמשנה לך את החיים', seq: 'יום 1', videoId: 'G4izsR_45Wk' },
                     { title: 'להגדיר את נקודת התיקון של הלקוח', seq: 'יום 2', videoId: 'F_KXh0ZZB0M' },
                     { title: 'יום 3 (צביקה)', videoId: 'yhMCeGOe1YA' },
-                    { title: 'להגדיר את ההרגלים האטומים של הלקוח', seq: 'יום 4', videoId: 'UQge4OvcvqA' },
+                    { title: 'להגדיר את ההרגלים האטומים של הלקוח', seq: 'יום 4', videoId: '-jUKvy6CW8A', origVideoId: 'UQge4OvcvqA' },
                     { title: 'יום 5 - משימת הטמעה', videoId: 'bsLzRdle1fA', origVideoId: 'hPNvwNpgJaE' }
                 ]
             }
