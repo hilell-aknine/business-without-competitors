@@ -31,7 +31,7 @@ const SEMINARS = [
         description: 'למדו לזהות את ה"בורות" שמפילים עסקים ואת ה"סולמות" שמאיצים צמיחה. סמינר פרקטי שמלמד איך לנווט נכון בין הטעויות הנפוצות לבין ההזדמנויות האמיתיות.',
         icon: 'fa-chess',
         parts: [
-            { title: 'חלק א׳', videoId: 'tQXFIkvkk6o' },
+            { title: 'חלק א׳', videoId: 'e3mRuRDm74w', origVideoId: 'tQXFIkvkk6o' },
             { title: 'חלק ב׳', videoId: '1Z0_hcg0qbE' },
             { title: 'חלק ג׳', videoId: 'Mqe-0arFscQ' }
         ],
