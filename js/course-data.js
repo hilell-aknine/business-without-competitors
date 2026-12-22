@@ -64,7 +64,7 @@ const SEMINARS = [
         description: 'מה קורה אחרי שבניתם מוצר מנצח? סמינר שמלמד איך להפוך מוצר בודד לתנועה שלמה — מותג שמוביל שינוי, קהילה שצומחת, ומהפכה שמשנה את השוק.',
         icon: 'fa-flag',
         parts: [
-            { title: 'חלק א׳', videoId: '_bZtgSCxOPo' },
+            { title: 'חלק א׳', videoId: 'BhNx_uIK5Pk', origVideoId: '_bZtgSCxOPo' },
             { title: 'חלק ב׳', videoId: 'yPeOpn09dY8' }
         ],
         presentationUrl: 'https://docs.google.com/presentation/d/13refExLNPw-ut3GQKIjVtzb4Gcc3FSvA/edit?usp=sharing&ouid=105866972918707903553&rtpof=true&sd=true'
