@@ -404,7 +404,7 @@ const MODULES = [
                     { title: 'ליישם ארבעת ההרגלים ברבעון', seq: 'יום 2', videoId: 'Qmsh1GNnoXk', origVideoId: 'zT6Gv8xmAYk' },
                     { title: 'לכתוב שיח מנהיגות יומי', seq: 'יום 3', videoId: '4VEREmuMPW8', origVideoId: 'M6KvJ_DsQtA' },
                     { title: 'לעצב למידה מותאמת אישית בעזרת AI', seq: 'יום 4', videoId: 'jeUv3I6Lfxk', origVideoId: 'R9tTco5eyis' },
-                    { title: 'לאפיין ולשפר תהליכים קיימים', seq: 'יום 5', videoId: 'H2Nrq1p_kgo' }
+                    { title: 'לאפיין ולשפר תהליכים קיימים', seq: 'יום 5', videoId: '65hWxxUx1bo', origVideoId: 'H2Nrq1p_kgo' }
                 ]
             }
         ]
