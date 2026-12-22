@@ -8,7 +8,7 @@ const SEMINARS = [
         description: 'סמינר פתיחה מרתק שמציג את השיטה האטומית ומלמד כיצד לבנות עסק שמתנהל מחוץ לתחרות. תגלו את העקרונות שהופכים בעל עסק רגיל לאוטוריטה בתחומו.',
         icon: 'fa-rocket',
         parts: [
-            { title: 'חלק א׳', videoId: 'xiOdeSKL5yQ' },
+            { title: 'חלק א׳', videoId: '3m_uXrZ3tu0', origVideoId: 'xiOdeSKL5yQ' },
             { title: 'חלק ב׳', videoId: 'g6274N0WWHY' }
         ],
         presentationUrl: 'https://docs.google.com/presentation/d/166_NWujaCTtYkGfJYD5RXSKn5wdpXjku/edit?usp=sharing&ouid=105866972918707903553&rtpof=true&sd=true'
