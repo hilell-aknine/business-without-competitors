@@ -21,7 +21,7 @@ const SEMINARS = [
         parts: [
             { title: 'חלק א׳', videoId: 'K-l5LC_jWmk', origVideoId: 'Nmmc2UQ2Iwc' },
             { title: 'חלק ב׳', videoId: 'HKJxIPSa-Gk', origVideoId: 'ii2h4PKEgjo' },
-            { title: 'חלק ג׳', videoId: 'CHEQ8f9b3Is' }
+            { title: 'חלק ג׳', videoId: 'sHv9IOc81io', origVideoId: 'CHEQ8f9b3Is' }
         ],
         presentationUrl: 'https://docs.google.com/presentation/d/15FbVFGGLNopX36WAfirzP-5dE3kU0WPj/edit?usp=sharing&ouid=105866972918707903553&rtpof=true&sd=true'
     },
