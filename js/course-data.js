@@ -53,7 +53,7 @@ const SEMINARS = [
         description: 'גלו את הפרוטוקול המובנה לאיסוף, ניתוח ויישום פידבק שמאפשר לכם לשפר את העסק בצורה מתמדת ומדויקת. מהלקוחות, מהשוק ומהנתונים.',
         icon: 'fa-comments',
         parts: [
-            { title: 'חלק א׳', videoId: 'lD9oHPWa6JY' },
+            { title: 'חלק א׳', videoId: 'xNVqZr6JVZw', origVideoId: 'lD9oHPWa6JY' },
             { title: 'חלק ב׳', videoId: 'fpemqwGE_Es' }
         ],
         presentationUrl: 'https://docs.google.com/presentation/d/1HR86z6rZb4ugzyUSlSNy3sHdWbGBjc6z/edit?usp=sharing&ouid=105866972918707903553&rtpof=true&sd=true'
