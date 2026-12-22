@@ -43,7 +43,7 @@ const SEMINARS = [
         description: 'סמינר ממוקד על תכנון ובניית מסע לקוח שמוביל בצורה טבעית מחשיפה ראשונית ועד להמרה. תלמדו לבחור את המסלול הנכון עבור העסק והקהל שלכם.',
         icon: 'fa-route',
         parts: [
-            { title: 'הסמינר המלא', videoId: 'ylLhKHfgb38' }
+            { title: 'הסמינר המלא', videoId: '_wQYqOIFedE', origVideoId: 'ylLhKHfgb38' }
         ],
         presentationUrl: 'https://docs.google.com/presentation/d/16ES-WJqyOC4-qMiJvtrowNXrgDDWznN6/edit?usp=sharing&ouid=105866972918707903553&rtpof=true&sd=true'
     },
