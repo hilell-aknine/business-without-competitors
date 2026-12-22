@@ -8,6 +8,12 @@
 
    URL: ?c=<course id>#l=<lesson number>
    Progress: table private_course_progress (own rows) + a per-user local cache.
+
+   Optional fields in a lesson's workbook (2026-12-22):
+     today   string, one small action, shown first in the summary and workbook
+     claims  [{claim, note}], disputed claims, collapsed under the summary
+     kind: 'limud' + limud: a practice lesson. The model, checklist and practice
+             (js/limud-core.js) replace the tabs. Teacher: api/limud.js.
    ========================================================================== */
 (function () {
   'use strict';
@@ -29,6 +35,7 @@
     current: null,      // ord
     tab: 'summary',
     chat: {},           // ord -> [{role, content}]
+    practice: {},       // ord -> the mounted element of a practice lesson
     loadedFor: null,
   };
 
@@ -81,6 +88,7 @@
     if (!user) { state.loadedFor = null; showLogin(); return; }
     if (state.loadedFor === user.id) return;
     state.loadedFor = user.id;
+    state.practice = {};
     showState('<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span>טוען…</span>');
 
     var sb = window.bwcSupabase;
@@ -205,7 +213,7 @@
   function lessonBtn(l) {
     var active = l.ord === state.current;
     var done = !!state.done[l.ord];
-    var icon = done ? 'fa-circle-check' : (l.video_type === 'youtube' || l.video_type === 'vimeo' ? 'fa-circle-play' : 'fa-file-lines');
+    var icon = done ? 'fa-circle-check' : isPractice(l) ? 'fa-dumbbell' : (l.video_type === 'youtube' || l.video_type === 'vimeo' ? 'fa-circle-play' : 'fa-file-lines');
     return '<button type="button" class="pc-les' + (active ? ' is-active' : '') + (done ? ' is-done' : '') + '" data-ord="' + l.ord + '"' +
       (active ? ' aria-current="true"' : '') + '>' +
       '<i class="fa-solid ' + icon + '" aria-hidden="true"></i>' +
@@ -218,6 +226,16 @@
     var st = stageList().find(function (s) { return s.ord === l.stage_ord; });
     var m = st && (st.modules || []).find(function (x) { return x.ord === l.module_ord; });
     return [st && st.title, m && m.title].filter(Boolean).map(esc).join(' <span aria-hidden="true">›</span> ');
+  }
+
+  function isPractice(l) {
+    var w = l.workbook;
+    return !!(w && w.kind === 'limud' && w.limud && Array.isArray(w.limud.steps) && window.bwcLimud);
+  }
+  // A lesson built without a video (a book chapter, a practice) needs no empty video box.
+  function hideVideo(l) {
+    var some = function (a) { return Array.isArray(a) && a.length > 0; };
+    return l.video_type === 'none' && !!(l.summary || some(l.key_points) || some(l.practice_questions) || isPractice(l));
   }
 
   function videoHtml(l) {
@@ -239,7 +257,8 @@
     if (!l) return;
     state.current = ord;
     try { history.replaceState(null, '', location.pathname + location.search + '#l=' + ord); } catch (_) { /* file:// */ }
-    $('pcVideo').innerHTML = videoHtml(l);
+    $('pcVideo').hidden = hideVideo(l);
+    $('pcVideo').innerHTML = $('pcVideo').hidden ? '' : videoHtml(l);
     $('pcCrumbs').innerHTML = crumbs(l);
     $('pcLessonTitle').textContent = l.title;
     var idx = state.lessons.indexOf(l);
@@ -262,6 +281,11 @@
   }
 
   function renderTabs() {
+    var practice = isPractice(state.byOrd[state.current]);
+    $('pcTabs').hidden = practice;
+    $('pcPanel').setAttribute('role', practice ? 'region' : 'tabpanel');
+    if (practice) { $('pcPanel').setAttribute('aria-label', 'תרגול'); renderPractice(); return; }
+    $('pcPanel').removeAttribute('aria-label');
     $('pcTabs').innerHTML = TABS.map(function (t) {
       var sel = t.id === state.tab;
       return '<button type="button" role="tab" class="pc-tab' + (sel ? ' is-active' : '') + '" data-tab="' + t.id + '" aria-selected="' + sel + '">' +
@@ -275,12 +299,66 @@
       '<span>חומר הלימוד לשיעור הזה עוד לא הוכן. הכותרת והסרטון (אם יש) זמינים, הסיכום והתרגול יתווספו כשהתמלול יעובד.</span></div>';
   }
 
+  // The element is kept per lesson, so an open exercise (and an answer still on
+  // its way) survives a visit to another lesson.
+  function renderPractice() {
+    var ord = state.current;
+    var p = $('pcPanel');
+    p.innerHTML = '';
+    if (state.practice[ord]) { p.appendChild(state.practice[ord]); return; }
+    var view = state.practice[ord] = document.createElement('div');
+    view.className = 'pc-limud';
+    p.appendChild(view);
+    var courseId = state.course.id;
+    window.bwcLimud.mount({
+      view: view, model: state.byOrd[ord].workbook.limud, showProblem: true, noExample: 'אין לשלב הזה דוגמה מהספר.',
+      storeKey: 'bwc_pc_limud_v1:' + state.user.id + ':' + courseId + ':' + ord,
+      exampleLink: function (e) {
+        var src = state.byOrd[e.lessonOrd];
+        return src ? '<a href="#l=' + src.ord + '">לשיעור: ' + esc(src.title) + '</a>' : '';
+      },
+      call: function (payload) {
+        return window.bwcSupabase.auth.getSession().then(function (s) {
+          var token = s && s.data && s.data.session && s.data.session.access_token;
+          if (!token) return { status: 401, data: {} };
+          return fetch('/api/limud', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+            body: JSON.stringify(Object.assign({ courseId: courseId, ord: ord }, payload)),
+          }).then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, data: j }; });
+          });
+        });
+      },
+    });
+  }
+
+  function todayHtml(w) {
+    return w && w.today
+      ? '<section class="pc-today"><h3 class="pc-today__title"><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i> הצעד להיום</h3><p>' + esc(w.today) + '</p></section>'
+      : '';
+  }
+  function claimsHtml(w) {
+    var list = w && Array.isArray(w.claims) ? w.claims.filter(function (c) { return c && c.claim; }) : [];
+    return list.length
+      ? '<details class="pc-claims"><summary>כדאי לדעת: טענות שנויות במחלוקת</summary><ul>' + list.map(function (c) {
+          return '<li><strong>' + esc(c.claim) + '</strong>' + (c.note ? '<span>' + esc(c.note) + '</span>' : '') + '</li>';
+        }).join('') + '</ul></details>'
+      : '';
+  }
+  // Paragraphs only for lessons in the newer format; older summaries stay one block.
+  function summaryHtml(l) {
+    var w = l.workbook;
+    var parts = w && (w.today || w.claims) ? l.summary.split(/\n\s*\n/) : [l.summary];
+    return parts.map(function (t) { return '<p class="pc-text">' + esc(t) + '</p>'; }).join('');
+  }
+
   function renderPanel() {
     var l = state.byOrd[state.current];
     var p = $('pcPanel');
     var ready = l.content_status === 'ready';
     if (state.tab === 'summary') {
-      p.innerHTML = ready && l.summary ? '<p class="pc-text">' + esc(l.summary) + '</p>' : pendingNote();
+      p.innerHTML = todayHtml(l.workbook) + (ready && l.summary ? summaryHtml(l) + claimsHtml(l.workbook) : pendingNote());
     } else if (state.tab === 'points') {
       var pts = Array.isArray(l.key_points) ? l.key_points : [];
       p.innerHTML = pts.length ? '<ol class="pc-points">' + pts.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : pendingNote();
@@ -289,7 +367,7 @@
     } else if (state.tab === 'workbook') {
       var w = l.workbook;
       if (!w) { p.innerHTML = pendingNote(); return; }
-      p.innerHTML =
+      p.innerHTML = todayHtml(w) +
         (w.intro ? '<p class="pc-text">' + esc(w.intro) + '</p>' : '') +
         (Array.isArray(w.exercises) && w.exercises.length ? '<h3 class="pc-h3">תרגילים</h3><ol class="pc-points">' + w.exercises.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') +
         (Array.isArray(w.reflection) && w.reflection.length ? '<h3 class="pc-h3">שאלות לרפלקציה</h3><ul class="pc-points pc-points--q">' + w.reflection.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '');
@@ -430,6 +508,8 @@
     $('pcPanel').addEventListener('click', function (e) {
       var b = e.target.closest('.pc-opt');
       if (b) answer(Number(b.getAttribute('data-q')), Number(b.getAttribute('data-o')));
+      var link = e.target.closest('.lmd-src a'); // from a practice step to its chapter, at the top
+      if (link) { e.preventDefault(); select(Number(link.hash.slice(3)), true); }
     });
     $('pcDone').addEventListener('click', toggleDone);
     $('pcPrev').addEventListener('click', function () { step(-1); });

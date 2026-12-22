@@ -7,6 +7,11 @@
 //      path: 'habit' | 'roleplay' | 'investigate'  (stage 2 of the limud-10x skill)
 //                                    -> { ok, reply, steps, done, turn, limit, remaining }
 // Auth: guard + Supabase JWT + the daily cap shared with the training room ('sandbox').
+//
+// Private courses (2026-12-22): { courseId, ord } instead of moduleIdx. The full
+// model is the JSON in private_course_lessons.tutor_grounding, read with the
+// caller's own token, so the row-level grant decides (as in private-coach.js):
+// no grant = no row = 404. Same exercises, worded for a book instead of a video.
 
 import { callAI } from './_lib/providers.js';
 import { passesGuard, requireAuth } from './_lib/guard.js';
@@ -16,6 +21,11 @@ import { consume } from './_lib/quota.js';
 const MODEL = process.env.LIMUD_MODEL || 'claude-sonnet-5-5'; // compared 17.12: Haiku broke character and wrote the learner's answers for him
 const LIMITS = { habit: 6, roleplay: 8, investigate: 10 }; // learner turns per exercise
 const MAX_MSG = 4000;
+const COURSE_ID_RE = /^[a-z0-9-]{2,40}$/;
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://hiosnmkszdktirpfzjqi.supabase.co';
+// The public anon key, the same one js/supabase-config.js ships.
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY ||
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhpb3NubWtzemRrdGlycGZ6anFpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0MjkyNzksImV4cCI6MjA5NDAwNTI3OX0.05RyNeLVWLXDMUVBV-C7kq2e0hamg5oQttMiKp8UaMQ';
 
 async function readJsonBody(req) {
   if (req.body && typeof req.body === 'object') return req.body;
@@ -24,11 +34,58 @@ async function readJsonBody(req) {
   try { return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}') || {}; } catch { return {}; }
 }
 
-function modelText(m) {
+// A lesson that is not a practice lesson has prose in tutor_grounding, not a model.
+export function parseModel(text) {
+  let m;
+  try { m = JSON.parse(text); } catch { return null; }
+  const p = m && m.practice;
+  const ok = m && m.modelName && Array.isArray(m.steps) && m.steps.length && m.steps.every(s => s && Number.isInteger(s.n)) &&
+    Array.isArray(m.checklist) && p && p.habit?.question && Array.isArray(p.habit.ideas) &&
+    p.investigate?.question && Array.isArray(p.investigate.perStep) &&
+    Array.isArray(p.roleplay) && p.roleplay.every(r => r && r.id && r.firstLine && Array.isArray(r.steps));
+  return ok ? m : null;
+}
+
+// Returns { model } or { status, reason }.
+async function courseModel(req, body) {
+  const { courseId, ord } = body;
+  if (typeof courseId !== 'string' || !COURSE_ID_RE.test(courseId) || !Number.isInteger(ord) || ord < 1 || ord > 10000) {
+    return { status: 400, reason: 'bad_lesson' };
+  }
+  const token = /^Bearer\s+(.+)$/i.exec(req.headers.authorization || '')[1].trim();
+  let rows = null;
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/private_course_lessons` +
+      `?course_id=eq.${encodeURIComponent(courseId)}&ord=eq.${ord}&select=tutor_grounding`, {
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}`, 'Accept-Profile': 'public' },
+    });
+    if (r.ok) rows = await r.json();
+  } catch (err) {
+    console.error(`[limud] lesson read failed: ${err.message}`);
+    return { status: 503, reason: 'lesson_unavailable' };
+  }
+  // No row = no grant, or no such lesson. Same answer for both on purpose.
+  if (!Array.isArray(rows) || !rows[0]) return { status: 404, reason: 'not_found' };
+  const model = parseModel(rows[0].tutor_grounding);
+  return model ? { model } : { status: 404, reason: 'no_model' };
+}
+
+// What the browser may see: notes are internal; "success" and the hint ideas
+// would give the answer away. Also used by the private-course builder.
+export function publicModel(m) {
+  const { notes, practice, ...pub } = m;
+  return { ...pub, practice: {
+    habit: { question: practice.habit.question },
+    investigate: { question: practice.investigate.question },
+    roleplay: practice.roleplay.map(({ success, ...r }) => r),
+  } };
+}
+
+function modelText(m, book) {
   const out = [`המודל: ${m.modelName}`, m.modelSummary, `הבעיה שהוא פותר: ${m.problem}`, ''];
   for (const s of m.steps) {
     out.push(`שלב ${s.n}: ${s.name}`, `מה עושים: ${s.what}`, `למה זה עובד: ${s.why}`);
-    if (s.sourceExample) out.push(`דוגמת מקור מהקורס: ${s.sourceExample.text}`);
+    if (s.sourceExample) out.push(`דוגמת מקור ${book ? 'מהספר' : 'מהקורס'}: ${s.sourceExample.text}`);
     out.push(`טעות נפוצה: ${s.mistake}`, '');
   }
   out.push('צ\'ק-ליסט:', ...m.checklist.map(c => `- ${c.q} (שלב ${c.step})`));
@@ -37,10 +94,10 @@ function modelText(m) {
   return out.join('\n');
 }
 
-const BASE = [
-  'אתה מורה בשיטת "לימוד 10X". הלומד צפה עכשיו בסרטון שמלמד את המודל שלמעלה, ועכשיו מתרגלים אותו בפועל. המטרה: שהוא יישם את השלבים בעצמו, לא שישמע עליהם שוב.',
+const base = (book) => [
+  'אתה מורה בשיטת "לימוד 10X". ' + (book ? 'הלומד קרא עכשיו את המודל שלמעלה, שזוקק מתוך ספר' : 'הלומד צפה עכשיו בסרטון שמלמד את המודל שלמעלה') + ', ועכשיו מתרגלים אותו בפועל. המטרה: שהוא יישם את השלבים בעצמו, לא שישמע עליהם שוב.',
   'חוקים מחייבים:',
-  '1. עבוד רק עם המודל שלמעלה ועם שמות השלבים שלו. אל תמציא שלבים, ואל תייחס למרצים או לקורס דברים שלא כתובים שם.',
+  '1. עבוד רק עם המודל שלמעלה ועם שמות השלבים שלו. אל תמציא שלבים, ואל תייחס ' + (book ? 'לספר או למחבר שלו' : 'למרצים או לקורס') + ' דברים שלא כתובים שם.',
   '2. בכל תור בקשה אחת בלבד מהלומד. אל תפתור במקומו ואל תכתוב לו נוסח מוכן להעתקה, גם לא כ"למשל". אם הוא תקוע, תן רמז קטן אחד.',
   '3. הפידבק קצר ומדויק: מה בדיוק עבד במה שכתב ומה חסר, תוך ציון שם השלב. בלי מחמאות ריקות. אם התשובה כללית או לא מיישמת את השלב, אמור זאת ישר ובקש ניסוח קונקרטי.',
   '4. עברית פשוטה ויומיומית, לשון זכר, עד 110 מילים בתור, בלי מקף ארוך.',
@@ -106,16 +163,17 @@ export default async function handler(req, res) {
   if (!userId) return;
 
   const body = await readJsonBody(req);
-  const m = [0, 1, 2].includes(body.moduleIdx) ? loadKb(`limud-m${body.moduleIdx}`) : null;
+  const book = body.courseId !== undefined;
+  let m;
+  if (book) {
+    const found = await courseModel(req, body);
+    if (!found.model) { res.status(found.status).json({ ok: false, reason: found.reason }); return; }
+    m = found.model;
+  } else m = [0, 1, 2].includes(body.moduleIdx) ? loadKb(`limud-m${body.moduleIdx}`) : null;
   if (!m) { res.status(404).json({ ok: false, reason: 'no_model' }); return; }
 
   if (body.action === 'model') {
-    const { notes, practice, ...pub } = m; // notes are internal; "success" would give the answer away
-    res.status(200).json({ ok: true, model: { ...pub, practice: {
-      habit: { question: practice.habit.question },
-      investigate: { question: practice.investigate.question },
-      roleplay: practice.roleplay.map(({ success, ...r }) => r),
-    } } });
+    res.status(200).json({ ok: true, model: publicModel(m) });
     return;
   }
 
@@ -133,14 +191,14 @@ export default async function handler(req, res) {
   const limit = LIMITS[path];
   const opening = path === 'roleplay' ? sc.firstLine : m.practice[path].question;
   const system = [
-    BASE, '', pathPrompt(m, path, sc), '',
+    base(book), '', pathPrompt(m, path, sc), '',
     `התרגיל כבר נפתח, והמשפט הראשון שהלומד ראה ממך היה: "${opening}"`,
     turn >= limit
       ? 'זה התור האחרון. סיים עכשיו את התרגיל בכל מקרה, עם סיכום כן לפי חוק 8, והוסף [[סיום]].'
       : `זה תור ${turn} מתוך ${limit} לכל היותר.`,
   ].join('\n');
 
-  const r = await callAI(system, history, { model: MODEL, maxTokens: 4000, cachePrefix: modelText(m) });
+  const r = await callAI(system, history, { model: MODEL, maxTokens: 4000, cachePrefix: modelText(m, book) });
   if (!r.text) { res.status(503).json({ ok: false, reason: 'all_providers_failed' }); return; }
   const out = parseReply(r.text, m.steps.map(s => s.n));
   res.status(200).json({ ok: true, ...out, done: out.done || turn >= limit, turn, limit, remaining: q.remaining });

@@ -86,6 +86,53 @@ body { background: rgb(var(--bg-rgb)); color: var(--text-primary); }
 }
 .pc-pending i { color: rgb(var(--accent-rgb)); margin-block-start: .25rem; }
 
+/* ---------- the step for today, disputed claims ---------- */
+.pc-today {
+  margin: 0 0 1.2rem; padding: 1rem 1.1rem; border-radius: var(--radius-lg);
+  background: rgba(var(--brand-rgb), .08); border: 1px solid rgba(var(--brand-rgb), .3);
+}
+.pc-today__title { font-size: 1rem; margin: 0 0 .35rem; color: rgb(var(--brand-rgb)); }
+.pc-today p { margin: 0; line-height: 1.8; }
+.pc-claims { margin-block-start: 1.2rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
+.pc-claims summary { padding: .8rem 1rem; min-block-size: 44px; cursor: pointer; font-weight: 600; font-size: .92rem; }
+.pc-claims summary:focus-visible { outline: 2px solid rgb(var(--brand2-rgb)); outline-offset: 2px; }
+.pc-claims ul { list-style: none; margin: 0; padding: 0 1rem 1rem; display: grid; gap: .8rem; }
+.pc-claims li { line-height: 1.7; font-size: .92rem; }
+.pc-claims li span { display: block; color: var(--text-secondary); }
+
+/* ---------- practice lesson (js/limud-core.js) ----------
+   The sbx-* classes come from css/sandbox.css, which also styles the page
+   itself, so only the ones the practice uses are repeated here, scoped. */
+.pc-limud .sbx-card { margin-block-end: 1rem; padding: 1.2rem 1.1rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); min-inline-size: 0; }
+.pc-limud .sbx-card h2 { margin: 0 0 .6rem; font-size: 1.2rem; line-height: 1.35; }
+.pc-limud .sbx-hint, .pc-limud .sbx-what { margin: .6rem 0; font-size: .9rem; line-height: 1.6; color: var(--text-secondary); }
+.pc-limud .sbx-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-start: 1.1rem; }
+.pc-limud .sbx-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding: .55rem 1.1rem;
+  border-radius: 12px; border: 1px solid rgba(var(--fg-rgb), .22); background: transparent; color: inherit;
+  font: inherit; font-size: .92rem; font-weight: 500; cursor: pointer;
+}
+.pc-limud .sbx-btn--main { background: rgb(var(--brand-rgb)); border-color: rgb(var(--brand-rgb)); color: rgb(var(--on-brand-rgb)); font-weight: 700; }
+.pc-limud .sbx-log { display: flex; flex-direction: column; gap: .6rem; max-block-size: 58vh; overflow-y: auto; padding-block: .5rem; overscroll-behavior: contain; }
+.pc-limud .sbx-msg { padding: .7rem .95rem; border-radius: 14px; font-size: .95rem; line-height: 1.65; max-inline-size: 92%; overflow-wrap: anywhere; }
+.pc-limud .sbx-msg p { margin: 0 0 .45rem; }
+.pc-limud .sbx-msg p:last-child { margin-block-end: 0; }
+.pc-limud .sbx-msg--me { align-self: flex-start; white-space: pre-line; background: rgba(var(--brand-rgb), .1); border: 1px solid rgba(var(--brand-rgb), .25); }
+.pc-limud .sbx-msg--ai { align-self: flex-end; background: rgba(var(--bg-rgb), .75); border: 1px solid rgba(var(--fg-rgb), .1); }
+.pc-limud .sbx-inputrow { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-end; margin-block-start: .7rem; }
+.pc-limud .sbx-inputrow textarea {
+  flex: 1 1 240px; min-inline-size: 0; padding: .6rem .8rem; border-radius: 12px; color: inherit; font: inherit; font-size: 16px;
+  background: rgba(var(--bg-rgb), .6); border: 1px solid rgba(var(--fg-rgb), .18);
+}
+.pc-limud .sbx-error { padding: .55rem .2rem; font-size: .9rem; font-weight: 600; color: rgb(var(--brand-rgb)); }
+.pc-limud .sbx-done { font-weight: 700; }
+.pc-limud .sbx-typing { align-self: flex-end; display: inline-flex; gap: .3rem; padding: .7rem .9rem; }
+.pc-limud .sbx-typing span:not(.sbx-sr) { inline-size: 7px; block-size: 7px; border-radius: 50%; background: rgba(var(--fg-rgb), .35); animation: pc-blink 1.2s infinite ease-in-out; }
+.pc-limud .sbx-typing span:nth-child(2) { animation-delay: .15s; }
+.pc-limud .sbx-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes pc-blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+.pc-limud .sbx-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* ---------- quiz ---------- */
 .pc-q { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: .9rem; margin: 0 0 .9rem; display: grid; gap: .45rem; min-inline-size: 0; }
 .pc-q legend { font-weight: 700; line-height: 1.6; padding: 0 .3rem; float: inline-start; inline-size: 100%; margin-block-end: .4rem; }

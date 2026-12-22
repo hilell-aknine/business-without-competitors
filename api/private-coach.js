@@ -58,7 +58,7 @@ async function fetchLesson(token, courseId, ord) {
 function buildSystem(lesson) {
   const points = Array.isArray(lesson.key_points) ? lesson.key_points : [];
   return [
-    `אתה מורה למידה אישי. הלומד צופה בשיעור "${lesson.title}".`,
+    `אתה מורה למידה אישי. הלומד לומד את השיעור "${lesson.title}".`,
     '',
     'חוקים מחייבים:',
     '1. ענה אך ורק מתוך החומר המצורף למטה. אסור להוסיף ידע חיצוני, גם אם אתה מכיר את הנושא.',
