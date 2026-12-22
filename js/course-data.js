@@ -391,7 +391,7 @@ const MODULES = [
                 title: 'שבוע 2',
                 days: [
                     { title: 'לשפר CTR של מודעות קיימות', seq: 'יום 1', videoId: '6QOE8MT0_kw', origVideoId: 'u_Ep1exYO14' },
-                    { title: 'לבנות הצעת אופטימיזציה אטומית', seq: 'יום 2', videoId: 'qCQcM9To_4E' },
+                    { title: 'לבנות הצעת אופטימיזציה אטומית', seq: 'יום 2', videoId: 'vi_KQtuY7Eg', origVideoId: 'qCQcM9To_4E' },
                     { title: 'לכתוב שיחת מנהיגות שבועית', seq: 'יום 3', videoId: 'EljEs6dIR4o', origVideoId: 'Kf0FkRXN-hk' },
                     { title: 'לזהות שינויים זמניים באסטרטגיה', seq: 'יום 4', videoId: '2rc0-aIr8fM', origVideoId: 'zEioiTvMpA4' },
                     { title: 'להוסיף השלכות ספציפיות בטסטים', seq: 'יום 5', videoId: '8jL1nsIrtcA', origVideoId: 'sM_xS8r6ggQ' }
