@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   // YouTube ids of the 10X explainers. null = not made yet.
-  var VIDEOS = { 0: 'NtUQxDmxbsQ', 1: 'vtxVQsFT9_8', 2: 'Q8v-fqKVXLA' };
+  var VIDEOS = { 0: '8oGJ93YeZ6M', 1: 'vtxVQsFT9_8', 2: 'Q8v-fqKVXLA' };
   var STORE_KEY = 'bwc_limud_v1_m';   // + module index. Learners' saved progress: do not rename.
   var pages = {};                     // moduleIdx -> { el, model, loading }, kept so an open chat survives closing
   var host = null, idx = -1;
