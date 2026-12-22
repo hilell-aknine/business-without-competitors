@@ -33,7 +33,7 @@ const SEMINARS = [
         parts: [
             { title: 'חלק א׳', videoId: 'e3mRuRDm74w', origVideoId: 'tQXFIkvkk6o' },
             { title: 'חלק ב׳', videoId: 'ATZP0Sacmew', origVideoId: '1Z0_hcg0qbE' },
-            { title: 'חלק ג׳', videoId: 'Mqe-0arFscQ' }
+            { title: 'חלק ג׳', videoId: 'DqaEY1wS8uY', origVideoId: 'Mqe-0arFscQ' }
         ],
         presentationUrl: 'https://docs.google.com/presentation/d/1RSKMFIIMcEBUzWgLHJaksYEsb3BipKSi/edit?usp=sharing&ouid=105866972918707903553&rtpof=true&sd=true'
     },
