@@ -2,8 +2,8 @@
    A11Y · WCAG 2.1 AA — Audit fixes (Task 6)
    ------------------------------------------------------------
    Loaded LAST in <head> so it overrides:
-     - the inline <style> block in index.html
-     - css/button-hierarchy.css, onboarding.css, sidebar-accordion.css,
+     - the inline <style> block in course.html
+     - css/button-hierarchy.css, sidebar-accordion.css,
        empty-state.css, navbar-more.css
    ------------------------------------------------------------
    This file fixes only the specific text/background combos that
@@ -15,7 +15,7 @@
 
 /* ---------- 1. Global focus-visible (consistency safety net) ---------- */
 /* The inline <style> already defines a 3px gold outline at
-   index.html:45-47 for a/button/input/textarea. Mirror it here for
+   course.html:45-47 for a/button/input/textarea. Mirror it here for
    <select> (used in the onboarding goal step) and any element that
    becomes focusable via tabindex, so every keyboard user gets the
    same affordance regardless of widget. */

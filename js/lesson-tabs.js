@@ -17,12 +17,8 @@
         אותו, ולכן סבב תרגול באמצע ממשיך בדיוק מאיפה שהיה.
 
    למה iframe ולא הזרקת המנוע לתוך הדף:
-     js/practice.js הוא סקריפט בסקופ גלובלי (state, showToast,
-     init, escHtml…) והוא היה מתנגש בגלובלים של index.html.
-     בנוסף css/practice.css מכיל שכבות position:fixed שהיו
-     מכסות את כל דף השיעור. iframe מריץ את *אותו* מנוע בדיוק,
-     בלי לשכפל שורת קוד אחת ובלי לגעת ב-pages/practice.html
-     או ב-pages/quiz.html כדפים עצמאיים.
+     מנוע התרגול (js/game.js) רץ כדף משלו, pages/game.html, עם
+     סגנון ושכבות position:fixed שהיו מכסות את כל דף השיעור.
    ============================================================== */
 
 (function () {
@@ -337,7 +333,7 @@
     else return;
 
     e.preventDefault();
-    /* ⚠️ חובה: ל-index.html יש מאזין חצים גלובלי על document שמדלג
+    /* ⚠️ חובה: ל-course.html יש מאזין חצים גלובלי על document שמדלג
        שיעור קדימה/אחורה. בלי לעצור את הבועה, חץ על הרצועה היה מחליף
        גם טאב וגם שיעור באותה לחיצה. */
     e.stopPropagation();
@@ -411,7 +407,7 @@
       });
     },
 
-    /** נקרא מ-index.html בכל בחירת שיעור. */
+    /** נקרא מ-course.html בכל בחירת שיעור. */
     onLessonChange: function () {
       if (!booted) return;
       var key = opts.getLessonKey();

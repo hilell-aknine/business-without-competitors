@@ -6,7 +6,7 @@
    אחרי השמירה ה-AI מציע לאיזה מסמך חי ההערה שייכת, והלומד מאשר או משנה.
 
    תלוי ב: notes-store.js (bwcNotes), notes-ui.js (bwcNotesUI),
-           window.bwcPlayer מ-index.html (currentSeconds / variant / seek).
+           window.bwcPlayer מ-course.html (currentSeconds / variant / seek).
    ממשק: window.LessonNotes.render(lessonKey) — נקרא מ-renderAfterSelect().
    ========================================================================== */
 (function () {

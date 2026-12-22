@@ -4,14 +4,14 @@
    Before this file, four screens each answered that question their own way and
    disagreed with each other:
 
-     • index.html counted only lessons that HAVE a video (131) — correct, because
+     • course.html counted only lessons that HAVE a video (131) — correct, because
        a lesson with no video cannot be marked complete.
      • progress.html counted every day plus every seminar part (132) — it
        included `m6-2-4`, the AI-tool item that carries no videoId. A learner who
        finished the whole course saw "131 / 132" forever and never reached 100%.
      • practice-league.js divided by a hardcoded 132.
      • The streak was stored TWICE, in two keys, with two different day
-       boundaries: index.html used `bwc_streak` with the visitor's machine clock
+       boundaries: course.html used `bwc_streak` with the visitor's machine clock
        (`new Date().toDateString()`), practice.js used `bwc_practice_v1.streak`
        with Asia/Jerusalem. The two counters rolled over at different moments and
        drifted, which is why one screen said "2 ימים" and another said "0 ימים".
@@ -27,8 +27,8 @@
 
   var PRACTICE_KEY  = 'bwc_practice_v1';   // canonical streak store (synced to Supabase)
   var COMPLETED_KEY = 'bwc_completed';
-  var LEGACY_STREAK_KEY = 'bwc_streak';            // index.html, local-only, retired
-  var LEGACY_DATE_KEY   = 'bwc_last_learn_date';   // index.html, toDateString() format
+  var LEGACY_STREAK_KEY = 'bwc_streak';            // course.html, local-only, retired
+  var LEGACY_DATE_KEY   = 'bwc_last_learn_date';   // course.html, toDateString() format
   var MIGRATED_KEY  = 'bwc_streak_merged_v1';
 
   /* ---- Dates. The course's day boundary is Israel time, never the visitor's
@@ -47,7 +47,7 @@
    * Walk every COMPLETABLE item once, in course order.
    * "Completable" means it has a videoId. An item without one has no player, so
    * it can never be marked done — counting it in the denominator guarantees the
-   * learner never reaches 100%. This is the same rule index.html's buildFlat()
+   * learner never reaches 100%. This is the same rule course.html's buildFlat()
    * and library.js already use; progress.html was the only screen ignoring it.
    */
   function eachLesson(fn) {
@@ -96,9 +96,6 @@
    * Raw completion percentage. `decimals` controls rounding only — the value is
    * identical everywhere, so two screens can format differently without ever
    * showing two different numbers.
-   * NOTE: this is the RAW figure. index.html additionally paints an onboarding
-   * bonus on top of it (js/onboarding.js), which is a deliberate, labelled
-   * product decision and is not applied here.
    */
   function getProgressPercent(decimals) {
     var total = getTotalLessons();
@@ -151,7 +148,7 @@
     return (d && typeof d === 'object') ? d : {};
   }
 
-  /** Convert index.html's old `toDateString()` stamp to a Jerusalem day string. */
+  /** Convert course.html's old `toDateString()` stamp to a Jerusalem day string. */
   function legacyDateToDayString() {
     try {
       var raw = global.localStorage.getItem(LEGACY_DATE_KEY);

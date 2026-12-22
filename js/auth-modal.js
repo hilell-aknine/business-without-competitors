@@ -191,9 +191,8 @@
 
     /* Build absolute URL to reset-password.html regardless of which page
        the modal is opened from (root pages vs. /pages/ subdirectory). */
-    var resetPath = /\/pages\//.test(window.location.pathname)
-      ? window.location.pathname.replace(/\/[^/]*$/, '') + '/reset-password.html'
-      : '/pages/reset-password.html';
+    var folder = window.location.pathname.replace(/\/[^/]*$/, '');
+    var resetPath = folder + (/\/pages$/.test(folder) ? '/reset-password.html' : '/pages/reset-password.html');
     var redirectTo = window.location.origin + resetPath;
 
     setStatus('');
@@ -262,7 +261,7 @@
     signupHref: signupHref
   });
 
-  /* Global alias. pages/admin-stats.html and pages/apply.html already call
+  /* Global alias. pages/admin-stats.html already calls
      `window.openLoginModal && window.openLoginModal()` on their gate buttons,
      but nothing ever defined it — so those buttons silently did nothing.
      Defining it here fixes both gates without touching either page. */

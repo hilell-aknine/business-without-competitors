@@ -4,14 +4,14 @@
    WHY THIS EXISTS
    ---------------
    Until now the portal claimed to resume but did not. Three separate causes,
-   all fixed here + in index.html:
+   all fixed here + in course.html:
 
    1. The hero CTA said "המשך מהשיעור שעצרת בו" but pointed at
       nextUncompleted() — the FIRST lesson in course order without a
       completion mark. That is not where the learner was. Anyone who jumped
       around, or who opened lesson 40 without it being marked, got sent back
       to lesson 3. The label was literally false.
-   2. restoreCurrentLesson() in index.html did read `bwc_current_lesson`, but
+   2. restoreCurrentLesson() in course.html did read `bwc_current_lesson`, but
       only to populate the breadcrumb and prev/next labels. The player was
       revealed ONLY for deep links (?module= / #lesson=). A plain visit to the
       site landed on the hero as if nothing was ever remembered.

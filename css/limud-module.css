@@ -1,0 +1,61 @@
+/* limud-module.css: card, button and chat styles of the 10X practice inside
+   course.html (js/limud.js). pages/private-course.html has its own set. */
+.limud-open #fabAi { display: none; }
+.v1-limud { min-inline-size: 0; }
+:where(.v1-limud) p { margin-block: .5rem; }
+.sbx-btn:focus-visible { outline: 2px solid rgb(var(--brand-rgb)); outline-offset: 2px; }
+.sbx-card {
+  margin-top: 1rem; padding: 1.2rem 1.1rem;
+  background: rgba(var(--surface-rgb), .92);
+  border: 1px solid rgba(var(--fg-rgb), .1);
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(var(--shadow-rgb), .08);
+  min-inline-size: 0;
+}
+.sbx-card h2 { margin: 0 0 .6rem; font-size: 1.2rem; line-height: 1.35; }
+.sbx-card h2 i { color: rgb(var(--brand-rgb)); margin-inline-end: .3rem; }
+.sbx-hint { margin: .6rem 0; font-size: .86rem; line-height: 1.6; color: rgba(var(--fg-rgb), calc(.68 * var(--ink-k))); }
+.sbx-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.1rem; }
+.sbx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-block-size: 44px; padding: .55rem 1.1rem; border-radius: 12px; cursor: pointer;
+  font: inherit; font-size: .92rem; font-weight: 500; text-decoration: none; color: inherit;
+  background: transparent; border: 1px solid rgba(var(--fg-rgb), .22);
+}
+.sbx-btn--main { background: rgb(var(--brand-rgb)); border-color: rgb(var(--brand-rgb)); color: rgb(var(--on-brand-rgb)); font-weight: 700; }
+.sbx-btn:disabled { opacity: .5; cursor: not-allowed; }
+.sbx-gate { text-align: center; padding-block: 2.2rem; }
+.sbx-gate p { color: rgba(var(--fg-rgb), calc(.7 * var(--ink-k))); line-height: 1.6; }
+.sbx-gate .sbx-btn { margin-top: .6rem; }
+.sbx-what { margin: .5rem 0 .4rem; font-size: .9rem; line-height: 1.6; color: rgba(var(--fg-rgb), calc(.75 * var(--ink-k))); }
+.sbx-log { display: flex; flex-direction: column; gap: .6rem; max-block-size: 58vh; overflow-y: auto; padding-block: .5rem; overscroll-behavior: contain; }
+.sbx-msg { padding: .7rem .95rem; border-radius: 14px; font-size: .95rem; line-height: 1.65; max-inline-size: 92%; overflow-wrap: anywhere; }
+.sbx-msg p { margin: 0 0 .45rem; }
+.sbx-msg p:last-child { margin-bottom: 0; }
+.sbx-msg--me { align-self: flex-start; white-space: pre-line; background: rgba(var(--brand-rgb), .1); border: 1px solid rgba(var(--brand-rgb), .25); }
+.sbx-msg--ai { align-self: flex-end; background: rgba(var(--bg-rgb), .75); border: 1px solid rgba(var(--fg-rgb), .1); }
+.sbx-inputrow { display: flex; gap: .5rem; align-items: flex-end; margin-top: .7rem; }
+.sbx-inputrow[hidden] { display: none; }
+.sbx-inputrow textarea {
+  flex: 1; min-inline-size: 0; padding: .6rem .8rem; border-radius: 12px; color: inherit; font: inherit;
+  background: rgba(var(--bg-rgb), .6); border: 1px solid rgba(var(--fg-rgb), .18);
+}
+.sbx-inputrow textarea:focus { outline: 1px solid rgb(var(--brand-rgb)); }
+.sbx-inputrow .sbx-btn { flex-shrink: 0; }
+.sbx-error { padding: .55rem .2rem; font-size: .88rem; color: #b42318; }
+:root[data-theme="dark"] .sbx-error { color: #ff9c9c; }
+.sbx-typing { align-self: flex-end; display: inline-flex; gap: .3rem; padding: .7rem .9rem; }
+.sbx-typing span:not(.sbx-sr) { inline-size: 7px; block-size: 7px; border-radius: 50%; background: rgba(var(--fg-rgb), .35); animation: sbx-blink 1.2s infinite ease-in-out; }
+.sbx-typing span:nth-child(2) { animation-delay: .15s; }
+.sbx-typing span:nth-child(3) { animation-delay: .3s; }
+.sbx-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sbx-done { margin: 0; font-weight: 700; }
+@keyframes sbx-blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sbx-typing span { animation: none; } }
+@media (max-width: 560px) {
+  .sbx-card { padding: 1rem .85rem; border-radius: 16px; }
+  .sbx-msg { max-inline-size: 100%; }
+  .sbx-inputrow { flex-wrap: wrap; }
+  .sbx-inputrow textarea { flex-basis: 100%; }
+  .sbx-inputrow .sbx-btn { flex: 1 1 auto; }
+}

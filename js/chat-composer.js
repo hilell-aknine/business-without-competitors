@@ -4,7 +4,7 @@
 
    Used by:
      js/protocol.js     — "שאל את השיעור" in the lesson's מורה AI tab
-     js/apply-coach.js  — the interview chat in pages/apply.html
+     js/limud-core.js   — the 10X practice, js/game-joker.js — the game
 
    window.bwcComposer.enhance(textarea, opts) -> { clearDraft(), grow() }
      opts.onSend()      called on Ctrl/Cmd+Enter
@@ -121,7 +121,7 @@
       try { if (k) localStorage.removeItem(k); } catch (_) {}
     }
     // Put the saved draft (if any) into the box. Called on enhance, and by
-    // pages whose draft key changes (apply.html switches modules).
+    // callers whose draft key changes.
     function loadDraft() {
       clearTimeout(draftTimer);
       var k = draftKey();

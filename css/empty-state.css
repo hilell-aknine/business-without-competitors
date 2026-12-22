@@ -2,7 +2,7 @@
    ABOUT TAB · ACTIVE EMPTY STATE
    Used when no lesson is currently selected.
    Variables (--lg-gold, --lg-aqua, --lg-frost) come from
-   /assets/css/design-tokens.css and the inline tokens in index.html.
+   /assets/css/design-tokens.css and the inline tokens in course.html.
    ==================================================================== */
 
 .v1-empty {

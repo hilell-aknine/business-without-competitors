@@ -2,27 +2,29 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <script>(function(){var t='light';try{if(localStorage.getItem('bwc-theme')==='dark')t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
+  <script>(function(){var t='light';try{if(localStorage.getItem('bwc-theme')==='dark')t='dark'}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);var c=/[?&]c=([a-z0-9-]{1,60})(&|$)/.exec(location.search);if(c)d.setAttribute('data-course',c[1])})()</script>
   <link rel="stylesheet" href="../css/brand.css?v=1">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>קורס אישי - עסק ללא מתחרים</title>
+  <title>קורס - עסק ללא מתחרים</title>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;700;900&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;700;900&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="../assets/css/design-tokens.css">
   <link rel="stylesheet" href="../css/shared.css">
-  <link rel="stylesheet" href="../css/global-nav.css?v=4">
+  <link rel="stylesheet" href="../css/global-nav.css?v=6">
   <link rel="stylesheet" href="../css/chat-composer.css">
   <link rel="stylesheet" href="../css/limud.css?v=1">
-  <link rel="stylesheet" href="../css/private-course.css?v=2">
+  <link rel="stylesheet" href="../css/private-course.css?v=3">
+  <link rel="stylesheet" href="../css/course-themes.css?v=1">
 </head>
 <body>
   <header class="gnav" data-page="private-course"></header>
 
   <main class="pc" id="pcMain">
+    <a class="pc-back" href="../index.html"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> חזרה לספרייה</a>
     <!-- Shown until the database answers. Course content never ships in this file. -->
     <div class="pc-state" id="pcState" role="status" aria-live="polite">
       <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
@@ -31,7 +33,7 @@
 
     <div id="pcCourse" hidden>
       <section class="pc-hero">
-        <div class="pc-hero__badge"><i class="fa-solid fa-lock" aria-hidden="true"></i> קורס אישי, רק לחשבון שלך</div>
+        <div class="pc-hero__badge" id="pcBadge"><i class="fa-solid fa-lock" aria-hidden="true"></i> פרטי</div>
         <h1 class="pc-hero__title" id="pcTitle"></h1>
         <p class="pc-hero__sub" id="pcSub"></p>
         <div class="pc-progress">
@@ -78,8 +80,8 @@
   <script src="../js/supabase-config.js" defer></script>
   <script src="../js/auth.js" defer></script>
   <script src="../js/auth-modal.js" defer></script>
-  <script src="../js/global-nav.js?v=6" defer></script>
+  <script src="../js/global-nav.js?v=8" defer></script>
   <script src="../js/limud-core.js?v=1" defer></script>
-  <script src="../js/private-course.js?v=2" defer></script>
+  <script src="../js/private-course.js?v=4" defer></script>
 </body>
 </html>

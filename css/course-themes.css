@@ -1,0 +1,96 @@
+/* ==========================================================================
+   course-themes.css: every course looks like its own source.
+
+   One block per course id (private_courses.id; "main" is עסק ללא מתחרים).
+   The page (<html data-course="ID">) gets the colours by overriding the
+   brand.css channels, so no component needs to know which course it is in.
+   The book on the shelf (.lib-cover[data-course="ID"]) gets the cover.
+   A course without a block keeps the library's own look and a drawn cover.
+   Cover art is original, in the spirit of the source. Never the real cover.
+   ========================================================================== */
+
+/* ---------- shared: a cover with artwork ---------- */
+.lib-cover[data-course="main"], .lib-cover[data-course="limitless"], .lib-cover[data-course="sr-2026"] {
+  color: rgb(var(--c-ink)); border: 0;
+  background:
+    linear-gradient(to left, rgba(0, 0, 0, .32) 0, rgba(0, 0, 0, 0) 5px, rgba(0, 0, 0, .3) 9px, rgba(0, 0, 0, 0) 13px),
+    var(--c-art) center bottom / cover no-repeat,
+    rgb(var(--c-ground));
+}
+.lib-cover[data-course="main"] .lib-art, .lib-cover[data-course="limitless"] .lib-art, .lib-cover[data-course="sr-2026"] .lib-art { display: none; }
+.lib-cover[data-course] .lib-cover__author { color: rgb(var(--c-accent, var(--c-ink, var(--ink)))); font-weight: 700; }
+.lib-cover[data-course] .lib-cover__title { font-family: var(--c-title, var(--font-display)); }
+
+.lib-cover[data-course="main"]      { --c-ground: 234, 247, 252; --c-ink: 22, 29, 33;    --c-art: url("../assets/covers/main.webp"); }
+.lib-cover[data-course="limitless"] { --c-ground: 14, 26, 60;    --c-ink: 248, 247, 240; --c-accent: 220, 227, 70; --c-art: url("../assets/covers/limitless.webp"); --c-title: 'Barlow Condensed', 'Heebo', sans-serif; }
+.lib-cover[data-course="sr-2026"]   { --c-ground: 12, 37, 66;    --c-ink: 255, 255, 255; --c-accent: 255, 255, 255; --c-art: url("../assets/covers/sr-2026.webp"); --c-title: 'Heebo', sans-serif; }
+.lib-cover[data-course="limitless"] .lib-cover__title { font-style: italic; font-weight: 700; font-size: 2.1rem; line-height: 1; text-transform: uppercase; direction: ltr; text-align: right; }
+.lib-cover[data-course="sr-2026"] .lib-cover__title { font-weight: 900; }
+
+/* ---------- the course page: a hero that looks like the cover ---------- */
+:root[data-course="limitless"] .pc-hero, :root[data-course="sr-2026"] .pc-hero {
+  color: rgb(var(--h-ink)); border: 0;
+  background: var(--h-ground); position: relative; overflow: hidden; isolation: isolate;
+}
+/* the cover's emblem, melting into the ground beside the title */
+:root[data-course="limitless"] .pc-hero::before, :root[data-course="sr-2026"] .pc-hero::before {
+  content: ''; position: absolute; z-index: -1; inset-block: 0; left: 0; inline-size: min(46%, 380px);
+  background: var(--h-art) center var(--h-pos, 88%) / var(--h-size, 100%) auto no-repeat;
+  -webkit-mask-image: linear-gradient(to right, #000 45%, transparent); mask-image: linear-gradient(to right, #000 45%, transparent);
+}
+:root[data-course="limitless"] .pc-hero__sub, :root[data-course="sr-2026"] .pc-hero__sub,
+:root[data-course="limitless"] .pc-hero .pc-progress__row, :root[data-course="sr-2026"] .pc-hero .pc-progress__row { color: rgba(var(--h-ink), .86); }
+:root[data-course="limitless"] .pc-hero__badge, :root[data-course="sr-2026"] .pc-hero__badge { background: rgba(var(--h-ink), .14); color: rgb(var(--h-ink)); }
+:root[data-course="limitless"] .pc-hero .pc-progress__bar, :root[data-course="sr-2026"] .pc-hero .pc-progress__bar { background: rgba(var(--h-ink), .2); }
+:root[data-course="limitless"] .pc-hero .pc-progress__pct, :root[data-course="sr-2026"] .pc-hero .pc-progress__pct { color: rgb(var(--h-accent)); }
+:root[data-course="limitless"] .pc-hero .pc-progress__fill, :root[data-course="sr-2026"] .pc-hero .pc-progress__fill { background: var(--h-fill); }
+
+/* ==========================================================================
+   Limitless: midnight navy into teal, electric lime, slanted condensed title
+   ========================================================================== */
+:root[data-course="limitless"] {
+  --h-ink: 248, 247, 240; --h-accent: 220, 227, 70; --h-fill: rgb(220, 227, 70);
+  --h-ground: linear-gradient(to left, rgb(14, 26, 60) 0%, rgb(6, 68, 94) 62%, rgb(6, 80, 102) 100%);
+  --h-art: url("../assets/covers/limitless.webp");
+}
+:root[data-course="limitless"][data-theme="light"] {
+  --bg-rgb: 240, 245, 246; --bg2-rgb: 248, 250, 250; --bg3-rgb: 220, 232, 235; --fg-rgb: 14, 26, 52;
+  --brand-rgb: 15, 82, 104; --brand-hi-rgb: 30, 116, 140; --brand-deep-rgb: 14, 40, 74;
+  --brand2-rgb: 24, 52, 104; --brand2-hi-rgb: 40, 92, 130; --accent-rgb: 150, 160, 20; --shadow-rgb: 14, 26, 60;
+}
+:root[data-course="limitless"][data-theme="dark"] {
+  --bg-rgb: 9, 16, 38; --bg2-rgb: 13, 26, 52; --bg3-rgb: 20, 48, 70; --surface-rgb: 15, 34, 58;
+  --on-brand-rgb: 12, 22, 46; --brand-rgb: 220, 227, 70; --brand-hi-rgb: 234, 240, 120; --brand-deep-rgb: 186, 193, 44;
+  --brand2-rgb: 118, 182, 196; --brand2-hi-rgb: 150, 208, 220; --accent-rgb: 220, 227, 70;
+}
+:root[data-course="limitless"] .pc-hero__title { font-family: 'Barlow Condensed', 'Heebo', sans-serif; font-style: italic; font-weight: 700; text-transform: uppercase; font-size: clamp(2.6rem, 7vw, 4.2rem); line-height: .95; letter-spacing: 0; }
+
+/* ==========================================================================
+   סקייל רווחי: navy, sky blue and the red half of the gear
+   ========================================================================== */
+:root[data-course="sr-2026"] {
+  --h-ink: 255, 255, 255; --h-accent: 255, 255, 255; --h-fill: linear-gradient(to left, rgb(91, 153, 195), rgb(9, 146, 194) 45%, rgb(214, 24, 66));
+  --h-ground: linear-gradient(to left, rgb(6, 23, 38), rgb(12, 37, 66) 55%, rgb(16, 50, 84));
+  --h-art: url("../assets/covers/sr-2026.webp"); --h-pos: 72%; --font-heading: 'Heebo', sans-serif;
+}
+:root[data-course="sr-2026"][data-theme="light"] {
+  --bg-rgb: 245, 248, 252; --bg2-rgb: 250, 252, 254; --bg3-rgb: 226, 236, 247; --fg-rgb: 16, 35, 60;
+  --brand-rgb: 7, 104, 140; --brand-hi-rgb: 9, 146, 194; --brand-deep-rgb: 12, 37, 66;
+  --brand2-rgb: 191, 9, 47; --brand2-hi-rgb: 214, 24, 66; --accent-rgb: 9, 146, 194; --shadow-rgb: 12, 37, 66;
+}
+:root[data-course="sr-2026"][data-theme="dark"] {
+  --bg-rgb: 6, 23, 38; --bg2-rgb: 10, 33, 56; --bg3-rgb: 16, 50, 84; --surface-rgb: 12, 37, 66;
+  --on-brand-rgb: 6, 23, 38; --brand-rgb: 72, 190, 232; --brand-hi-rgb: 130, 212, 242; --brand-deep-rgb: 9, 146, 194;
+  --brand2-rgb: 255, 120, 146; --brand2-hi-rgb: 255, 150, 170; --accent-rgb: 91, 153, 195;
+}
+:root[data-course="sr-2026"] .pc-hero__title { font-weight: 900; }
+/* this emblem sits higher in the art: a narrower picture, faded on both sides */
+:root[data-course="sr-2026"] .pc-hero::before {
+  left: 4%; inline-size: min(40%, 280px);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 24%, #000 74%, transparent); mask-image: linear-gradient(to right, transparent, #000 24%, #000 74%, transparent);
+}
+
+@media (max-width: 700px) {
+  :root[data-course] .pc-hero::before { opacity: .26; inline-size: 60%; }
+  .lib-cover[data-course="limitless"] .lib-cover__title { font-size: 1.85rem; } }
+.lib-cover--mini[data-course] { background-size: auto, cover, auto; }

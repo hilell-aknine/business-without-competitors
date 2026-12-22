@@ -12,7 +12,7 @@
    one. Checked on 2026-12-12 against all 133 ids in js/course-data.js: the
    poster test and oEmbed agreed on 133 of 133.
 
-   Loaded as a plain (non-defer) script, before the inline script of index.html,
+   Loaded as a plain (non-defer) script, before the inline script of course.html,
    because the thumbnail handlers are inline attributes.
 
    Exposes:

@@ -19,7 +19,7 @@
         (function(){var t=localStorage.getItem('bwc-theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)})();
     </script>
     <link rel="stylesheet" href="../css/theme.css">
-    <link rel="stylesheet" href="../css/global-nav.css?v=4">
+    <link rel="stylesheet" href="../css/global-nav.css?v=6">
     <link rel="stylesheet" href="../css/auth-modal.css">
     <script src="../js/theme-toggle.js" defer></script>
 
@@ -526,6 +526,15 @@
             .delete-confirm-row { flex-direction: column; }
             .delete-confirm-row .btn { width: 100%; }
         }
+
+        .profile-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; text-align: center; }
+        .profile-sum > div { display: flex; flex-direction: column-reverse; gap: 0.2rem; }
+        .profile-sum dd { margin: 0; white-space: nowrap; font-size: 1.5rem; font-weight: 700; }
+        @media (max-width: 640px) {
+            .profile-sum { gap: 0.4rem; }
+            .profile-sum dd { font-size: 1.1rem; }
+        }
+        .profile-sum dt { font-size: 0.85rem; color: rgba(var(--fg-rgb), calc(0.72 * var(--ink-k))); }
     </style>
 </head>
 <body>
@@ -558,12 +567,21 @@
                     <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
                     ניהול חשבון
                 </div>
-                <h1>הפרופיל שלי</h1>
+                <h1>החשבון שלי</h1>
                 <div class="user-email">
                     <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                     <span id="userEmailDisplay">—</span>
                 </div>
             </div>
+
+            <!-- ===== Short overall summary (numbers from js/progress-source.js) ===== -->
+            <section class="profile-section" aria-label="סיכום הלמידה">
+                <dl class="profile-sum">
+                    <div><dt>שיעורים שהשלמת</dt><dd id="sumLessons">0</dd></div>
+                    <div><dt>ימים ברצף</dt><dd id="sumStreak">0</dd></div>
+                    <div><dt>נקודות בתרגול</dt><dd id="sumXp">0</dd></div>
+                </dl>
+            </section>
 
             <!-- ===== Section 1: Change Password ===== -->
             <section class="profile-section" aria-labelledby="pwSectionTitle">
@@ -702,13 +720,15 @@
         <span id="profileToastMsg"></span>
     </div>
 
-    <!-- Scripts — exact loading order from quiz.html pattern -->
+    <!-- Scripts — exact loading order from the other pages -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="../js/supabase-config.js" defer></script>
     <script src="../js/auth.js" defer></script>
     <script src="../js/auth-modal.js" defer></script>
     <script src="../js/sync-localstorage.js" defer></script>
-    <script src="../js/global-nav.js?v=6" defer></script>
+    <script src="../js/course-data.js" defer></script>
+    <script src="../js/progress-source.js" defer></script>
+    <script src="../js/global-nav.js?v=8" defer></script>
 <script src="../js/credit-stamp.js" defer></script>
 
     <script>
@@ -766,9 +786,25 @@
     function showProfile(user) {
         document.getElementById('authGate').classList.add('hidden');
         document.getElementById('profileContent').classList.add('visible');
+        renderSummary();
         var emailEl = document.getElementById('userEmailDisplay');
         if (emailEl) emailEl.textContent = (user && user.email) ? user.email : '—';
     }
+
+    /* ---- Short summary ---- */
+
+    function renderSummary() {
+        var P = window.BwcProgress;
+        if (!P) return;
+        var game = safeParse(localStorage.getItem('bwc_game_v1')) || {};
+        var practice = safeParse(localStorage.getItem('bwc_practice_v1')) || {};
+        document.getElementById('sumLessons').textContent = P.getCompletedLessons() + ' מתוך ' + P.getTotalLessons();
+        document.getElementById('sumStreak').textContent = P.getStreakDays();
+        document.getElementById('sumXp').textContent = Math.max(game.xp || 0, practice.xp || 0).toLocaleString('he');
+    }
+    // The server copy is merged in after login (js/sync-localstorage.js).
+    window.addEventListener('bwc:sync-done', renderSummary);
+    window.addEventListener('bwc:sync-tables', renderSummary);
 
     function showGate() {
         document.getElementById('authGate').classList.remove('hidden');

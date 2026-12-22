@@ -8,6 +8,10 @@ body { background: rgb(var(--bg-rgb)); color: var(--text-primary); }
 
 .pc { max-width: 1320px; margin: 0 auto; padding: 1.2rem 16px 3rem; }
 
+.pc-back { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 44px; margin-block-end: .4rem; color: rgb(var(--brand-rgb)); font-weight: 600; text-decoration: none; }
+.pc-back:hover { text-decoration: underline; }
+.pc-back:focus-visible { outline: 2px solid rgb(var(--brand2-rgb)); outline-offset: 2px; }
+
 .pc-state {
   display: flex; flex-direction: column; align-items: center; gap: .9rem;
   margin: 4rem auto; max-width: 520px; padding: 2rem 1.4rem; text-align: center;

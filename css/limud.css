@@ -1,7 +1,4 @@
-/* limud.css: pages/limud.html (לימוד 10X). Adds to sandbox.css, brand channels only. */
-.lmd-mods { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; margin-top: .6rem; }
-.lmd-mods a { text-decoration: none; display: inline-flex; align-items: center; }
-.lmd-mods a[aria-current] { background: rgba(var(--brand-rgb), .12); border-color: rgb(var(--brand-rgb)); font-weight: 700; }
+/* limud.css: the 10X practice drawn by js/limud-core.js (course.html and pages/private-course.html). Brand channels only. */
 .lmd-video { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: rgba(var(--brand2-rgb), .1); display: grid; place-items: center; text-align: center; }
 .lmd-video iframe { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; }
 .lmd-video p { margin: 0; padding: 1rem; line-height: 1.6; }

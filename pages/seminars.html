@@ -1,162 +1,18 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-  <script>(function(){var t='light';try{if(localStorage.getItem('bwc-theme')==='dark')t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
-  <link rel="stylesheet" href="../css/brand.css?v=1">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#003B46">
-    <title>סמינרים חיים - עסק ללא מתחרים</title>
-    <meta name="description" content="7 סמינרים חיים מעמיקים - תוכנית ההכשרה ״עסק ללא מתחרים״">
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="סמינרים חיים - עסק ללא מתחרים">
-    <meta property="og:description" content="7 סמינרים חיים מעמיקים בתוכנית ״עסק ללא מתחרים״ — תובנות, כלים ותרגולים חיים.">
-    <meta property="og:image" content="https://hilell-aknine.github.io/business-without-competitors/assets/og-image.png">
-    <meta property="og:url" content="https://hilell-aknine.github.io/business-without-competitors/pages/seminars.html">
-    <meta property="og:locale" content="he_IL">
-    <meta property="og:site_name" content="עסק ללא מתחרים">
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="סמינרים חיים - עסק ללא מתחרים">
-    <meta name="twitter:description" content="7 סמינרים חיים מעמיקים בתוכנית ״עסק ללא מתחרים״.">
-    <meta name="twitter:image" content="https://hilell-aknine.github.io/business-without-competitors/assets/og-image.png">
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../assets/css/design-tokens.css">
-    <link rel="stylesheet" href="../css/shared.css">
-    <link rel="stylesheet" href="../css/covers.css?v=1">
-    <link rel="stylesheet" href="../css/global-nav.css?v=4">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>הדף עבר - עסק ללא מתחרים</title>
+<!-- Seminars are part of the list in course.html. #seminar-N. -->
+<script>
+(function () {
+  var s = /^#seminar-([0-6])$/.exec(location.hash);
+  location.replace('../course.html?open=' + (s ? 's' + s[1] : 'seminars'));
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=../course.html"></noscript>
 </head>
-<body>
-
-    <header class="gnav" data-page="seminars"></header>
-
-    <!-- Page Hero -->
-    <section class="page-hero reveal" data-area="seminars" data-src="pages/seminars.html">
-        <div class="hero-icon"><i class="fa-solid fa-users"></i></div>
-        <h1>סמינרים <span class="gold">חיים</span></h1>
-        <p>7 סמינרים מעמיקים שמעשירים את המסע שלכם בתוכנית עם תובנות, כלים ותרגולים חיים שמרחיבים את הפרספקטיבה</p>
-        <div class="page-hero-stats">
-            <div class="page-hero-stat">
-                <i class="fa-solid fa-users"></i>
-                <span><strong>7</strong> סמינרים</span>
-            </div>
-            <div class="page-hero-stat">
-                <i class="fa-solid fa-video"></i>
-                <span id="totalParts"><strong>16</strong> חלקים</span>
-            </div>
-            <div class="page-hero-stat">
-                <i class="fa-solid fa-file-powerpoint"></i>
-                <span><strong>6</strong> מצגות</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Seminars Content -->
-    <div id="seminarsContent">
-        <!-- Populated by JS -->
-    </div>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-brand">
-            <i class="fa-solid fa-rocket"></i>
-            עסק ללא מתחרים
-        </div>
-        <p>תוכנית ההכשרה המלאה לבניית עסק ללא מתחרים</p>
-    </footer>
-
-    <script src="../js/course-data.js"></script>
-    <script>
-    // Compute total parts
-    const totalParts = SEMINARS.reduce((sum, s) => sum + s.parts.length, 0);
-    document.getElementById('totalParts').innerHTML = `<strong>${totalParts}</strong> חלקים`;
-
-    // Render seminars
-    const container = document.getElementById('seminarsContent');
-    container.innerHTML = SEMINARS.map((sem, si) => {
-        const partsHtml = sem.parts.map((part, pi) => {
-            const thumbUrl = `https://img.youtube.com/vi/${part.videoId}/mqdefault.jpg`;
-            return `
-                <a href="../index.html?seminar=${si}&part=${pi}" class="lesson-card">
-                    <div class="lesson-thumb">
-                        <img src="${thumbUrl}" alt="${part.title}" loading="lazy">
-                        <div class="play-icon"><i class="fa-solid fa-play"></i></div>
-                    </div>
-                    <div class="lesson-info">
-                        <h4>${part.title}</h4>
-                        <p>${sem.title}</p>
-                    </div>
-                </a>
-            `;
-        }).join('');
-
-        const resourcesHtml = sem.presentationUrl
-            ? `<div style="margin-top: 1rem;">
-                <a href="${sem.presentationUrl}" target="_blank" class="resource-link">
-                    <i class="fa-solid fa-file-powerpoint"></i> מצגת הסמינר
-                </a>
-              </div>`
-            : '';
-
-        return `
-            <div class="seminar-section" id="seminar-${si}">
-                <img class="cover-art" src="../assets/covers/seminar-${si + 1}.webp" width="1600" height="900" alt="" loading="lazy">
-                <div class="seminar-header">
-                    <div class="seminar-icon"><i class="fa-solid ${sem.icon}"></i></div>
-                    <div class="seminar-header-text">
-                        <h3>${sem.title}</h3>
-                        <p>${sem.description}</p>
-                    </div>
-                </div>
-                <div class="lesson-grid">
-                    ${partsHtml}
-                </div>
-                ${resourcesHtml}
-            </div>
-        `;
-    }).join('');
-
-    // Scroll to anchor on load
-    if (window.location.hash) {
-        setTimeout(() => {
-            const target = document.querySelector(window.location.hash);
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }, 100);
-    }
-
-    // Scroll-reveal observer
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-    document.querySelectorAll('.seminar-section').forEach((el, i) => {
-        el.classList.add('reveal');
-        el.style.transitionDelay = `${i * 100}ms`;
-        revealObserver.observe(el);
-    });
-
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-    <script src="../js/supabase-config.js" defer></script>
-    <script src="../js/auth.js" defer></script>
-    <script src="../js/auth-modal.js" defer></script>
-    <script src="../js/sync-localstorage.js" defer></script>
-    <script src="../js/global-nav.js?v=6" defer></script>
-<script src="../js/credit-stamp.js" defer></script>
-<!-- FIX-ENGINE: מנוע תיקונים (פיגום נשלף; מזריק CSS+UI לבד). הסרה = מחיקת שורה זו + js/fix-engine.js + החזרת תגיות data-area/data-src. כיבוי בזמן ריצה: localStorage 'fixEngine.enabled'='false'. -->
-<script src="../js/fix-engine.js?v=3" data-project="business-without-competitors"></script>
-</body>
+<body><p><a href="../course.html">הדף עבר. למעבר לחצו כאן</a></p></body>
 </html>

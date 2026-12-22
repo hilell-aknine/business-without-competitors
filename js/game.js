@@ -647,8 +647,8 @@
                 weekly: null,         // game XP of the current league week
                 ownerId: null,        // user id this save was merged with, null for a guest
                 // Exercises answered wrong at least once, { lessonKey: [exerciseIndex] }.
-                // Read by the sandbox (js/sandbox.js) to start from the learner's
-                // own gaps. Local only, added 2026-11-16.
+                // Local only, added 2026-11-16 for a page that was removed on
+                // 2026-12-22; still recorded so the data is there if needed.
                 missed: {},
                 savedAt: null
             };
@@ -1262,7 +1262,7 @@
                         <button class="profile-action-btn" onclick="game.toggleTheme()">
                             ${icon(document.documentElement.getAttribute('data-theme') === 'dark' ? 'fa-sun' : 'fa-moon')} <span>${document.documentElement.getAttribute('data-theme') === 'dark' ? 'מעבר למצב בהיר' : 'מעבר למצב כהה'}</span>
                         </button>
-                        <a class="profile-action-btn" href="../index.html"${top}>
+                        <a class="profile-action-btn" href="../course.html"${top}>
                             ${icon('fa-circle-play')} <span>חזרה לשיעורים</span>
                         </a>
                         ${this.isGuest ? `
@@ -2668,13 +2668,13 @@
             this.savePlayerData();
         }
 
-        // Remember which exercise was missed, for the sandbox. Bounded so the
+        // Remember which exercise was missed. Bounded so the
         // save cannot grow without limit.
         recordMiss() {
             try {
                 if (this.isFixture || !this.currentModule || !this.currentLesson) return;
                 // The index points into the lesson's level 1 exercises, which is
-                // what the sandbox reads. Other levels are not recorded here.
+                // the only level recorded. Other levels are not recorded here.
                 if (this.currentLevel !== 1 || this.surpriseRound) return;
                 const key = this.lk(this.currentModule, this.currentLesson);
                 const m = this.playerData.missed || (this.playerData.missed = {});
@@ -2723,7 +2723,7 @@
 
         // The link back to the video lesson an exercise is based on.
         lessonHref(lessonKey) {
-            return `../index.html#lesson=${encodeURIComponent(lessonKey)}`;
+            return `../course.html#lesson=${encodeURIComponent(lessonKey)}`;
         }
 
         sourceHtml(exercise) {

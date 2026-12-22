@@ -2,7 +2,8 @@
    private-course.js — the player for a private course (pages/private-course.html).
 
    Every byte of course content comes from the database (migration 015) and
-   only for an account that holds a grant. This file holds no content. With no
+   only for an account that holds a grant, or for any signed-in user once the
+   course was opened from the library (migration 018). This file holds no content. With no
    grant the queries return zero rows and the page says "not found", the same
    answer it gives for a course id that does not exist.
 
@@ -78,7 +79,7 @@
     showState(
       '<i class="fa-solid fa-circle-info" aria-hidden="true"></i>' +
       '<span>הקורס לא נמצא, או שאין לחשבון הזה גישה אליו.</span>' +
-      '<a class="pc-btn" href="../index.html">חזרה לדף הבית</a>'
+      '<a class="pc-btn" href="../index.html">חזרה לספרייה</a>'
     );
   }
 
@@ -93,7 +94,7 @@
 
     var sb = window.bwcSupabase;
     var wanted = courseIdFromUrl();
-    var q = sb.from('private_courses').select('id,title,subtitle,structure');
+    var q = sb.from('private_courses').select('*'); // visibility exists only after migration 018
     q = wanted ? q.eq('id', wanted) : q.order('created_at').limit(1);
     q.then(function (res) {
       if (state.loadedFor !== user.id) return;
@@ -137,10 +138,22 @@
     try { localStorage.setItem(cacheKey(), JSON.stringify(Object.keys(state.done).map(Number))); } catch (_) { /* private mode */ }
   }
 
+  // For "ממשיכים מכאן" in the library (js/library-home.js).
+  function noteOpened(ord) {
+    try {
+      var key = 'bwc_pc_last_v1:' + state.user.id;
+      var all = JSON.parse(localStorage.getItem(key) || '{}') || {};
+      all[state.course.id] = { ord: ord, at: new Date().toISOString() };
+      localStorage.setItem(key, JSON.stringify(all));
+    } catch (_) { /* private mode */ }
+  }
+
   /* -------------------------------------------------------------- render */
   function start() {
     var c = state.course;
-    document.title = c.title + ' - קורס אישי';
+    document.documentElement.setAttribute('data-course', c.id);
+    document.title = c.title + ' - עסק ללא מתחרים';
+    $('pcBadge').hidden = c.visibility === 'open';
     $('pcTitle').textContent = c.title;
     $('pcSub').textContent = c.subtitle || '';
     $('pcState').hidden = true;
@@ -257,6 +270,7 @@
     if (!l) return;
     state.current = ord;
     try { history.replaceState(null, '', location.pathname + location.search + '#l=' + ord); } catch (_) { /* file:// */ }
+    noteOpened(ord);
     $('pcVideo').hidden = hideVideo(l);
     $('pcVideo').innerHTML = $('pcVideo').hidden ? '' : videoHtml(l);
     $('pcCrumbs').innerHTML = crumbs(l);

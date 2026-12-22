@@ -718,13 +718,13 @@
     });
 
     function gotoLesson(key) {
-      // index.html owns lesson selection; inside the tabs iframe there is no
+      // course.html owns lesson selection; inside the tabs iframe there is no
       // such global, so fall back to a top-level navigation.
       if (typeof window.selectLessonByKey === 'function' && window.selectLessonByKey(key)) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         const base = (window.bwcApi && window.bwcApi.primary) ? window.bwcApi.primary : '';
-        window.top.location.href = `${base}/index.html#lesson=${encodeURIComponent(key)}`;
+        window.top.location.href = `${base}/course.html#lesson=${encodeURIComponent(key)}`;
       }
     }
 

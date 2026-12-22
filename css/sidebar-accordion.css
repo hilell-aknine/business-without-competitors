@@ -2,7 +2,7 @@
    Sidebar Module Accordion + Mini Progress Bars
    ------------------------------------------------------------
    Enhances .v1-mod / .v1-mod__hd / .v1-mod__list (defined in
-   index.html inline <style>) with:
+   course.html inline <style>) with:
      - Smooth max-height accordion transition (replaces display:none)
      - Lesson-count chip (X שיעורים)
      - Slim 4px progress bar inside the module header

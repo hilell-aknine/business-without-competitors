@@ -6,7 +6,7 @@
    The original version was a ONE-TIME push: it ran on the first auth change
    for a (device, user) pair, wrote `bwc_synced_at_<userId>`, and then never
    ran again. Combined with the fact that `markCurrentComplete()` in
-   index.html only ever wrote localStorage, the practical result was:
+   course.html only ever wrote localStorage, the practical result was:
    a learner's lessons stopped reaching the server right after their first
    login. Progress looked fine on the device and was empty everywhere else.
 
@@ -301,7 +301,7 @@
 
   /* Two-way merge with the server:
        merged = (local UNION remote) MINUS pending deletes
-     Local order is preserved (index.html uses the tail of the array for
+     Local order is preserved (course.html uses the tail of the array for
      "continue where you left off"); remote-only keys are appended.
      Anything that exists locally but not remotely is queued for push. */
   async function pullMerge() {

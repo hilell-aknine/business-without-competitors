@@ -139,7 +139,7 @@
 
   /** קישור לשיעור ולדקה. base = '' מהשורש, '../' מתוך pages/. */
   function lessonHref(note, base) {
-    var h = (base || '') + 'index.html#lesson=' + encodeURIComponent(note.lesson_key) + '&tab=notes';
+    var h = (base || '') + 'course.html#lesson=' + encodeURIComponent(note.lesson_key) + '&tab=notes';
     if (note.video_seconds != null) h += '&t=' + note.video_seconds;
     if (note.variant) h += '&v=' + note.variant;
     return h;

@@ -6,20 +6,19 @@
    Both admin pages used to carry a private <style> block full of hardcoded
    hex values (rgb(var(--bg2-rgb)), rgb(var(--fg-rgb)), rgb(var(--brand-rgb)), rgba(var(--fg-rgb),.65)...) and they
    loaded css/theme.css — the LEGACY theme layer. Everything else current
-   (index.html, pages/practice.html, pages/library.html) had already moved to
+   (course.html) had already moved to
    assets/css/design-tokens.css + assets/css/components.css, so the admin
    screens visibly belonged to an older generation of the portal.
 
    This is NOT a fourth CSS system. It is a feature stylesheet in css/,
-   exactly like practice.css / library.css / quiz styles: it consumes the
+   exactly like notes.css: it consumes the
    tokens from assets/css/design-tokens.css and adds nothing to the palette.
    Every colour below is a token or a token-derived alpha.
 
-   Visual reference: pages/practice.html (the most up-to-date page).
    RTL-first: logical properties only. Mobile-first, verified at 390px.
    ========================================================================== */
 
-/* ===== Reset & base (mirrors css/practice.css) ===== */
+/* ===== Reset & base  ===== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {

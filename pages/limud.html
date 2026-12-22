@@ -1,44 +1,19 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <script>(function(){var t='light';try{if(localStorage.getItem('bwc-theme')==='dark')t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
-    <link rel="stylesheet" href="../css/brand.css?v=1">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>לימוד 10X - עסק ללא מתחרים</title>
-    <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="../assets/css/design-tokens.css">
-    <link rel="stylesheet" href="../css/global-nav.css?v=4">
-    <link rel="stylesheet" href="../css/auth-modal.css">
-    <link rel="stylesheet" href="../css/chat-composer.css?v=2">
-    <link rel="stylesheet" href="../css/sandbox.css?v=1">
-    <link rel="stylesheet" href="../css/limud.css?v=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>הדף עבר - עסק ללא מתחרים</title>
+<!-- The 10X practice opens inside course.html. ?m=N, module 0 by default. -->
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var m = parseInt(p.get('m'), 10);
+  location.replace('../course.html?limud=' + (m >= 0 && m <= 2 ? m : 0));
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=../course.html"></noscript>
 </head>
-<body>
-    <header class="gnav" data-page="modules"></header>
-    <main class="sbx" id="limud">
-        <nav class="lmd-mods" id="lmdMods" aria-label="בחירת מודול"></nav>
-        <div class="sbx-hero">
-            <p class="sbx-hero__module">לימוד 10X</p>
-            <h1 id="lmdTitle"></h1>
-            <p class="sbx-hero__sub">קודם הסרטון מלמד את המודל. אחר כך מתרגלים אותו עם המורה, לפי אותם שלבים בדיוק.</p>
-        </div>
-        <div id="lmdView"></div>
-    </main>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-    <script src="../js/supabase-config.js" defer></script>
-    <script src="../js/auth.js" defer></script>
-    <script src="../js/auth-modal.js" defer></script>
-    <script src="../js/course-data.js" defer></script>
-    <script src="../js/global-nav.js?v=6" defer></script>
-    <script src="../js/api-host.js" defer></script>
-    <script src="../js/chat-composer.js?v=2" defer></script>
-    <script src="../js/limud-core.js?v=1" defer></script>
-    <script src="../js/limud.js?v=5" defer></script>
-</body>
+<body><p><a href="../course.html">הדף עבר. למעבר לחצו כאן</a></p></body>
 </html>

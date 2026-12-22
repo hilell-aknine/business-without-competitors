@@ -190,7 +190,7 @@
       '<p style="color:var(--text-secondary);margin:.5rem auto 1rem;max-inline-size:32rem;line-height:1.7">' +
         'בכל שיעור יש טאב "הערות". כותבים בחופשיות תוך כדי הצפייה, וכל הערה נשמרת עם הדקה בסרטון. ' +
         'אחר כך משייכים אותה למסמך, למשל "לקוח LTV", והוא מצטבר כאן מכל השיעורים.</p>' +
-      '<a class="ln-btn ln-btn--gold" href="../index.html">לשיעורים</a>' +
+      '<a class="ln-btn ln-btn--gold" href="../course.html">לשיעורים</a>' +
       (store().isLoggedIn() ? '' : ' <button type="button" class="ln-btn" data-act="login">התחברות</button>') +
     '</div>';
   }

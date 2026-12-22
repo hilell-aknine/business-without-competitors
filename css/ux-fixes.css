@@ -1,12 +1,12 @@
 /* ==========================================================================
    ux-fixes.css — fixes from the live UX review of 2026-12-12.
 
-   Feature sheet, same rule as home-intro.css / module-feed.css: tokens only,
+   Feature sheet, same rule as notes.css: tokens only,
    no new colours, logical properties for direction. Not a fourth CSS system.
 
    1. a lesson whose video was taken down           (.v1-video.is-dead, #videoDead)
    2. practice on a phone                            (.lt-mobilegame)
-   3. a one-line "what is this" strip on the home    (.v1-strip)
+   3. (removed 2026-12-22 with the home strip)
    4. the AI teacher for a visitor who is signed out (.proto__sample, .proto__login)
    5. clean-up: lesson bar, floating buttons         (.v1-navbar, .v1-fabs)
    ========================================================================== */
@@ -111,49 +111,6 @@ img.is-placeholder { object-fit: cover; }
 
 .lt-mobilegame__cta { margin-top: .3rem; justify-content: center; min-height: 3rem; }
 
-/* ---------- 3. Home: one line that says what this is ---------- */
-
-.v1-strip {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  padding: .6rem 1rem;
-  margin-bottom: .9rem;
-  border-radius: var(--radius-xl);
-  background: rgba(var(--brand-rgb), .09);
-  border: 1px solid rgba(var(--brand-rgb), .28);
-  color: var(--text-primary);
-  text-decoration: none;
-  font-size: .9rem;
-  line-height: 1.4;
-  min-width: 0;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
-}
-
-.v1-strip[hidden] { display: none; }
-
-.v1-strip:hover,
-.v1-strip:focus-visible { border-color: var(--border-gold); background: rgba(var(--brand-rgb), .14); }
-
-.v1-strip > i:first-child { color: var(--accent-gold); flex-shrink: 0; }
-
-.v1-strip__txt {
-  flex: 1;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.v1-strip__txt b { color: var(--accent-gold); font-weight: 700; }
-
-.v1-strip__go { color: var(--text-secondary); flex-shrink: 0; font-size: .8rem; }
-
-@media (max-width: 560px) {
-  .v1-strip { font-size: .82rem; padding: .5rem .8rem; }
-  .v1-strip__more { display: none; }
-}
-
 /* ---------- 4. AI teacher for a signed-out visitor ---------- */
 
 .proto__sample {
@@ -243,10 +200,9 @@ img.is-placeholder { object-fit: cover; }
   #markCompleteBtn { white-space: nowrap; }
 
   /* Floating buttons sit on top of the answer buttons and the "next" button of
-     the embedded practice and quiz. Hidden there, and only while a lesson is
+     the embedded practice. Hidden there, and only while a lesson is
      open (the :has() guard keeps them on the home view). */
-  body[data-lt-tab="practice"]:has(#lessonTabs:not([hidden])) .v1-fabs,
-  body[data-lt-tab="quiz"]:has(#lessonTabs:not([hidden])) .v1-fabs { display: none; }
+  body[data-lt-tab="practice"]:has(#lessonTabs:not([hidden])) .v1-fabs { display: none; }
 }
 
 /* The sample answer is the whole point of the empty teacher tab: it must not hide

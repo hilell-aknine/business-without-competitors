@@ -1,0 +1,2729 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+  <script>(function(){var t='light';try{if(localStorage.getItem('bwc-theme')==='dark')t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
+  <link rel="stylesheet" href="css/brand.css?v=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04161b">
+<title>עסק ללא מתחרים · פורטל הלמידה</title>
+<meta name="description" content="פורטל הלמידה של תוכנית ״עסק ללא מתחרים״ — 8 מודולים, 7 סמינרים, 120+ שיעורים ותרגול.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="עסק ללא מתחרים · פורטל הלמידה">
+<meta property="og:description" content="סביבת הלמידה המלאה של תוכנית ״עסק ללא מתחרים״ — 8 מודולים, 7 סמינרים, 120+ שיעורי וידאו ותרגול.">
+<meta property="og:image" content="https://hilell-aknine.github.io/business-without-competitors/assets/og-image.png">
+<meta property="og:url" content="https://hilell-aknine.github.io/business-without-competitors/course.html">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="עסק ללא מתחרים">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="עסק ללא מתחרים · פורטל הלמידה">
+<meta name="twitter:description" content="סביבת הלמידה המלאה של תוכנית ״עסק ללא מתחרים״ — 8 מודולים, 7 סמינרים, 120+ שיעורי וידאו ותרגול.">
+<meta name="twitter:image" content="https://hilell-aknine.github.io/business-without-competitors/assets/og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://img.youtube.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/css/design-tokens.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="css/protocol.css">
+<link rel="stylesheet" href="css/chat-composer.css?v=2">
+<link rel="stylesheet" href="css/limud.css?v=2">
+<link rel="stylesheet" href="css/limud-module.css?v=1">
+<link rel="stylesheet" href="css/button-hierarchy.css">
+<link rel="stylesheet" href="css/sidebar-accordion.css">
+<link rel="stylesheet" href="css/lesson-tabs.css">
+<link rel="stylesheet" href="css/case-study.css">
+<link rel="stylesheet" href="css/notes.css">
+<link rel="stylesheet" href="css/empty-state.css">
+<link rel="stylesheet" href="css/ux-fixes.css?v=3">
+<link rel="stylesheet" href="css/global-nav.css?v=6">
+<link rel="stylesheet" href="css/a11y.css">
+<style>
+  /* ==================== TOKENS ==================== */
+  /* All design tokens are defined in /assets/css/design-tokens.css */
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:rgb(var(--bg-rgb));color:rgb(var(--fg-rgb));font-family:'Heebo',sans-serif;min-height:100vh;overflow-x:clip;max-width:100vw;line-height:1.6;}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+    outline:3px solid var(--lg-gold);outline-offset:2px;border-radius:inherit;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;}
+  }
+
+  /* ==================== ATMOSPHERIC BG ==================== */
+  .atmos{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+  .atmos__base{position:absolute;inset:0;background:
+    radial-gradient(ellipse 60% 50% at 90% 12%, rgba(var(--brand2-rgb),.7), transparent 60%),
+    radial-gradient(ellipse 55% 50% at 12% 88%, rgba(var(--brand2-rgb),.6), transparent 60%),
+    radial-gradient(circle 480px at 70% 55%, rgba(var(--brand-hi-rgb),.22), transparent 60%),
+    radial-gradient(circle 360px at 18% 18%, rgba(var(--brand-hi-rgb),.13), transparent 60%),
+    linear-gradient(160deg,rgb(var(--bg2-rgb)) 0%,rgb(var(--bg2-rgb)) 55%,rgb(var(--bg2-rgb)) 100%);}
+
+  .atmos__blob{position:absolute;border-radius:50%;filter:blur(120px);mix-blend-mode:screen;will-change:transform;}
+  .atmos__blob--a{width:600px;height:600px;background:rgb(var(--brand-hi-rgb));opacity:.18;
+    top:-220px;inset-inline-end:-180px;animation:lgFloatA 60s ease-in-out infinite;}
+  .atmos__blob--b{width:520px;height:520px;background:rgb(var(--brand2-rgb));opacity:.22;
+    bottom:-200px;inset-inline-start:-160px;animation:lgFloatB 60s ease-in-out infinite;}
+  .atmos__blob--c{width:380px;height:380px;background:rgb(var(--brand2-rgb));opacity:.15;top:38%;inset-inline-start:42%;animation:lgFloatC 38s ease-in-out infinite;}
+
+  @keyframes lgFloatA{0%,100%{transform:translate(0,0) rotate(0deg);}33%{transform:translate(-60px,40px) rotate(8deg);}66%{transform:translate(30px,-30px) rotate(-5deg);}}
+  @keyframes lgFloatB{0%,100%{transform:translate(0,0) rotate(0deg);}33%{transform:translate(50px,-40px) rotate(-6deg);}66%{transform:translate(-40px,30px) rotate(9deg);}}
+  @keyframes lgFloatC{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-70px,-50px) scale(1.12);}}
+
+  .atmos__grid{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;
+    background-image:linear-gradient(rgba(var(--glass-rgb), calc(.5 * var(--glass-k))) 1px, transparent 1px),linear-gradient(90deg, rgba(var(--glass-rgb), calc(.5 * var(--glass-k))) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse at center, black 30%, transparent 75%);
+    mask-image:radial-gradient(ellipse at center, black 30%, transparent 75%);}
+
+  .atmos__grain{position:absolute;inset:0;opacity:.045;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/></svg>");}
+
+  /* Lift page content above .atmos (fixed, z-index:0). This selector is (0,1,1)
+     and silently outranks the (0,1,0) rules of anything that positions itself,
+     pinning it to `relative` — that is how the sticky header, the skip link, the
+     FABs, the toast, the drawer scrim and the auth modal
+     all lost their position at once. Every self-positioning body child must be
+     excluded here. See hindsight.md 2026-09-15. */
+  body > *:not(.atmos):not(.gnav):not(.app-skip-link):not(.v1-fabs):not(.v1-toast):not(.v1-drawer-overlay):not(.bwc-auth-overlay):not(.v1-body){position:relative;z-index:var(--z-base,1);}
+  /* No z-index here: the phone drawer (.v1-side) sits inside .v1-body and must
+     be able to rise above the drawer scrim, a sibling of .v1-body. */
+  body > .v1-body{position:relative;}
+
+
+  /* ==================== BUTTONS ==================== */
+  .btn{position:relative;display:inline-flex;align-items:center;gap:.45rem;padding:.55rem 1rem;border-radius:10px;font-family:'Heebo',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:-.01em;border:1px solid rgba(var(--fg-rgb),.18);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);cursor:pointer;text-decoration:none;transition:transform .2s,background .2s;isolation:isolate;overflow:hidden;white-space:nowrap;}
+  .btn::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(var(--glass-rgb), calc(.2 * var(--glass-k))) 0%,transparent 50%);}
+  .btn:hover{transform:translateY(-1px);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .btn--gold{background:linear-gradient(135deg,var(--lg-gold) 0%, var(--lg-gold-deep) 50%, var(--lg-gold) 100%);background-size:200% 100%;color:rgb(var(--on-brand-rgb));border:1px solid rgba(var(--brand-rgb),.55);box-shadow:0 8px 22px rgba(var(--brand-rgb),.35), inset 0 1px 0 rgba(var(--fg-rgb),.45), inset 0 -1px 0 rgba(var(--shadow-rgb),.12);transition:all .3s var(--ease-smooth);}
+  .btn--gold:hover{background-position:100% 0%;transform:translateY(-2px);box-shadow:0 14px 30px rgba(var(--brand-rgb),.5), inset 0 1px 0 rgba(var(--fg-rgb),.5);filter:brightness(1.06);}
+  .btn--clear{background:rgba(var(--glass-rgb), calc(.08 * var(--glass-k)));color:rgb(var(--fg-rgb));}
+  .btn--clear:hover{background:rgba(var(--glass-rgb), calc(.16 * var(--glass-k)));}
+  #markCompleteBtn.is-done{background:rgba(var(--brand-rgb),.18);color:rgb(var(--brand-hi-rgb));border:1px solid rgba(var(--brand-rgb),.45);}
+  #markCompleteBtn.is-done:hover{background:rgba(var(--brand-rgb),.26);}
+  .btn--icon{padding:.55rem .65rem;border-radius:50%;}
+  .btn--sm{padding:.35rem .7rem;font-size:.72rem;border-radius:8px;}
+
+  /* ==================== GLASS UTILITY ==================== */
+  .g{position:relative;isolation:isolate;
+    background:linear-gradient(135deg, rgba(var(--glass-rgb), calc(.10 * var(--glass-k))) 0%, rgba(var(--glass-rgb), calc(.05 * var(--glass-k))) 100%);
+    backdrop-filter:blur(40px) saturate(180%) brightness(1.05);
+    -webkit-backdrop-filter:blur(40px) saturate(180%) brightness(1.05);
+    border:1px solid rgba(var(--fg-rgb),.16);
+    border-top-color:var(--lg-border-top);
+    border-bottom-color:var(--lg-border-bottom);
+    box-shadow:var(--lg-shadow), inset 0 1px 0 rgba(var(--fg-rgb),.18);
+    transition:box-shadow .35s var(--ease-smooth), background .35s var(--ease-smooth);}
+  .g::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(180deg,rgba(var(--glass-rgb), calc(.10 * var(--glass-k))) 0%,rgba(var(--glass-rgb), calc(.02 * var(--glass-k))) 35%,transparent 55%);
+    z-index:0;}
+  .g > *{position:relative;z-index:1;}
+
+  /* ==================== HEADER ==================== */
+  .v1-header{
+    position:sticky;top:0;z-index:var(--z-sticky,60);
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:.75rem 1.25rem;
+    background:linear-gradient(180deg, rgba(var(--bg2-rgb),.72) 0%, rgba(var(--bg2-rgb),.55) 100%);
+    backdrop-filter:blur(60px) saturate(200%) brightness(1.05);
+    -webkit-backdrop-filter:blur(60px) saturate(200%) brightness(1.05);
+    border-bottom:1px solid rgba(var(--fg-rgb),.10);
+    box-shadow:0 1px 0 rgba(var(--fg-rgb),.05) inset, 0 8px 24px rgba(var(--shadow-rgb),.18);
+    height:var(--header-height-desktop,64px);
+    min-height:var(--header-height-desktop,64px);
+    box-sizing:border-box;
+  }
+  @media (max-width:768px){
+    .v1-header{
+      height:var(--header-height-mobile,56px);
+      min-height:var(--header-height-mobile,56px);
+      padding:.5rem 1rem;
+    }
+  }
+  .v1-hd__right,.v1-hd__center,.v1-hd__left{display:flex;align-items:center;gap:.55rem;}
+  .v1-hd__brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:rgb(var(--fg-rgb));}
+  .v1-hd__brand-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--lg-gold),var(--lg-gold-deep));display:grid;place-items:center;color:rgb(var(--on-brand-rgb));font-size:.95rem;box-shadow:0 4px 14px rgba(var(--brand-rgb),.3),inset 0 1px 0 rgba(var(--fg-rgb),.4);}
+  .v1-hd__brand span{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:.98rem;letter-spacing:-.01em;}
+  .v1-hd__brand b{color:var(--lg-gold);font-weight:900;}
+  .v1-hd__sep{width:1px;height:22px;background:rgba(var(--glass-rgb), calc(.14 * var(--glass-k)));}
+  .v1-hd__course{font-size:.8rem;color:rgba(var(--fg-rgb), calc(.7 * var(--ink-k)));font-weight:500;}
+
+  .v1-hd__pill{
+    position:relative;isolation:isolate;
+    display:inline-flex;align-items:center;gap:.45rem;
+    padding:.4rem .85rem;border-radius:50px;
+    background:linear-gradient(135deg, rgba(var(--glass-rgb), calc(.14 * var(--glass-k))), rgba(var(--glass-rgb), calc(.06 * var(--glass-k))));
+    border:1px solid rgba(var(--fg-rgb),.10);
+    backdrop-filter:blur(22px) saturate(220%);
+    -webkit-backdrop-filter:blur(22px) saturate(220%);
+    color:rgb(var(--fg-rgb));font-size:.76rem;font-weight:600;font-family:inherit;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(var(--fg-rgb),.28),inset 0 -1px 0 rgba(var(--shadow-rgb),.14),0 6px 18px rgba(var(--shadow-rgb),.20);
+    transition:transform .2s var(--ease-smooth),background .2s,box-shadow .2s;
+  }
+  .v1-hd__pill::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+    background:radial-gradient(75% 80% at 0% 0%, rgba(var(--glass-rgb), calc(.34 * var(--glass-k))), transparent 55%),linear-gradient(180deg, rgba(var(--glass-rgb), calc(.14 * var(--glass-k))) 0%, transparent 35%);
+    mix-blend-mode:screen;}
+  .v1-hd__pill > *{position:relative;z-index:1;}
+  .v1-hd__pill:hover{transform:translateY(-1px);background:linear-gradient(135deg, rgba(var(--glass-rgb), calc(.20 * var(--glass-k))), rgba(var(--glass-rgb), calc(.08 * var(--glass-k))));}
+  .v1-hd__pill i.fa-circle{font-size:.4rem;color:var(--lg-gold);box-shadow:0 0 8px rgba(var(--brand-rgb),.6);border-radius:50%;}
+
+  .v1-hd__progress{
+    position:relative;display:flex;align-items:center;gap:.5rem;
+    padding:.4rem .8rem;
+    background:rgba(var(--fg-rgb), .10);
+    border:1px solid rgba(var(--fg-rgb),.16);
+    border-radius:50px;
+    backdrop-filter:blur(10px) saturate(180%);
+    -webkit-backdrop-filter:blur(10px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(var(--fg-rgb),.20),inset 0 -1px 0 rgba(var(--shadow-rgb),.14);
+  }
+  .v1-hd__label{font-size:.7rem;color:rgba(var(--fg-rgb), calc(.55 * var(--ink-k)));}
+  .v1-hd__progress-bar{display:block;width:100px;height:6px;background:rgba(var(--well-rgb), .28);border-radius:999px;overflow:hidden;
+    box-shadow:inset 0 1px 2px rgba(var(--shadow-rgb),.4),inset 0 -1px 0 rgba(var(--fg-rgb),.06);}
+  .v1-hd__progress-bar span{display:block;height:100%;border-radius:999px;
+    background:linear-gradient(180deg,var(--lg-gold) 0%,var(--lg-gold-deep) 100%);background-size:200% 100%;
+    animation:lgGoldShimmer 3.5s linear infinite;
+    box-shadow:inset 0 1px 2px rgba(var(--fg-rgb),.40),inset 0 -1px 1px rgba(var(--shadow-rgb),.18),0 0 10px rgba(var(--brand-rgb),.55);
+    position:relative;}
+  .v1-hd__progress-bar span::after{content:'';position:absolute;inset:0;border-radius:inherit;
+    background:linear-gradient(90deg, transparent 0%, rgba(var(--fg-rgb), .55) 50%, transparent 100%);
+    animation:lgLiquidSheen 2.6s ease-in-out infinite;mix-blend-mode:screen;}
+  .v1-hd__progress b{font-size:.72rem;font-weight:700;color:var(--lg-gold);text-shadow:0 0 12px rgba(var(--brand-rgb),.45);font-variant-numeric:tabular-nums;}
+  @keyframes lgGoldShimmer{0%{background-position:0% 0%;}100%{background-position:200% 0%;}}
+  @keyframes lgLiquidSheen{0%{transform:translateX(-100%);}50%{transform:translateX(100%);}100%{transform:translateX(100%);}}
+
+  .v1-av{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:rgb(var(--on-brand-rgb));font-weight:700;font-size:.72rem;margin-inline-end:.1rem;}
+
+  /* Notification bell with glow dot */
+  .v1-bell{
+    position:relative;isolation:isolate;
+    background:rgba(var(--fg-rgb), .18);border:1px solid rgba(var(--fg-rgb),.22);
+    backdrop-filter:blur(14px) saturate(220%);-webkit-backdrop-filter:blur(14px) saturate(220%);
+    color:rgb(var(--fg-rgb));
+    box-shadow:inset 0 1px 0 rgba(var(--fg-rgb),.40),inset 0 -1px 0 rgba(var(--shadow-rgb),.14),0 6px 18px rgba(var(--shadow-rgb),.22);
+  }
+  .v1-bell::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+    background:radial-gradient(70% 60% at 30% 0%, rgba(var(--glass-rgb), calc(.55 * var(--glass-k))), transparent 60%),linear-gradient(180deg, rgba(var(--glass-rgb), calc(.14 * var(--glass-k))) 0%, transparent 40%);mix-blend-mode:screen;}
+  .v1-bell > *{position:relative;z-index:1;}
+
+  .v1-mobile-toggle{display:none;}
+
+  /* ==================== BODY LAYOUT ==================== */
+  .v1-body{display:grid;grid-template-columns:1fr 360px;gap:1rem;padding:.6rem 1rem 1rem;min-height:calc(100vh - 64px);}
+
+  /* ==================== SIDEBAR ==================== */
+  .v1-side{
+    position:sticky;top:74px;height:calc(100vh - 88px);
+    border-radius:28px;padding:1rem;
+    display:flex;flex-direction:column;gap:.85rem;
+    overflow:hidden;
+    box-shadow:0 20px 48px rgba(var(--shadow-rgb),.3);
+  }
+
+  /* FIX-ENGINE F-017 (2026-07-22): מיזעור מלא של הסרגל — דסקטופ בלבד (מתחת ל-1101px יש כבר drawer). */
+  .v1-side__collapse{display:none;}
+  .v1-side-expand{display:none;}
+  @media(min-width:1101px){
+    /* FIX-ENGINE F-020 (2026-07-22): הכפתור סטטי בתוך שורת הכותרת — לא צף ולא דורך על טקסט. */
+    .v1-side__collapse{display:flex;width:26px;height:26px;flex-shrink:0;margin-inline-start:.4rem;
+      align-items:center;justify-content:center;background:rgba(var(--glass-rgb), calc(.06 * var(--glass-k)));border:1px solid rgba(var(--fg-rgb),.12);
+      border-radius:8px;color:rgba(var(--fg-rgb), calc(.7 * var(--ink-k)));cursor:pointer;font-size:.68rem;transition:all .2s;}
+    .v1-side__collapse:hover{color:rgb(var(--fg-rgb));background:rgba(var(--glass-rgb), calc(.12 * var(--glass-k)));}
+    body.side-collapsed .v1-body{grid-template-columns:1fr;}
+    body.side-collapsed .v1-side{display:none;}
+    body.side-collapsed .v1-side-expand{display:flex;position:fixed;top:50%;inset-inline-end:0;transform:translateY(-50%);
+      z-index:90;width:34px;height:64px;align-items:center;justify-content:center;border:none;cursor:pointer;
+      background:linear-gradient(135deg,rgba(var(--brand-hi-rgb),.92),rgba(var(--brand-rgb),.82));color:rgb(var(--on-brand-rgb));font-size:.85rem;
+      border-start-start-radius:12px;border-end-start-radius:12px;box-shadow:0 6px 20px rgba(var(--shadow-rgb),.35);}
+    body.side-collapsed .v1-side-expand:hover{filter:brightness(1.08);}
+    /* F-020: הכותרת דוחפת את המונה והכפתור לקצה — בלי חפיפות */
+    .v1-side__head-top{justify-content:flex-start;gap:.5rem;}
+    .v1-side__head-top .v1-side__h1{margin-inline-end:auto;}
+  }
+
+  .v1-side__head{padding:.4rem .2rem;}
+  .v1-side__head-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.45rem;}
+  .v1-side__h1{font-size:.85rem;font-weight:600;color:rgb(var(--fg-rgb));margin:0;}
+  .v1-side__count{font-size:.72rem;color:rgba(var(--fg-rgb), calc(.55 * var(--ink-k)));font-variant-numeric:tabular-nums;}
+  .v1-side__bar{display:block;height:5px;background:rgba(var(--fg-rgb), .08);border-radius:3px;overflow:hidden;}
+  .v1-side__bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:3px;}
+  .v1-side__pct{font-size:.72rem;color:var(--lg-gold);font-weight:700;margin-top:.25rem;font-variant-numeric:tabular-nums;}
+
+  .v1-side__search{position:relative;}
+  .v1-side__search input{
+    width:100%;padding:.55rem .9rem;padding-inline-start:2.2rem;padding-inline-end:4.2rem;
+    background:rgba(var(--well-rgb), .25);border:1px solid rgba(var(--fg-rgb),.1);
+    border-radius:10px;color:rgb(var(--fg-rgb));font-family:inherit;font-size:.82rem;outline:none;
+    transition:border-color .2s;}
+  .v1-side__search input::placeholder{color:rgba(var(--fg-rgb), calc(.6 * var(--ink-k)));}
+  .v1-side__search input:focus{border-color:rgba(var(--brand-hi-rgb),.4);background:rgba(var(--well-rgb), .35);}
+  .v1-side__search input:focus-visible{outline:3px solid var(--lg-gold);outline-offset:2px;}
+  .v1-side__search > i{position:absolute;inset-inline-start:.85rem;top:50%;transform:translateY(-50%);color:rgba(var(--fg-rgb), calc(.55 * var(--ink-k)));font-size:.8rem;pointer-events:none;}
+  .v1-side__search-kbd{position:absolute;inset-inline-end:.5rem;top:50%;transform:translateY(-50%);
+    font-size:.62rem;color:rgba(var(--fg-rgb), calc(.55 * var(--ink-k)));font-family:ui-monospace,Menlo,monospace;
+    padding:.18rem .35rem;border:1px solid rgba(var(--fg-rgb),.12);border-radius:5px;background:rgba(var(--glass-rgb), calc(.04 * var(--glass-k)));
+    pointer-events:none;}
+  .v1-side__search-clear{position:absolute;inset-inline-end:.4rem;top:50%;transform:translateY(-50%);
+    width:32px;height:32px;border-radius:50%;background:rgba(var(--glass-rgb), calc(.1 * var(--glass-k)));border:1px solid rgba(var(--fg-rgb),.18);
+    color:rgb(var(--fg-rgb));cursor:pointer;display:none;align-items:center;justify-content:center;font-size:.72rem;
+    padding:0;line-height:1;}
+  .v1-side__search-clear:hover{background:rgba(var(--glass-rgb), calc(.2 * var(--glass-k)));}
+  .v1-side__search-clear:focus-visible{outline:3px solid var(--lg-gold);outline-offset:2px;}
+  .v1-side__search.has-value .v1-side__search-kbd{display:none;}
+  .v1-side__search.has-value .v1-side__search-clear{display:inline-flex;}
+  .v1-side__search-count{display:none;font-size:.7rem;color:rgba(var(--fg-rgb), calc(.6 * var(--ink-k)));padding:.2rem .2rem 0;}
+  .v1-side__search.has-value .v1-side__search-count{display:block;}
+
+  .v1-side__h2{font-size:.7rem;font-weight:600;color:rgba(var(--fg-rgb), calc(.5 * var(--ink-k)));text-transform:uppercase;letter-spacing:.14em;padding:.25rem .2rem;margin:0;}
+
+  /* a11y — visually hidden but readable by screen readers */
+  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+  /* ==================== TOAST ==================== */
+  .v1-toast{
+    position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(150%);
+    z-index:var(--z-toast,110);
+    background:linear-gradient(135deg,rgba(var(--bg2-rgb),.95),rgba(var(--bg2-rgb),.95));
+    backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+    border:1px solid rgba(var(--brand-rgb),.45);
+    color:rgb(var(--fg-rgb));padding:.85rem 1.4rem;border-radius:14px;
+    font-family:'Heebo',sans-serif;font-size:.92rem;font-weight:500;
+    box-shadow:0 22px 48px rgba(var(--shadow-rgb),.4),0 0 0 1px rgba(var(--fg-rgb),.06) inset;
+    display:flex;align-items:center;gap:.7rem;
+    opacity:0;visibility:hidden;
+    transition:transform 250ms var(--ease-out-expo),opacity 250ms ease-out,visibility 0s linear 250ms;
+    pointer-events:none;max-width:90vw;
+  }
+  .v1-toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible;
+    transition:transform 250ms var(--ease-out-expo),opacity 250ms ease-out;}
+  .v1-toast i{color:var(--lg-gold);font-size:1.05rem;}
+  @media (prefers-reduced-motion:reduce){
+    .v1-toast{transition:opacity 200ms ease-out,visibility 0s linear 200ms !important;transform:translateX(-50%) !important;}
+    .v1-toast.show{transform:translateX(-50%) !important;}
+  }
+
+  .v1-side__list{
+    flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.4rem;
+    padding-inline-end:.5rem;margin-inline-end:-.5rem;
+    scrollbar-color:rgba(var(--brand-hi-rgb),.35) transparent;scrollbar-width:thin;
+  }
+  /* FIX-ENGINE F-004 (2026-07-22): כרטיסי המודולים נמעכו/נחתכו — ילדי הרשימה נדחסו ע"י flex
+     (overflow:hidden על .v1-mod מאפס את הגובה המינימלי). ביטול הכיווץ מחזיר גלילה תקינה. */
+  .v1-side__list > *{flex-shrink:0;}
+  .v1-side__list:focus-visible{outline:3px solid var(--lg-gold);outline-offset:2px;border-radius:6px;}
+  .v1-side__list::-webkit-scrollbar{width:8px;}
+  .v1-side__list::-webkit-scrollbar-track{background:rgba(var(--fg-rgb), .04);border-radius:4px;}
+  .v1-side__list::-webkit-scrollbar-thumb{background:rgba(var(--brand-hi-rgb),.35);border-radius:4px;border:1px solid rgba(var(--shadow-rgb),.15);}
+  .v1-side__list::-webkit-scrollbar-thumb:hover{background:rgba(var(--brand-hi-rgb),.6);}
+
+  /* Bottom fade cue: signal "more content below" inside the scroll area
+     (.v1-side is already position:sticky/fixed, so ::after anchors to it) */
+  .v1-side::after{
+    content:'';position:absolute;bottom:0;inset-inline-start:0;inset-inline-end:0;height:36px;
+    background:linear-gradient(to top, rgba(var(--bg-rgb),.78), rgba(var(--bg-rgb),0));
+    pointer-events:none;border-bottom-left-radius:28px;border-bottom-right-radius:28px;
+    z-index:1;
+  }
+
+  .v1-side__hl{
+    display:flex;align-items:center;gap:.65rem;
+    width:100%;
+    padding:.7rem .85rem;border-radius:14px;
+    background:linear-gradient(135deg,rgba(var(--brand-hi-rgb),.16),rgba(var(--brand-rgb),.06));
+    border:1px solid rgba(var(--brand-hi-rgb),.22);
+    font-family:inherit;font-size:.85rem;color:rgb(var(--fg-rgb));font-weight:500;cursor:pointer;
+    text-decoration:none;text-align:start;
+    transition:background .2s;
+  }
+  .v1-side__hl:focus-visible{outline:3px solid var(--lg-gold);outline-offset:2px;}
+  .v1-side__hl:hover{background:linear-gradient(135deg,rgba(var(--brand-hi-rgb),.24),rgba(var(--brand-rgb),.1));}
+  .v1-side__hl i{color:var(--lg-gold);width:18px;text-align:center;}
+  .v1-side__hl--sm{font-size:.8rem;padding:.55rem .75rem;flex:1;}
+
+  /* Library + expand-all row */
+  .v1-side__nav-row{display:flex;align-items:center;gap:.5rem;}
+  .v1-side__expand-btn{
+    flex-shrink:0;
+    padding:.45rem .7rem;border-radius:10px;
+    background:rgba(var(--glass-rgb), calc(.07 * var(--glass-k)));border:1px solid rgba(var(--fg-rgb),.13);
+    font-family:inherit;font-size:.74rem;color:rgba(var(--fg-rgb), calc(.75 * var(--ink-k)));cursor:pointer;
+    white-space:nowrap;transition:background .18s,color .18s;
+  }
+  .v1-side__expand-btn:hover{background:rgba(var(--glass-rgb), calc(.13 * var(--glass-k)));color:rgb(var(--fg-rgb));}
+
+  /* "Promo" card in sidebar — adapted from partners banner */
+  .v1-side__promo{
+    position:relative;padding:.85rem;border-radius:14px;
+    background:linear-gradient(135deg,rgba(var(--brand-rgb),.22),rgba(var(--brand-hi-rgb),.08));
+    border:1px solid rgba(var(--brand-hi-rgb),.32);
+    box-shadow:0 0 0 1px rgba(var(--brand-hi-rgb),.08), inset 0 1px 0 rgba(var(--fg-rgb),.08);
+    text-decoration:none;color:inherit;display:block;
+    transition:background .2s,transform .2s;
+  }
+  .v1-side__promo:hover{transform:translateY(-1px);}
+  .v1-side__promo-badge{position:absolute;top:-8px;inset-inline-start:12px;padding:.2rem .55rem;border-radius:50px;background:var(--lg-gold);color:rgb(var(--on-brand-rgb));font-size:.62rem;font-weight:700;letter-spacing:.05em;}
+  .v1-side__promo-title{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:1rem;color:rgb(var(--fg-rgb));margin-bottom:.3rem;display:flex;align-items:center;gap:.4rem;}
+  .v1-side__promo-title i{color:var(--lg-gold);font-size:.85rem;}
+  .v1-side__promo-desc{font-size:.76rem;color:rgba(var(--fg-rgb), calc(.72 * var(--ink-k)));line-height:1.45;}
+  .v1-side__promo-cta{margin-top:.6rem;display:inline-flex;align-items:center;gap:.35rem;font-size:.74rem;font-weight:600;color:var(--lg-gold);}
+
+  /* Jump to current lesson — tonal aqua button */
+  .v1-side__jump{
+    display:flex;align-items:center;justify-content:center;gap:.4rem;
+    width:100%;padding:.55rem .85rem;border-radius:12px;
+    background:linear-gradient(135deg,rgba(var(--brand2-rgb),.22),rgba(var(--brand2-rgb),.10));
+    border:1px solid rgba(var(--brand2-rgb),.3);
+    color:rgb(var(--brand2-hi-rgb));font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;
+    transition:all .2s;
+  }
+  .v1-side__jump:hover{background:linear-gradient(135deg,rgba(var(--brand2-rgb),.32),rgba(var(--brand2-rgb),.18));color:rgb(var(--fg-rgb));}
+  .v1-side__jump i{font-size:.7rem;}
+  .v1-side__jump:disabled{opacity:.4;cursor:not-allowed;}
+
+  .v1-mod{border-radius:14px;overflow:hidden;background:rgba(var(--glass-rgb), calc(.025 * var(--glass-k)));border:1px solid rgba(var(--fg-rgb),.06);}
+  .v1-mod__hd{
+    width:100%;display:flex;align-items:center;gap:.6rem;padding:.7rem .8rem;
+    background:none;border:none;color:rgb(var(--fg-rgb));font-family:inherit;cursor:pointer;text-align:inherit;
+  }
+  .v1-mod__num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:rgba(var(--brand2-rgb),.25);border:1px solid rgba(var(--brand2-rgb),.3);font-size:.78rem;font-weight:700;color:rgb(var(--brand2-hi-rgb));box-shadow:inset 0 1px 0 rgba(var(--fg-rgb),.2);flex-shrink:0;}
+  .v1-mod__num.seminar{background:linear-gradient(135deg,rgba(var(--brand-hi-rgb),.3),rgba(var(--brand-rgb),.18));border-color:rgba(var(--brand-hi-rgb),.4);color:var(--lg-gold);}
+  .v1-mod__title{font-size:.86rem;font-weight:600;flex:1;text-align:start;line-height:1.3;}
+  .v1-mod__count{font-size:.72rem;color:rgba(var(--fg-rgb), calc(.7 * var(--ink-k)));font-variant-numeric:tabular-nums;}
+  .v1-mod__chev{font-size:.7rem;color:rgba(var(--fg-rgb), calc(.6 * var(--ink-k)));transition:transform .2s;}
+  .v1-mod.open .v1-mod__chev{transform:rotate(180deg);}
+
+  .v1-mod__list{display:none;padding:.25rem .4rem .5rem;flex-direction:column;gap:.25rem;}
+  .v1-mod.open .v1-mod__list{display:flex;}
+  .v1-week{padding:.4rem .55rem 0;}
+  .v1-week__title{font-size:.72rem;color:rgba(var(--fg-rgb), calc(.66 * var(--ink-k)));font-weight:600;letter-spacing:.05em;margin-bottom:.25rem;display:flex;align-items:center;gap:.35rem;}
+  .v1-week__title i{font-size:.6rem;opacity:.6;}
+
+  .v1-les{
+    display:flex;align-items:center;gap:.6rem;padding:.5rem;border-radius:12px;
+    cursor:pointer;transition:background .15s;border:1px solid transparent;
+    /* Reset button styles when rendered as a real button (a11y) */
+    width:100%;background:transparent;color:inherit;font-family:inherit;font-size:inherit;text-align:start;
+  }
+  .v1-les:focus-visible{outline:3px solid var(--lg-gold);outline-offset:2px;}
+  .v1-les:hover{background:rgba(var(--glass-rgb), calc(.04 * var(--glass-k)));}
+  .v1-les.active{background:linear-gradient(135deg,rgba(var(--brand-hi-rgb),.14),rgba(var(--brand-rgb),.04));border-color:rgba(var(--brand-hi-rgb),.3);}
+  .v1-les__thumb{position:relative;width:62px;height:38px;border-radius:8px;overflow:hidden;background:rgb(var(--bg-rgb));flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+  .v1-les__thumb img{width:100%;height:100%;object-fit:cover;}
+  .v1-les__thumb i{color:rgba(var(--fg-rgb), calc(.3 * var(--ink-k)));font-size:.85rem;}
+  .v1-les__check{position:absolute!important;inset:0;background:rgba(var(--brand2-rgb),.75);color:rgb(var(--fg-rgb))!important;display:flex;align-items:center;justify-content:center;font-size:.85rem!important;}
+  .v1-les__play{position:absolute!important;inset:0;background:rgba(var(--brand-rgb),.55);color:rgb(var(--on-brand-rgb))!important;display:flex;align-items:center;justify-content:center;font-size:.75rem!important;}
+  .v1-les__txt{display:flex;flex-direction:column;gap:.15rem;min-width:0;flex:1;}
+  .v1-les__title{font-size:.78rem;color:rgb(var(--fg-rgb));font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .v1-les.done .v1-les__title{color:rgba(var(--fg-rgb), calc(.55 * var(--ink-k)));}
+  .v1-les__meta{font-size:.7rem;color:rgba(var(--fg-rgb), calc(.62 * var(--ink-k)));display:flex;align-items:center;gap:.4rem;}
+  .v1-les__dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(var(--fg-rgb), .18);border:1.5px solid rgba(var(--fg-rgb),.32);flex-shrink:0;transition:background .2s,border-color .2s,box-shadow .2s;}
+  .v1-les.done .v1-les__dot{background:#10B981;border-color:#10B981;}
+  .v1-les.active .v1-les__dot{background:var(--lg-gold);border-color:var(--lg-gold);box-shadow:0 0 6px rgba(var(--brand-rgb),.7);}
+
+  .v1-side__legend{display:flex;align-items:center;justify-content:flex-start;gap:.7rem;flex-wrap:wrap;
+    padding:.4rem .55rem;background:rgba(var(--glass-rgb), calc(.025 * var(--glass-k)));border:1px solid rgba(var(--fg-rgb),.05);
+    border-radius:10px;font-size:.66rem;color:rgba(var(--fg-rgb), calc(.65 * var(--ink-k)));}
+  .v1-side__legend-item{display:inline-flex;align-items:center;gap:.3rem;}
+  .v1-side__legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;}
+  .v1-side__legend .dot--default{background:rgba(var(--fg-rgb), .18);border:1.5px solid rgba(var(--fg-rgb),.32);}
+  .v1-side__legend .dot--done{background:#10B981;}
+  .v1-side__legend .dot--active{background:var(--lg-gold);box-shadow:0 0 4px rgba(var(--brand-rgb),.7);}
+  .v1-side__resource{display:flex;align-items:center;gap:.6rem;padding:.5rem .55rem;font-size:.74rem;color:rgba(var(--brand-hi-rgb),.85);text-decoration:none;border-radius:10px;}
+  .v1-side__resource:hover{background:rgba(var(--brand-hi-rgb),.06);color:var(--lg-gold);}
+  .v1-side__resource i{font-size:.78rem;}
+
+  .v1-side__empty{padding:1.5rem 1rem;text-align:center;color:rgba(var(--fg-rgb), calc(.7 * var(--ink-k)));font-size:.85rem;}
+
+  /* ==================== MAIN ==================== */
+  .v1-main{min-width:0;display:flex;flex-direction:column;gap:1rem;}
+
+  /* HERO */
+  .v1-hero{
+    position:relative;border-radius:36px;padding:42px;
+    display:grid;grid-template-columns:1fr 320px;gap:2rem;align-items:center;overflow:hidden;
+    background:radial-gradient(ellipse 80% 100% at 100% 0%, rgba(var(--brand-hi-rgb),.18), transparent 55%),linear-gradient(135deg, rgba(var(--glass-rgb), calc(.10 * var(--glass-k))), rgba(var(--glass-rgb), calc(.04 * var(--glass-k))));
+    border:1px solid rgba(var(--fg-rgb),.18);border-top-color:rgba(var(--fg-rgb),.32);
+    backdrop-filter:blur(40px) saturate(180%) brightness(1.05);
+    -webkit-backdrop-filter:blur(40px) saturate(180%) brightness(1.05);
+    box-shadow:0 20px 60px rgba(var(--shadow-rgb),.28), inset 0 1px 0 rgba(var(--fg-rgb),.22);
+    isolation:isolate;
+  }
+  .v1-hero::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+    background:linear-gradient(180deg, rgba(var(--glass-rgb), calc(.12 * var(--glass-k))) 0%, rgba(var(--glass-rgb), calc(.02 * var(--glass-k))) 30%, transparent 50%);}
+  .v1-hero > *{position:relative;z-index:1;}
+  .v1-hero__orb{
+    position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle, rgba(var(--brand-hi-rgb),.32), transparent 65%);
+    inset-inline-end:-180px;top:-200px;filter:blur(40px);pointer-events:none;
+    animation:heroOrb 18s ease-in-out infinite;z-index:0;
+  }
+  @keyframes heroOrb{0%,100%{transform:translate(0,0) scale(1);opacity:.85;}50%{transform:translate(-30px,20px) scale(1.06);opacity:1;}}
+  .v1-hero__content{display:flex;flex-direction:column;gap:.85rem;}
+  .v1-hero__eyebrow{font-size:.72rem;font-weight:600;color:var(--lg-gold);letter-spacing:.16em;text-transform:uppercase;}
+  .v1-hero__title{font-family:'Frank Ruhl Libre',serif;font-size:2.15rem;line-height:1.18;letter-spacing:-.022em;font-weight:700;color:rgb(var(--fg-rgb));margin:0;text-wrap:balance;}
+  /* Empty in the markup and filled by renderHero(), so it went 0 -> ~21px after
+     first paint and pushed everything below the hero down with it. Reserving one
+     line costs nothing and removes the jump; the row still grows if the meta
+     wraps to two lines on a narrow phone. */
+  .v1-hero__meta{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;font-size:.82rem;color:rgba(var(--fg-rgb), calc(.72 * var(--ink-k)));min-block-size:1.35rem;}
+  .v1-hero__meta i{margin-inline-end:.3rem;opacity:.7;font-size:.78rem;}
+  .v1-hero__dot{opacity:.4;}
+  .v1-hero__actions{display:flex;align-items:center;gap:.7rem;margin-top:.4rem;flex-wrap:wrap;}
+  .v1-hero__cta{height:56px;padding:0 36px;font-size:.95rem;font-weight:600;border-radius:14px;
+    background:linear-gradient(135deg,rgb(var(--brand-rgb)),rgb(var(--brand-rgb)));color:rgb(var(--on-brand-rgb));
+    box-shadow:0 8px 24px rgba(var(--brand-rgb),.35), inset 0 1px 0 rgba(var(--fg-rgb),.45);
+    border:1px solid rgba(var(--brand-rgb),.5);transition:all .3s var(--ease-smooth);}
+  .v1-hero__cta:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 14px 32px rgba(var(--brand-rgb),.5);}
+  .v1-hero__cta i.fa-play{font-size:.78rem;}
+  .v1-hero__cta-arrow{display:inline-flex;margin-inline-start:.35rem;font-size:.7rem;opacity:.7;}
+  .v1-hero__skip{padding:.5rem .9rem;}
+  .v1-hero__progress{margin-top:.6rem;display:flex;flex-direction:column;gap:.45rem;}
+  .v1-hero__progress-row{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:rgba(var(--fg-rgb), calc(.7 * var(--ink-k)));}
+  .v1-hero__progress-row b{color:rgb(var(--fg-rgb));font-weight:600;font-variant-numeric:tabular-nums;}
+  .v1-hero__progress-pct{font-weight:700;color:var(--lg-gold);font-size:.85rem;font-variant-numeric:tabular-nums;}
+  .v1-hero__progress-bar{height:8px;background:rgba(var(--fg-rgb), .08);border-radius:999px;overflow:hidden;
+    box-shadow:inset 0 1px 2px rgba(var(--shadow-rgb),.32), inset 0 -1px 0 rgba(var(--fg-rgb),.04);}
+  .v1-hero__progress-bar span{display:block;height:100%;border-radius:999px;
+    background:linear-gradient(90deg,var(--lg-gold-deep),var(--lg-gold),var(--lg-cream),var(--lg-gold),var(--lg-gold-deep));
+    background-size:200% 100%;animation:lgGoldShimmer 3.5s linear infinite;
+    box-shadow:0 0 14px rgba(var(--brand-rgb),.55);}
+  .v1-hero__progress-quiz{display:flex;align-items:center;gap:.4rem;font-size:.74rem;color:rgba(var(--fg-rgb), calc(.55 * var(--ink-k)));margin-top:.15rem;}
+  .v1-hero__progress-quiz i{color:var(--lg-gold);opacity:.85;font-size:.78rem;}
+  .v1-hero__progress-quiz b{color:rgba(var(--fg-rgb), calc(.85 * var(--ink-k)));font-weight:600;font-variant-numeric:tabular-nums;}
+
+  .v1-hero__preview{
+    position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;
+    border:1px solid rgba(var(--fg-rgb),.18);
+    box-shadow:0 16px 48px rgba(var(--shadow-rgb),.4), inset 0 1px 0 rgba(var(--fg-rgb),.18);
+    cursor:pointer;background:#000;padding:0;
+    transition:transform .35s var(--ease-smooth), box-shadow .35s;
+  }
+  .v1-hero__preview:hover{transform:scale(1.02);box-shadow:0 22px 60px rgba(var(--shadow-rgb),.5), 0 0 0 2px rgba(var(--brand-rgb),.35);}
+  .v1-hero__preview img{width:100%;height:100%;object-fit:cover;}
+  .v1-hero__preview-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--well-rgb), .15) 0%,transparent 30%,transparent 60%,rgba(var(--well-rgb), .7) 100%);}
+  .v1-hero__preview-tag{position:absolute;bottom:.7rem;inset-inline-start:.7rem;
+    font-size:.72rem;color:rgb(var(--fg-rgb));font-weight:500;background:rgba(var(--well-rgb), .4);
+    backdrop-filter:blur(12px);padding:.3rem .65rem;border-radius:999px;border:1px solid rgba(var(--fg-rgb),.12);}
+  .v1-hero__preview-play{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:72px;height:72px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(var(--glass-rgb), calc(.55 * var(--glass-k))), transparent 50%),linear-gradient(135deg, var(--lg-gold) 0%, var(--lg-gold-deep) 100%);
+    color:rgb(var(--on-brand-rgb));font-size:1.1rem;display:flex;align-items:center;justify-content:center;padding-inline-start:4px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 0 1px rgba(var(--fg-rgb),.45) inset, 0 12px 36px rgba(var(--brand-rgb),.55), 0 0 30px rgba(var(--brand-rgb),.4);
+    transition:transform .3s var(--ease-smooth);
+  }
+  .v1-hero__preview:hover .v1-hero__preview-play{transform:translate(-50%,-50%) scale(1.08);}
+
+  /* ==================== REFERRAL / CTA BANNER ==================== */
+  .v1-referral{
+    border-radius:28px;padding:24px 32px;
+    display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.4rem;
+    position:relative;isolation:isolate;text-decoration:none;color:inherit;
+    background:
+      radial-gradient(80% 60% at 100% 0%, rgba(var(--brand-rgb),.18), transparent 55%),
+      radial-gradient(70% 50% at 0% 0%, rgba(var(--glass-rgb), calc(.10 * var(--glass-k))), transparent 55%),
+      linear-gradient(135deg, rgba(var(--brand-hi-rgb),.16) 0%, rgba(var(--brand-hi-rgb),.05) 60%, rgba(var(--glass-rgb), calc(.04 * var(--glass-k))) 100%);
+    border:1px solid rgba(var(--brand-hi-rgb),.22);
+    backdrop-filter:blur(40px) saturate(180%) brightness(1.05);
+    -webkit-backdrop-filter:blur(40px) saturate(180%) brightness(1.05);
+    box-shadow:0 18px 50px rgba(var(--shadow-rgb),.28),0 1px 0 rgba(var(--fg-rgb),.18) inset,0 -1px 0 rgba(var(--shadow-rgb),.16) inset;
+    transition:transform .3s var(--ease-smooth),box-shadow .3s;
+  }
+  .v1-referral:hover{transform:translateY(-2px);box-shadow:0 24px 60px rgba(var(--shadow-rgb),.32),0 0 0 1px rgba(var(--brand-rgb),.35);}
+  .v1-referral__icon-wrap{position:relative;width:64px;height:64px;display:flex;align-items:center;justify-content:center;}
+  .v1-referral__icon-wrap::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle, rgba(var(--brand-rgb),.45), transparent 70%);animation:lgPulse 2.8s ease-in-out infinite;}
+  .v1-referral__icon{
+    position:relative;z-index:1;width:56px;height:56px;border-radius:18px;
+    display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+    background:radial-gradient(circle at 30% 30%, rgba(var(--glass-rgb), calc(.45 * var(--glass-k))), transparent 50%),linear-gradient(135deg, var(--lg-gold), var(--lg-gold-deep));
+    color:rgb(var(--on-brand-rgb));
+    box-shadow:0 0 0 1px rgba(var(--fg-rgb),.4) inset, 0 8px 24px rgba(var(--brand-rgb),.45);
+  }
+  @keyframes lgPulse{0%,100%{transform:scale(1);opacity:.7;}50%{transform:scale(1.15);opacity:1;}}
+  .v1-referral__title{font-family:'Frank Ruhl Libre',serif;font-size:1.35rem;font-weight:700;letter-spacing:-.015em;color:rgb(var(--fg-rgb));margin:0 0 .35rem;line-height:1.25;}
+  .v1-referral__sub{font-size:.86rem;line-height:1.55;color:rgba(var(--fg-rgb), calc(.72 * var(--ink-k)));margin:0;}
+  .v1-referral__cta{height:48px;border-radius:999px;padding:0 22px;font-weight:600;background:linear-gradient(135deg,rgb(var(--brand-rgb)),rgb(var(--brand-rgb)));color:rgb(var(--on-brand-rgb));border:1px solid rgba(var(--brand-rgb),.5);display:inline-flex;align-items:center;gap:.45rem;font-family:inherit;font-size:.92rem;text-decoration:none;box-shadow:0 8px 22px rgba(var(--brand-rgb),.35),inset 0 1px 0 rgba(var(--fg-rgb),.45);transition:all .3s var(--ease-smooth);}
+  .v1-referral__cta i{font-size:.7rem;opacity:.85;}
+
+  @media (max-width:768px){
+    .v1-referral{grid-template-columns:1fr;text-align:center;padding:18px 22px;gap:.9rem;}
+    .v1-referral__icon-wrap{margin:0 auto;}
+    .v1-referral__cta{justify-content:center;}
+  }
+
+  /* ==================== ANNOUNCE ==================== */
+  .v1-announce{
+    border-radius:18px;padding:14px 18px;
+    position:relative;isolation:isolate;
+    box-shadow:0 6px 18px rgba(var(--shadow-rgb),.18),0 1px 0 rgba(var(--fg-rgb),.10) inset;
+    transition:padding .2s ease;
+  }
+  .v1-announce--full{border-radius:28px;padding:28px 32px;box-shadow:0 14px 38px rgba(var(--shadow-rgb),.22),0 1px 0 rgba(var(--fg-rgb),.14) inset,0 -1px 0 rgba(var(--shadow-rgb),.14) inset;}
+  .v1-announce__hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:0;}
+  .v1-announce--full .v1-announce__hd{margin-bottom:.6rem;}
+  .v1-announce__title{display:flex;align-items:center;gap:.55rem;font-size:.85rem;font-weight:600;color:rgb(var(--fg-rgb));margin:0;}
+  .v1-announce--full .v1-announce__title{font-size:.95rem;}
+  .v1-announce__icon{
+    width:28px;height:28px;border-radius:9px;
+    background:linear-gradient(135deg,rgba(var(--brand-rgb),.32),rgba(var(--brand-rgb),.10));
+    border:1px solid rgba(var(--brand-rgb),.38);color:var(--lg-gold);
+    display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;
+    box-shadow:inset 0 1px 0 rgba(var(--fg-rgb),.25), 0 0 12px rgba(var(--brand-rgb),.18);
+    flex-shrink:0;
+  }
+  .v1-announce--full .v1-announce__icon{width:32px;height:32px;border-radius:11px;font-size:.74rem;}
+  .v1-announce__empty-line{font-size:.78rem;color:rgba(var(--fg-rgb), calc(.7 * var(--ink-k)));margin-inline-start:.65rem;}
+
+  /* Full empty state (kept for when announcements re-enable) */
+  .v1-announce__empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:1.6rem 1rem .6rem;color:rgba(var(--fg-rgb), calc(.7 * var(--ink-k)));}
+  .v1-announce__empty svg{color:rgba(var(--brand-rgb),.55);margin-bottom:.7rem;animation:lgFloat 3.2s ease-in-out infinite;}
+  @keyframes lgFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+  .v1-announce__empty h4{margin:0 0 .25rem;font-family:'Frank Ruhl Libre',serif;font-size:1.05rem;font-weight:600;color:rgb(var(--fg-rgb));}
+  .v1-announce__empty p{margin:0;font-size:.82rem;color:rgba(var(--fg-rgb), calc(.55 * var(--ink-k)));}
+
+  /* ==================== BACK TO THE LIBRARY ==================== */
+  .v1-back{align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.3rem .2rem;
+    color:rgb(var(--fg-rgb));font-size:.95rem;font-weight:600;text-decoration:none;}
+  .v1-back i{color:var(--lg-gold);}
+  .v1-back:hover{text-decoration:underline;}
+
+  /* ==================== LESSON NAV ==================== */
+  .v1-navbar{
+    display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+    padding:.55rem .75rem;border-radius:18px;
+  }
+  /* FIX-ENGINE F-022 (2026-07-22): הטקסט בניווט השיעור הוגדל לבקשת הלל. */
+  .v1-navbar__center{display:flex;align-items:center;gap:.8rem;font-size:.95rem;color:rgba(var(--fg-rgb), calc(.75 * var(--ink-k)));}
+  .v1-navbar__counter strong{color:rgb(var(--fg-rgb));font-weight:700;font-size:1.05rem;}
+  .v1-navbar__sep{width:1px;height:20px;background:rgba(var(--glass-rgb), calc(.14 * var(--glass-k)));}
+  .v1-navbar__lbl{display:flex;flex-direction:column;align-items:flex-start;line-height:1.3;}
+  .v1-navbar__lbl strong{font-size:1rem;font-weight:700;}
+  .v1-navbar__lbl small{font-size:.8rem;opacity:.75;font-weight:400;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .v1-navbar .btn{font-size:.95rem;}
+  .v1-navbar .btn--sm{font-size:.88rem;}
+
+  /* ==================== LESSON TABS ==================== */
+  /* 2026-08-09: האקורדיון (F-006) הוחלף ברצועת טאבים. הסגנון עבר ל-css/lesson-tabs.css
+     כדי שהוא לא ימשיך לחיות בתוך בלוק <style> של 700 שורות. כאן נשאר רק המעטפת. */
+  .v1-tabs{border-radius:28px;overflow:hidden;}
+
+  .v1-h3{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:1.45rem;color:rgb(var(--fg-rgb));line-height:1.25;letter-spacing:-.01em;margin:0 0 .7rem;text-wrap:balance;}
+  .v1-p{font-size:.92rem;line-height:1.7;color:rgba(var(--fg-rgb), calc(.76 * var(--ink-k)));margin:0 0 1rem;text-wrap:pretty;}
+
+  /* About panel */
+  .v1-about__meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;}
+  .v1-about__meta-tag{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .8rem;border-radius:50px;background:rgba(var(--brand2-rgb),.18);border:1px solid rgba(var(--brand2-rgb),.3);color:rgb(var(--brand2-hi-rgb));font-size:.78rem;font-weight:500;}
+  .v1-about__meta-tag i{font-size:.7rem;opacity:.85;}
+
+  /* Notes: styles moved to css/notes.css (2026-10-08) */
+
+  /* AI panel */
+  .v1-ai{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;}
+  .v1-ai__card{padding:1.4rem;border-radius:18px;background:linear-gradient(135deg,rgba(var(--bg3-rgb),.3),rgba(var(--brand-rgb),.08));border:1px solid rgba(var(--fg-rgb),.1);text-decoration:none;color:inherit;transition:all .25s;display:flex;flex-direction:column;gap:.65rem;}
+  .v1-ai__card:hover{border-color:var(--lg-gold);transform:translateY(-3px);}
+  .v1-ai__card-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--lg-gold),var(--lg-gold-deep));color:rgb(var(--on-brand-rgb));display:grid;place-items:center;font-size:1.2rem;box-shadow:0 6px 18px rgba(var(--brand-rgb),.3),inset 0 1px 0 rgba(var(--fg-rgb),.4);}
+  .v1-ai__card h4{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:1.05rem;color:rgb(var(--fg-rgb));margin:0;}
+  .v1-ai__card p{font-size:.82rem;color:rgba(var(--fg-rgb), calc(.7 * var(--ink-k)));line-height:1.55;margin:0;flex:1;}
+  .v1-ai__card-cta{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:600;color:var(--lg-gold);padding-top:.4rem;border-top:1px solid rgba(var(--fg-rgb),.06);}
+
+  .v1-ai__placeholder{padding:2.5rem 1rem;text-align:center;color:rgba(var(--fg-rgb), calc(.6 * var(--ink-k)));}
+  .v1-ai__placeholder i{font-size:2.5rem;color:rgba(var(--brand-rgb),.4);margin-bottom:.7rem;display:block;}
+
+  /* ==================== VIDEO PLAYER ==================== */
+  .v1-video{
+    position:relative;border-radius:28px;overflow:hidden;
+    background:#000;aspect-ratio:16/9;display:none;
+    border:1px solid rgba(var(--fg-rgb),.12);
+    box-shadow:0 20px 60px rgba(var(--shadow-rgb),.5);
+  }
+  .v1-video.show{display:block;}
+  .v1-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .v1-video__close{position:absolute;top:.7rem;inset-inline-end:.7rem;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(var(--well-rgb), .6);border:1px solid rgba(var(--fg-rgb),.2);color:rgb(var(--fg-rgb));cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(10px);}
+  .v1-variants{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem;}
+  .v1-variant{padding:.4rem .85rem;border-radius:50px;background:rgba(var(--glass-rgb), calc(.06 * var(--glass-k)));border:1px solid rgba(var(--fg-rgb),.12);color:rgba(var(--fg-rgb), calc(.7 * var(--ink-k)));font-family:inherit;font-size:.78rem;cursor:pointer;transition:all .2s;}
+  .v1-variant:hover{background:rgba(var(--glass-rgb), calc(.12 * var(--glass-k)));color:rgb(var(--fg-rgb));}
+  .v1-variant.active{background:linear-gradient(135deg,rgba(var(--brand-hi-rgb),.6),rgba(var(--brand-rgb),.4));color:rgb(var(--on-brand-rgb));border-color:rgba(var(--brand-hi-rgb),.5);font-weight:600;}
+
+  /* ==================== FAB ==================== */
+  .v1-fabs{position:fixed;bottom:calc(1.4rem + env(safe-area-inset-bottom, 0px));inset-inline-start:1.4rem;z-index:80;display:none;flex-direction:column-reverse;gap:.7rem;}
+  /* Show FAB stack (incl. #sidebarToggle) across the full <1100px range — desktop has these actions in header + sidebar */
+  @media (max-width:1100px){.v1-fabs{display:flex;}}
+  .v1-fab{
+    position:relative;width:56px;height:56px;padding:0;border-radius:50%;
+    background:linear-gradient(135deg, rgba(var(--glass-rgb), calc(.20 * var(--glass-k))), rgba(var(--glass-rgb), calc(.06 * var(--glass-k))));
+    backdrop-filter:blur(14px) saturate(220%);-webkit-backdrop-filter:blur(14px) saturate(220%);
+    border:1px solid rgba(var(--fg-rgb),.26);color:var(--lg-gold);
+    box-shadow:inset 0 1px 0 rgba(var(--fg-rgb),.45),inset 0 0 0 1px rgba(var(--fg-rgb),.10),inset 0 -1px 0 rgba(var(--shadow-rgb),.18),0 12px 32px rgba(var(--shadow-rgb),.30);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:transform .3s var(--ease-spring), box-shadow .3s var(--ease-smooth);
+    overflow:visible;isolation:isolate;text-decoration:none;
+  }
+  .v1-fab::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(60% 50% at 32% 18%, rgba(var(--glass-rgb), calc(.55 * var(--glass-k))), transparent 65%),linear-gradient(180deg, rgba(var(--glass-rgb), calc(.18 * var(--glass-k))) 0%, transparent 35%);
+    mix-blend-mode:screen;z-index:1;}
+  .v1-fab i{position:relative;z-index:2;font-size:1.15rem;
+    background:linear-gradient(160deg, var(--lg-cream) 0%, var(--lg-gold) 45%, var(--lg-gold-deep) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    filter:drop-shadow(0 1px 1px rgba(var(--shadow-rgb),.35)) drop-shadow(0 0 6px rgba(var(--brand-rgb),.35));}
+  .v1-fab[data-tip]::after{
+    content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);inset-inline-start:50%;
+    transform:translateX(-50%) translateY(6px);padding:.5rem .85rem;border-radius:10px;
+    background:rgba(var(--bg2-rgb),.62);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+    border:1px solid rgba(var(--fg-rgb),.14);color:rgb(var(--fg-rgb));font-size:.78rem;font-weight:500;white-space:nowrap;
+    box-shadow:0 8px 22px rgba(var(--shadow-rgb),.32), inset 0 1px 0 rgba(var(--fg-rgb),.16);
+    opacity:0;pointer-events:none;z-index:3;
+    transition:opacity .22s var(--ease-smooth), transform .22s var(--ease-smooth);
+  }
+  .v1-fab:hover[data-tip]::after,.v1-fab:focus-visible[data-tip]::after{opacity:1;transform:translateX(-50%) translateY(0);}
+  .v1-fab:hover{transform:translateY(-2px) scale(1.05);box-shadow:inset 0 1px 0 rgba(var(--fg-rgb),.55),inset 0 0 0 1px rgba(var(--fg-rgb),.14),inset 0 -1px 0 rgba(var(--shadow-rgb),.18),0 18px 40px rgba(var(--shadow-rgb),.36),0 0 0 2px rgba(var(--brand-rgb),.32);}
+  .v1-fab--ai{background:linear-gradient(135deg, rgba(var(--brand-rgb),.18), rgba(var(--brand-rgb),.04));border-color:rgba(var(--brand-rgb),.40);width:62px;height:62px;animation:lgFabPulse 2.4s ease-in-out infinite;}
+  .v1-fab--ai i{font-size:1.3rem;}
+  @keyframes lgFabPulse{
+    0%,100%{box-shadow:inset 0 1px 0 rgba(var(--fg-rgb),.45),inset 0 -1px 0 rgba(var(--shadow-rgb),.18),0 0 18px 2px rgba(var(--brand-rgb),.55),0 0 0 0 rgba(var(--brand-rgb),.45),0 12px 32px rgba(var(--shadow-rgb),.30);}
+    50%{box-shadow:inset 0 1px 0 rgba(var(--fg-rgb),.55),inset 0 -1px 0 rgba(var(--shadow-rgb),.18),0 0 26px 5px rgba(var(--brand-rgb),.75),0 0 0 12px rgba(var(--brand-rgb),.0),0 12px 32px rgba(var(--shadow-rgb),.30);}
+  }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width:1280px){
+    .v1-hero{grid-template-columns:1fr 280px;padding:32px;gap:1.5rem;}
+    .v1-hero__title{font-size:1.8rem;}
+  }
+  @media (max-width:1100px){
+    /* Collapse to single column — sidebar becomes a slide-in drawer (see MOBILE DRAWER block) */
+    .v1-body{grid-template-columns:1fr;}
+    .v1-hero{grid-template-columns:1fr;}
+    .v1-hero__preview{aspect-ratio:16/9;max-height:280px;}
+  }
+  @media (max-width:768px){
+    .v1-hd__course,.v1-hd__sep,.v1-hd__pill{display:none;}
+    .v1-hd__label{display:none;}
+    .v1-hd__progress-bar{width:50px;}
+    .v1-hd__left .btn:not(.btn--icon){display:none;}
+    .v1-mobile-toggle{display:inline-flex;}
+    .v1-hero{padding:1.3rem;border-radius:24px;}
+    .v1-hero__title{font-size:1.45rem;}
+    .v1-navbar__lbl small{display:none;}
+  }
+
+  @media (prefers-reduced-transparency:reduce){
+    .g, .v1-hero, .v1-header{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:rgba(var(--bg2-rgb),.92) !important;}
+    .g::before, .v1-hero::before{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .atmos__blob,.v1-hero__progress-bar span,.v1-hd__progress-bar span,.v1-hd__progress-bar span::after,.v1-fab--ai,.v1-hero__orb,.v1-announce__empty svg{animation:none !important;}
+    body.drawer-open .v1-side{transition:none !important;}
+    .v1-drawer-overlay{transition:none !important;}
+  }
+
+  /* ==================== MOBILE DRAWER ==================== */
+  .v1-drawer-overlay{
+    position:fixed;inset:0;
+    background:var(--surface-overlay,rgba(var(--well-rgb), .6));
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    opacity:0;visibility:hidden;
+    transition:opacity 250ms ease-out, visibility 0s linear 250ms;
+    z-index:var(--z-overlay,90);
+    cursor:pointer;
+  }
+  body.drawer-open .v1-drawer-overlay{
+    opacity:1;visibility:visible;
+    transition:opacity 250ms ease-out;
+  }
+  body.drawer-open{overflow:hidden;}
+
+  .v1-side__close{
+    display:none;
+    position:absolute;top:.85rem;inset-inline-end:.85rem;
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(var(--glass-rgb), calc(.10 * var(--glass-k)));
+    border:1px solid rgba(var(--fg-rgb),.18);
+    color:rgb(var(--fg-rgb));cursor:pointer;
+    align-items:center;justify-content:center;
+    z-index:2;font-size:.95rem;
+    transition:background .2s;
+  }
+  .v1-side__close:hover{background:rgba(var(--glass-rgb), calc(.20 * var(--glass-k)));}
+  .v1-side__close:focus-visible{outline:2px solid var(--lg-gold);outline-offset:2px;}
+
+  @media (max-width:1100px){
+    .v1-side{
+      position:fixed !important;
+      top:0;bottom:0;
+      inset-inline-start:0;
+      width:min(360px,88vw);
+      height:100vh !important;height:100dvh !important;
+      max-height:none !important;
+      margin:0;border-radius:0;padding:1rem 1rem 1rem;
+      z-index:var(--z-drawer,95);
+      transform:translateX(100%);
+      transition:transform 250ms ease-out;
+      box-shadow:-12px 0 32px rgba(var(--shadow-rgb),.4);
+      order:0;
+    }
+    body.drawer-open .v1-side{transform:translateX(0);}
+    .v1-side__close{display:inline-flex;}
+    .v1-side__head{padding-inline-end:3rem;}
+  }
+  @media (max-width:768px){
+    .v1-side{width:min(320px,88vw);}
+  }
+</style>
+</head>
+<body>
+
+<!-- ATMOSPHERIC BG -->
+<div class="atmos">
+  <div class="atmos__base"></div>
+  <div class="atmos__blob atmos__blob--a"></div>
+  <div class="atmos__blob atmos__blob--b"></div>
+  <div class="atmos__blob atmos__blob--c"></div>
+  <div class="atmos__grid"></div>
+  <div class="atmos__grain"></div>
+</div>
+
+<a class="app-skip-link" href="#main">דלג לתוכן הראשי</a>
+
+<!-- HEADER -->
+<header class="gnav" data-page="course"></header>
+
+<!-- BODY -->
+<div class="v1-body">
+
+  <!-- MAIN -->
+  <main class="v1-main" id="main" tabindex="-1" data-area="home" data-src="course.html">
+
+    <a class="v1-back" href="index.html"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> חזרה לספרייה</a>
+
+    <!-- HERO -->
+    <section class="v1-hero" id="hero" aria-label="המשך ללמוד">
+      <div class="v1-hero__orb"></div>
+      <div class="v1-hero__content">
+        <!-- FIX-ENGINE F-019 (2026-07-22): שורת ה"המשך מהשיעור שעצרת בו" (eyebrow) הוסרה לבקשת הלל. הקוד ב-renderHero מוגן ב-null. -->
+        <h1 class="v1-hero__title" id="heroTitle">טוען…</h1>
+        <div class="v1-hero__meta" id="heroMeta"></div>
+        <div class="v1-hero__actions">
+          <button class="v1-hero__cta" id="heroCta">
+            <i class="fa-solid fa-play"></i>
+            <span id="heroCtaText">המשך ללמוד</span>
+            <span class="v1-hero__cta-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+          </button>
+          <button class="btn btn--clear btn--sm v1-hero__skip" id="heroSkip">
+            <i class="fa-solid fa-forward"></i> דלג לשיעור הבא
+          </button>
+        </div>
+        <div class="v1-hero__progress">
+          <div class="v1-hero__progress-row">
+            <span>השלמת <b id="heroDoneCount">0</b> מתוך <b id="heroTotalCount">0</b> שיעורים</span>
+            <span class="v1-hero__progress-pct" id="heroProgressPct">0%</span>
+          </div>
+          <div class="v1-hero__progress-bar"><span id="heroProgressFill" style="width:0%"></span></div>
+          <!-- FIX-ENGINE F-021 (2026-07-22): שורת "ועברת X מתוך 8 מבחני הבנה" הוסרה לבקשת הלל. הקוד ב-renderHero מוגן ב-null. -->
+        </div>
+      </div>
+      <button class="v1-hero__preview" id="heroPreview" aria-label="הפעל שיעור">
+        <img id="heroPreviewImg" src="" alt="">
+        <div class="v1-hero__preview-scrim"></div>
+        <span class="v1-hero__preview-tag" id="heroPreviewTag">תוכנית ההכשרה</span>
+        <span class="v1-hero__preview-play"><i class="fa-solid fa-play"></i></span>
+      </button>
+    </section>
+
+    <!-- VIDEO PLAYER (shown when a lesson is playing) -->
+    <section class="v1-video" id="videoSection" data-area="player" data-src="course.html (נגן שיעור)">
+      <button class="v1-video__close" onclick="closeVideo()" aria-label="סגור"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <iframe id="videoFrame" src="about:blank" title="נגן וידאו של השיעור" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <!-- Shown instead of YouTube's own error when the lesson's video was taken down
+           (js/video-guard.js decides). Everything else in the lesson stays usable. -->
+      <div class="v1-video__dead" id="videoDead" hidden role="status">
+        <span class="v1-video__dead-icon" aria-hidden="true"><i class="fa-solid fa-clapperboard"></i></span>
+        <h3 class="v1-video__dead-title">סרטון ההסבר בהכנה</h3>
+        <p class="v1-video__dead-text">הסרטון של השיעור הזה עדיין לא זמין. כל השאר פתוח לך כבר עכשיו:</p>
+        <div class="v1-video__dead-actions">
+          <button type="button" class="btn btn--clear btn--sm" data-dead-tab="about"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> אודות השיעור</button>
+          <button type="button" class="btn btn--clear btn--sm" data-dead-tab="practice"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> תרגול</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10X practice of a module: video, model, checklist, practice. Built by js/limud.js -->
+    <section class="v1-limud" id="limudSection" aria-labelledby="limudTitle" hidden>
+      <h2 class="v1-h3" id="limudTitle"></h2>
+      <p class="v1-p">קודם הסרטון מלמד את המודל. אחר כך מתרגלים אותו עם המורה, לפי אותם שלבים בדיוק.</p>
+      <div id="limudView"></div>
+    </section>
+
+    <!-- VARIANTS (e.g. צביקה / תמר) -->
+    <div class="v1-variants" id="variantsBar" hidden role="group" aria-label="בחירת מדריך"></div>
+
+    <!-- FIX-ENGINE F-007 (2026-07-22): ניווט השיעור (הקודם/הבא/סמן כהושלם) הועבר אל מתחת לנגן, מעל החומרים, לבקשת הלל. -->
+    <!-- LESSON NAV -->
+    <div class="v1-navbar g" id="lessonNav" hidden>
+      <button class="btn btn--clear" id="prevBtn">
+        <i class="fa-solid fa-arrow-right"></i>
+        <span class="v1-navbar__lbl"><strong>הקודם</strong><small id="prevName">—</small></span>
+      </button>
+      <div class="v1-navbar__center">
+        <span class="v1-navbar__counter">שיעור <strong id="lessonIdxNow">—</strong> מתוך <strong id="lessonIdxTotal">—</strong></span>
+        <span class="v1-navbar__sep"></span>
+        <button class="btn btn--clear btn--sm" id="markCompleteBtn"><i class="fa-solid fa-check"></i> סמן כהושלם</button>
+      </div>
+      <button class="btn btn--gold" id="nextBtn">
+        <span class="v1-navbar__lbl"><strong><span class="v1-navbar__pre">השיעור </span>הבא</strong><small id="nextName">—</small></span>
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+    </div>
+
+    <!-- FIX-ENGINE F-006 (2026-07-22): הלשוניות הומרו לאקורדיון נפתח מתחת לנגן.
+         2026-08-09: האקורדיון הוחלף חזרה ברצועת טאבים אמיתית, בסטנדרט של תבנית
+         הפורטלים (_template-full/lesson.html) — שישה טאבים בדף אחד, בלי טעינה
+         מחדש, כולל תרגול ומבחן. הבקרה ב-js/lesson-tabs.js, העיצוב ב-css/lesson-tabs.css. -->
+    <!-- LESSON DETAILS — TABS
+         Hidden until a lesson is actually selected. On the home view these six
+         tabs showed nothing but placeholders ("בחר שיעור כדי…"), which is
+         machinery, not a reason to start. renderAfterSelect() reveals it,
+         clearLesson() hides it again. -->
+    <div class="v1-tabs g lt" id="lessonTabs" hidden>
+
+      <div class="lt__tablist" role="tablist" aria-label="תוכן השיעור">
+        <button class="lt__tab" type="button" role="tab" data-tab="about"     id="ltTabAbout"     aria-controls="ltPaneAbout"     aria-selected="true"  tabindex="0"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> אודות</button>
+        <button class="lt__tab" type="button" role="tab" data-tab="transcript" id="ltTabTranscript" aria-controls="ltPaneTranscript" aria-selected="false" tabindex="-1"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> תמלול</button>
+        <button class="lt__tab" type="button" role="tab" data-tab="ai"        id="ltTabAi"        aria-controls="ltPaneAi"        aria-selected="false" tabindex="-1"><i class="fa-solid fa-robot" aria-hidden="true"></i> מורה AI</button>
+        <button class="lt__tab" type="button" role="tab" data-tab="case"      id="ltTabCase"      aria-controls="ltPaneCase"      aria-selected="false" tabindex="-1"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> מקרה בוחן</button>
+        <button class="lt__tab" type="button" role="tab" data-tab="practice"  id="ltTabPractice"  aria-controls="ltPanePractice"  aria-selected="false" tabindex="-1"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> תרגול</button>
+        <button class="lt__tab" type="button" role="tab" data-tab="notes"     id="ltTabNotes"     aria-controls="ltPaneNotes"     aria-selected="false" tabindex="-1"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> הערות</button>
+      </div>
+
+      <!-- About -->
+      <div class="lt__pane is-active" data-pane="about" id="ltPaneAbout" role="tabpanel" aria-labelledby="ltTabAbout" tabindex="0">
+        <!-- Active empty state (shown only when no lesson is selected) -->
+        <div class="v1-empty" id="aboutEmptyState">
+          <div class="v1-empty__icon" aria-hidden="true">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h3 class="v1-empty__title" id="aboutEmptyTitle">קדימה — מתחילים את המסע שלכם</h3>
+          <p class="v1-empty__subtitle" id="aboutEmptySubtitle">תוכנית עסק ללא מתחרים מחכה לכם. שיעור אחד בכל פעם, צעד אחד קדימה.</p>
+          <button type="button" class="btn btn--gold v1-empty__cta" id="aboutEmptyCta" onclick="aboutEmptyAction()">
+            <span id="aboutEmptyCtaText">התחילו מהשיעור הראשון</span>
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          </button>
+          <p class="v1-empty__hint">או בחרו שיעור מהתפריט בצד</p>
+        </div>
+        <!-- Lesson-selected content (shown when a lesson IS selected) -->
+        <div class="v1-about__content" id="aboutContent" hidden>
+          <h3 class="v1-h3" id="aboutTitle"></h3>
+          <p class="v1-p" id="aboutDesc"></p>
+          <div class="v1-about__meta" id="aboutMeta"></div>
+        </div>
+      </div>
+
+      <!-- Transcript (2026-10-04) — התמלול המלא + כפתור העתקה. נבנה ע"י js/lesson-transcript.js
+           מתוך /api/lesson-transcript (צד שרת, דורש התחברות). -->
+      <div class="lt__pane" data-pane="transcript" id="ltPaneTranscript" role="tabpanel" aria-labelledby="ltTabTranscript" tabindex="0" hidden></div>
+
+      <!-- AI / Protocol — התוכן נבנה ע"י js/protocol.js לתוך #aiContent (לא נגענו בו) -->
+      <div class="lt__pane" data-pane="ai" id="ltPaneAi" role="tabpanel" aria-labelledby="ltTabAi" tabindex="0" hidden>
+        <div id="aiContent">
+          <div class="v1-ai__placeholder">
+            <i class="fa-solid fa-robot"></i>
+            <p>בחר שיעור כדי להפעיל את פרוטוקול הלמידה</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case study (2026-11-29) — מקרה בוחן אמיתי מהרשת לשיעור. נבנה ע"י js/case-study.js
+           מתוך /api/case-study (צד שרת, דורש התחברות, מכסה יומית). -->
+      <div class="lt__pane" data-pane="case" id="ltPaneCase" role="tabpanel" aria-labelledby="ltTabCase" tabindex="0" hidden></div>
+
+      <!-- Practice — פותח את pages/game.html על השיעור הנוכחי.
+           הפריים נבנה בכניסה הראשונה לטאב ואז חי; יציאה וחזרה לא מאבדות סבב. -->
+      <div class="lt__pane" data-pane="practice" id="ltPanePractice" role="tabpanel" aria-labelledby="ltTabPractice" tabindex="0" hidden></div>
+
+      <!-- Notes -->
+      <div class="lt__pane" data-pane="notes" id="ltPaneNotes" role="tabpanel" aria-labelledby="ltTabNotes" tabindex="0" hidden>
+        <!-- 2026-10-08: הערות עם חותמת זמן + מסמכים חיים. נבנה ע"י js/lesson-notes.js -->
+        <div id="lessonNotes"></div>
+      </div>
+    </div>
+
+    <!-- FIX-ENGINE F-008/F-009/F-010 (2026-07-22): הוסרו שלוש קוביות הסטטיסטיקה; המידע עבר לרצועת הברוכים-הבאים (F-011) לבקשת הלל. -->
+
+    <!-- ANNOUNCE — hidden by default; unhide via JS when announcements array has content. -->
+    <section class="v1-announce g" id="announceSection" style="display:none" aria-labelledby="announceTitle" aria-live="polite" aria-atomic="true">
+      <header class="v1-announce__hd">
+        <h2 id="announceTitle" class="v1-announce__title">
+          <span class="v1-announce__icon" aria-hidden="true"><i class="fa-solid fa-bullhorn"></i></span>
+          לוח מודעות
+        </h2>
+      </header>
+    </section>
+
+    <!-- FIX-ENGINE F-012 (2026-07-22): באנר "בדקו את עצמכם" הוסר לבקשת הלל. -->
+
+    <!-- FIX-ENGINE F-005 (2026-07-22): פירורי הלחם (lessonCrumb) הוסרו לבקשת הלל. -->
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="v1-side g" id="sidebar" aria-label="תפריט שיעורים" tabindex="-1" data-area="sidebar" data-src="course.html (רשימת שיעורים)">
+    <button class="v1-side__close" id="sidebarClose" type="button" aria-label="סגור תפריט"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <div class="v1-side__head">
+      <div class="v1-side__head-top">
+        <h2 class="v1-side__h1">התקדמות בקורס</h2>
+        <!-- FIX-ENGINE F-017+F-020 (2026-07-22): כפתור המיזעור יושב בתוך שורת הכותרת (לא צף) כדי לא לדרוך על טקסט, לבקשת הלל. -->
+        <button class="v1-side__collapse" id="sidebarCollapse" type="button" aria-label="מזער את הסרגל" title="מזער את הסרגל"><i class="fa-solid fa-angles-left" aria-hidden="true"></i></button>
+      </div>
+      <div class="v1-side__bar"><span id="sideFill" style="width:0%"></span></div>
+      <div class="v1-side__pct" id="sidePct">0%</div>
+    </div>
+
+    <div class="v1-side__search" id="lessonSearchWrap" role="search">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <label for="lessonSearch" class="visually-hidden">חיפוש שיעור</label>
+      <!-- FIX-ENGINE F-016 (2026-07-22): תג הקיצור Ctrl K והקיצור עצמו הוסרו לבקשת הלל. -->
+      <input type="text" id="lessonSearch" dir="rtl" placeholder="חפש שיעור..." aria-label="חיפוש שיעור לפי שם או מודול" aria-describedby="lessonSearchCount" autocomplete="off">
+      <button type="button" class="v1-side__search-clear" id="lessonSearchClear" aria-label="נקה חיפוש"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <div class="v1-side__search-count" id="lessonSearchCount" role="status" aria-live="polite"></div>
+    </div>
+
+    <button class="v1-side__jump" id="jumpToCurrent" type="button">
+      <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+      קפיצה לשיעור הנוכחי
+    </button>
+
+    <!-- FIX-ENGINE F-002 (2026-07-22): מקרא הנקודות (לא נצפה/נצפה/הושלם) הוסר לבקשת הלל. -->
+
+    <div class="v1-side__list" id="sideList" tabindex="0" aria-label="רשימת שיעורים, ניתן לגלול">
+      <!-- populated by JS -->
+    </div>
+    <a class="v1-side__resource" id="sideTranscripts" href="https://drive.google.com/drive/folders/1eqCQSbe9sonexa6JTx2Qst8Nmfr-yZD7?usp=sharing" target="_blank" rel="noopener"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> תמלולים מלאים</a>
+  </aside>
+</div>
+
+<!-- Mobile drawer overlay -->
+<div class="v1-drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+
+<!-- FIX-ENGINE F-017 (2026-07-22): לשונית החזרת הסרגל כשהוא ממוזער (דסקטופ). -->
+<button class="v1-side-expand" id="sidebarExpand" type="button" aria-label="פתח את הסרגל" title="פתח את הסרגל"><i class="fa-solid fa-angles-right" aria-hidden="true"></i></button>
+
+<!-- Toast region for status announcements -->
+<div class="v1-toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- FAB — mobile only, single primary action: open AI coach.
+     On desktop, the same actions are reachable from the header and sidebar. -->
+<div class="v1-fabs" role="group" aria-label="פעולות צפות">
+  <button class="v1-fab v1-fab--ai" id="fabAi" data-tip="פתח מאמן AI" aria-label="פתח מאמן AI"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></button>
+  <button class="v1-fab" id="sidebarToggle" type="button" data-tip="פתח רשימת שיעורים" aria-label="פתח רשימת שיעורים" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></button>
+</div>
+
+<script src="js/course-data.js"></script>
+<script src="js/video-guard.js?v=2"></script>
+<!-- Single source of truth for totals, percentage and streak. Must come after
+     course-data.js: every number it returns is derived from MODULES/SEMINARS. -->
+<script src="js/progress-source.js"></script>
+<script src="js/sidebar-accordion.js?v=2"></script>
+<script src="js/api-host.js"></script>
+<script src="js/chat-composer.js?v=2"></script>
+<script src="js/protocol.js"></script>
+<script src="js/lesson-transcript.js" defer></script>
+<script src="js/case-study.js" defer></script>
+<script src="js/lesson-tabs.js?v=5" defer></script>
+<script>
+// ===== State =====
+let currentType = null; // 'seminar' | 'module'
+let currentSi = -1, currentPi = -1;
+let currentMi = -1, currentWi = -1, currentDi = -1;
+let currentVideoId = null;
+// Which instructor cut is on screen (Tamar / Tzvika). Needed so that resuming a
+// lesson does not silently switch which video plays — same lesson key, different
+// video, which reads as a bug to the learner. null = the lesson has no variants.
+let currentVariantIdx = null;
+let completedLessons = JSON.parse(localStorage.getItem('bwc_completed') || '[]');
+let activeTab = 'about';
+// Seconds to seek to when the player next opens. Set only by the resume path;
+// consumed once so that clicking a lesson normally always starts at 0.
+let pendingResumeSeconds = 0;
+
+// Build flat list (only items with videoId)
+let flatLessons = [];
+function buildFlat(){
+  flatLessons = [];
+  MODULES.forEach((mod, mi) => {
+    mod.weeks.forEach((week, wi) => {
+      week.days.forEach((day, di) => {
+        if (day.videoId) flatLessons.push({type:'module', mi, wi, di, videoId:day.videoId, title:`${mod.title} · ${day.title}`});
+      });
+    });
+  });
+  SEMINARS.forEach((sem, si) => {
+    sem.parts.forEach((part, pi) => {
+      if (part.videoId) flatLessons.push({type:'seminar', si, pi, videoId:part.videoId, title:`${sem.title} · ${part.title}`});
+    });
+  });
+}
+
+function lessonKey(item){
+  return item.type === 'seminar' ? `s${item.si}-${item.pi}` : `m${item.mi}-${item.wi}-${item.di}`;
+}
+function currentLessonKey(){
+  if (currentType === 'seminar') return `s${currentSi}-${currentPi}`;
+  if (currentType === 'module')  return `m${currentMi}-${currentWi}-${currentDi}`;
+  return null;
+}
+function flatIndexOfCurrent(){
+  return flatLessons.findIndex(l =>
+    (l.type === currentType) &&
+    (l.type === 'seminar' ? l.si === currentSi && l.pi === currentPi
+                          : l.mi === currentMi && l.wi === currentWi && l.di === currentDi)
+  );
+}
+function nextUncompleted(){
+  for (const item of flatLessons) {
+    if (!completedLessons.includes(lessonKey(item))) return item;
+  }
+  return flatLessons[0];
+}
+
+/* ---------------------------------------------------------------------------
+   Where the learner actually is, when there is no saved video position.
+
+   nextUncompleted() walks the course in ORDER and returns the first gap. For
+   anyone who did not learn strictly linearly that is not "where I was" — it is
+   the oldest thing they skipped. Measured on a real account: 21 lessons done,
+   the last one this morning in module 3, and the portal opened on module 1
+   because of a gap left behind months ago. That is the "it sends me back to
+   the beginning" complaint.
+
+   So: continue from the last lesson the learner actually touched, and only
+   fall back to course order when that is unknown.
+   --------------------------------------------------------------------------- */
+const LAST_ACTIVITY_KEY = 'bwc_last_activity';
+let lastActivityKey = (() => {
+  try { return localStorage.getItem(LAST_ACTIVITY_KEY) || null; } catch (_) { return null; }
+})();
+
+function rememberActivity(key){
+  if (!key || key === lastActivityKey) return;
+  lastActivityKey = key;
+  try { localStorage.setItem(LAST_ACTIVITY_KEY, key); } catch (_) {}
+}
+
+function nextAfterLastActivity(){
+  if (!lastActivityKey) return null;
+  const idx = flatLessons.findIndex(l => lessonKey(l) === lastActivityKey);
+  if (idx < 0) return null;
+  for (let i = idx + 1; i < flatLessons.length; i++) {
+    if (!completedLessons.includes(lessonKey(flatLessons[i]))) return flatLessons[i];
+  }
+  return null;   // everything after it is done — course order can have the wheel
+}
+
+// The last activity lives in course_progress with a timestamp, which is the
+// only place that knows the ORDER things were learned in. Read once per login,
+// so a learner on a fresh browser is not thrown back to the oldest gap either.
+let lastActivityPulled = false;
+function pullLastActivity(){
+  if (lastActivityPulled) return;
+  if (!window.bwcSupabase || !window.bwcAuth) return;
+  const user = window.bwcAuth.getUser();
+  if (!user || !user.id) return;
+  lastActivityPulled = true;
+  window.bwcSupabase.from('course_progress')
+    .select('lesson_key, completed_at')
+    .eq('user_id', user.id)
+    .order('completed_at', { ascending: false })
+    .limit(1)
+    .then(res => {
+      const row = res && res.data && res.data[0];
+      if (!row || !row.lesson_key) return;
+      rememberActivity(row.lesson_key);
+      if (typeof renderHero === 'function') renderHero();
+    }, () => {});
+}
+
+// ===== Sidebar render =====
+const LIMUD_LABEL = 'תרגול 10X';
+let currentLimud = -1;            // module whose 10X practice is on screen, -1 = none
+const openTracks = new Set();     // tracks the learner opened in this visit
+function hasLimud(mi){ return !!(window.bwcLimudModule && window.bwcLimudModule.has(mi)); }
+
+function renderSidebar(filter=''){
+  const list = document.getElementById('sideList');
+  const q = filter.trim().toLowerCase();
+  let html = '';
+
+  // Modules (primary learning track — comes first)
+  const moduleMatches = MODULES.map((mod, mi) => ({mod, mi})).filter(({mod, mi}) => {
+    if (!q) return true;
+    if (mod.title.toLowerCase().includes(q)) return true;
+    if (hasLimud(mi) && LIMUD_LABEL.toLowerCase().includes(q)) return true;
+    return mod.weeks.some(w => w.days.some(d => d.title.toLowerCase().includes(q)));
+  });
+  if (moduleMatches.length) {
+    moduleMatches.forEach(({mod, mi}) => {
+      const matchesCurrent = currentType === 'module' && currentMi === mi;
+      const isOpen = (window.SidebarAccordion
+        ? window.SidebarAccordion.shouldStartOpen('module', mi, matchesCurrent || !!q)
+        : matchesCurrent) || !!q;
+      const totalLessons = mod.weeks.reduce((s, w) => s + w.days.filter(d => d.videoId).length, 0);
+      const doneCount = mod.weeks.reduce((s, w, wi) => s + w.days.filter((d, di) => d.videoId && completedLessons.includes(`m${mi}-${wi}-${di}`)).length, 0);
+      const modPct = totalLessons > 0 ? Math.round((doneCount / totalLessons) * 100) : 0;
+      const modProgressHtml = window.SidebarAccordion
+        ? window.SidebarAccordion.progressBarHtml(modPct)
+        : '';
+
+      const weeksHtml = mod.weeks.map((week, wi) => {
+        const daysHtml = week.days.map((day, di) => {
+          if (q && !day.title.toLowerCase().includes(q) && !mod.title.toLowerCase().includes(q)) return '';
+          if (!day.videoId && day.aiToolUrl) {
+            return `<a class="v1-side__resource" href="${day.aiToolUrl}" target="_blank" rel="noopener"><i class="fa-solid fa-robot"></i> ${day.aiToolLabel || day.title}</a>`;
+          }
+          if (!day.videoId) return '';
+          const key = `m${mi}-${wi}-${di}`;
+          const done = completedLessons.includes(key);
+          const active = currentType === 'module' && currentMi === mi && currentWi === wi && currentDi === di;
+          const thumb = `<img src="${window.bwcVideoGuard ? bwcVideoGuard.poster(day.videoId) : `https://img.youtube.com/vi/${day.videoId}/mqdefault.jpg`}" loading="lazy" alt="" onerror="window.bwcThumbFail&&bwcThumbFail(this)" onload="window.bwcThumbCheck&&bwcThumbCheck(this)">`;
+          const overlay = done
+            ? `<i class="fa-solid fa-check v1-les__check"></i>`
+            : (active ? `<i class="fa-solid fa-play v1-les__play"></i>` : '');
+          const lessonAria = `${day.title} (${week.title})${active?' — נצפה כעת':done?' — הושלם':' — לא נצפה'}`;
+          return `<button type="button" class="v1-les ${done?'done':''} ${active?'active':''}" onclick="selectLesson(${mi},${wi},${di},true)" aria-label="${lessonAria}"${active?' aria-current="true"':''}>
+            <span class="v1-les__thumb" aria-hidden="true">${thumb}${overlay}</span>
+            <span class="v1-les__txt">
+              <span class="v1-les__title">${day.title}</span>
+              <span class="v1-les__meta"><span class="v1-les__dot" aria-hidden="true"></span><span>${week.title}${day.seq ? ' · ' + day.seq : ''}</span></span>
+            </span>
+          </button>`;
+        }).join('');
+        if (!daysHtml.trim()) return '';
+        return `<div class="v1-week"><div class="v1-week__title"><i class="fa-solid fa-calendar-week"></i> ${week.title}</div>${daysHtml}</div>`;
+      }).join('');
+
+      const extraResources = [];
+      if (mod.presentationUrl) extraResources.push(`<a class="v1-side__resource" href="${mod.presentationUrl}" target="_blank" rel="noopener"><i class="fa-solid fa-file-powerpoint"></i> מצגת המודול</a>`);
+      if (mod.aiCoachUrl) extraResources.push(`<a class="v1-side__resource" href="${mod.aiCoachUrl}" target="_blank" rel="noopener"><i class="fa-solid fa-robot"></i> מאמן AI אישי</a>`);
+      (mod.extraTools || []).forEach(t => extraResources.push(`<a class="v1-side__resource" href="${t.url}" target="_blank" rel="noopener"><i class="fa-solid ${t.icon}"></i> ${t.label}</a>`));
+
+      // The module's 10X practice closes its lesson list.
+      const limudActive = currentLimud === mi;
+      const limudHtml = hasLimud(mi) && (!q || mod.title.toLowerCase().includes(q) || LIMUD_LABEL.toLowerCase().includes(q))
+        ? `<button type="button" class="v1-les ${limudActive?'active':''}" onclick="selectLimud(${mi})"${limudActive?' aria-current="true"':''}>
+            <span class="v1-les__thumb" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
+            <span class="v1-les__txt">
+              <span class="v1-les__title">${LIMUD_LABEL}</span>
+              <span class="v1-les__meta"><span class="v1-les__dot" aria-hidden="true"></span><span>סרטון, צ'ק-ליסט ותרגול</span></span>
+            </span>
+          </button>`
+        : '';
+
+      const modListId = `mod-list-${mi}`;
+      html += `<div class="v1-mod ${isOpen?'open':''}" data-mod="${mi}">
+        <button class="v1-mod__hd" type="button" onclick="toggleMod(this)" aria-expanded="${isOpen?'true':'false'}" aria-controls="${modListId}">
+          <span class="v1-mod__num" aria-hidden="true">${mi+1}</span>
+          <span class="v1-mod__title">${mod.title}</span>
+          <i class="fa-solid fa-chevron-down v1-mod__chev" aria-hidden="true"></i>
+          ${modProgressHtml}
+        </button>
+        <div class="v1-mod__list" id="${modListId}">${weeksHtml}${limudHtml}${extraResources.join('')}</div>
+      </div>`;
+    });
+  }
+
+  // Curated tracks — rendered as EXTRA MODULES inside the training-modules list,
+  // directly after module 8, because that is where a learner looks for a course.
+  // They are a VIEW over lessons that already appear above, not extra content:
+  // the same lesson key, so the check-marks and progress stay in sync by design.
+  const TRACK_LIST = (typeof TRACKS !== 'undefined' && TRACKS) || [];
+  const trackMatches = TRACK_LIST.map((trk, ti) => ({trk, ti})).filter(({trk}) => {
+    if (!q) return true;
+    if (trk.title.toLowerCase().includes(q)) return true;
+    if ((trk.host || '').toLowerCase().includes(q)) return true;
+    return trk.lessons.some(l => l.title.toLowerCase().includes(q));
+  });
+  if (trackMatches.length) {
+    // The heading is already on screen when modules rendered; only emit it if a
+    // search filtered every module out but still matched a track.
+    trackMatches.forEach(({trk, ti}) => {
+      const isOpen = !!q || openTracks.has(ti);
+      const doneCount = trk.lessons.filter(l => completedLessons.includes(l.key)).length;
+      const trkPct = trk.lessons.length > 0 ? Math.round((doneCount / trk.lessons.length) * 100) : 0;
+      const trkProgressHtml = window.SidebarAccordion
+        ? window.SidebarAccordion.progressBarHtml(trkPct)
+        : '';
+
+      const lessonsHtml = trk.lessons.map((lesson, li) => {
+        if (q && !lesson.title.toLowerCase().includes(q) && !trk.title.toLowerCase().includes(q) && !(trk.host || '').toLowerCase().includes(q)) return '';
+        const done = completedLessons.includes(lesson.key);
+        const active = currentType === 'module' && currentMi === lesson.mi && currentWi === lesson.wi && currentDi === lesson.di;
+        const thumb = `<img src="${window.bwcVideoGuard ? bwcVideoGuard.poster(lesson.videoId) : `https://img.youtube.com/vi/${lesson.videoId}/mqdefault.jpg`}" loading="lazy" alt="" onerror="window.bwcThumbFail&&bwcThumbFail(this)" onload="window.bwcThumbCheck&&bwcThumbCheck(this)">`;
+        const overlay = done
+          ? `<i class="fa-solid fa-check v1-les__check"></i>`
+          : (active ? `<i class="fa-solid fa-play v1-les__play"></i>` : '');
+        const lessonAria = `${lesson.title} (${lesson.context})${active?' — נצפה כעת':done?' — הושלם':' — לא נצפה'}`;
+        return `<button type="button" class="v1-les ${done?'done':''} ${active?'active':''}" onclick="selectTrackLesson(${ti},${li},true)" aria-label="${lessonAria}"${active?' aria-current="true"':''}>
+          <span class="v1-les__thumb" aria-hidden="true">${thumb}${overlay}</span>
+          <span class="v1-les__txt">
+            <span class="v1-les__title">${lesson.title}</span>
+            <span class="v1-les__meta"><span class="v1-les__dot" aria-hidden="true"></span><span>${lesson.context}</span></span>
+          </span>
+        </button>`;
+      }).join('');
+      if (!lessonsHtml.trim()) return;
+
+      const trkListId = `trk-list-${ti}`;
+      html += `<div class="v1-mod ${isOpen?'open':''}" data-track="${ti}">
+        <button class="v1-mod__hd" type="button" onclick="toggleMod(this)" aria-expanded="${isOpen?'true':'false'}" aria-controls="${trkListId}">
+          <span class="v1-mod__num" aria-hidden="true">${MODULES.length + ti + 1}</span>
+          <span class="v1-mod__title">${trk.title}</span>
+          <i class="fa-solid fa-chevron-down v1-mod__chev" aria-hidden="true"></i>
+          ${trkProgressHtml}
+        </button>
+        <div class="v1-mod__list" id="${trkListId}">${lessonsHtml}</div>
+      </div>`;
+    });
+  }
+
+  // Seminars (companion track — comes after modules)
+  const seminarMatches = SEMINARS.map((sem, si) => ({sem, si})).filter(({sem, si}) => {
+    if (!q) return true;
+    if (sem.title.toLowerCase().includes(q)) return true;
+    return sem.parts.some(p => p.title.toLowerCase().includes(q));
+  });
+  if (seminarMatches.length) {
+    html += `<h3 class="v1-side__h2" style="padding-top:.6rem;">סמינרים חיים</h3>`;
+    seminarMatches.forEach(({sem, si}) => {
+      const matchesCurrent = currentType === 'seminar' && currentSi === si;
+      const isOpen = (window.SidebarAccordion
+        ? window.SidebarAccordion.shouldStartOpen('seminar', si, matchesCurrent || !!q)
+        : matchesCurrent) || !!q;
+      const partsHtml = sem.parts.map((part, pi) => {
+        if (q && !part.title.toLowerCase().includes(q) && !sem.title.toLowerCase().includes(q)) return '';
+        const key = `s${si}-${pi}`;
+        const done = completedLessons.includes(key);
+        const active = currentType === 'seminar' && currentSi === si && currentPi === pi;
+        const thumb = part.videoId
+          ? `<img src="${window.bwcVideoGuard ? bwcVideoGuard.poster(part.videoId) : `https://img.youtube.com/vi/${part.videoId}/mqdefault.jpg`}" loading="lazy" alt="" onerror="window.bwcThumbFail&&bwcThumbFail(this)" onload="window.bwcThumbCheck&&bwcThumbCheck(this)">`
+          : `<i class="fa-solid fa-circle-play"></i>`;
+        const overlay = done
+          ? `<i class="fa-solid fa-check v1-les__check"></i>`
+          : (active ? `<i class="fa-solid fa-play v1-les__play"></i>` : '');
+        const lessonAria = `${part.title}${active?' — נצפה כעת':done?' — הושלם':' — לא נצפה'}`;
+        return `<button type="button" class="v1-les ${done?'done':''} ${active?'active':''}" onclick="selectSeminar(${si},${pi},true)" aria-label="${lessonAria}"${active?' aria-current="true"':''}>
+          <span class="v1-les__thumb" aria-hidden="true">${thumb}${overlay}</span>
+          <span class="v1-les__txt">
+            <span class="v1-les__title">${part.title}</span>
+            <span class="v1-les__meta"><span class="v1-les__dot" aria-hidden="true"></span><span>${sem.title}</span></span>
+          </span>
+        </button>`;
+      }).join('');
+      const presentation = sem.presentationUrl ? `<a class="v1-side__resource" href="${sem.presentationUrl}" target="_blank" rel="noopener"><i class="fa-solid fa-file-powerpoint"></i> מצגת הסמינר</a>` : '';
+      const semListId = `sem-list-${si}`;
+      html += `<div class="v1-mod ${isOpen?'open':''}" data-sem="${si}">
+        <button class="v1-mod__hd" type="button" onclick="toggleMod(this)" aria-expanded="${isOpen?'true':'false'}" aria-controls="${semListId}">
+          <span class="v1-mod__num seminar" aria-hidden="true"><i class="fa-solid ${sem.icon||'fa-video'}"></i></span>
+          <span class="v1-mod__title">${sem.title}</span>
+          <i class="fa-solid fa-chevron-down v1-mod__chev" aria-hidden="true"></i>
+        </button>
+        <div class="v1-mod__list" id="${semListId}">${partsHtml}${presentation}</div>
+      </div>`;
+    });
+  }
+
+  if (!html.trim()) {
+    html = `<div class="v1-side__empty">
+      <div style="font-size:1.4rem;margin-bottom:.5rem;opacity:.6;" aria-hidden="true">🔍</div>
+      <div>לא נמצאו שיעורים תואמים</div>
+      <button type="button" class="btn btn--clear btn--sm" style="margin-top:.7rem;" onclick="clearLessonSearch()">נקה חיפוש</button>
+    </div>`;
+  }
+
+  list.innerHTML = html;
+  if (window.SidebarAccordion) window.SidebarAccordion.applyOpenStates();
+}
+
+function toggleMod(btn){
+  const wrap = btn.parentElement;
+  const isOpen = wrap.classList.toggle('open');
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  if (window.SidebarAccordion) {
+    const miAttr = wrap.getAttribute('data-mod');
+    const siAttr = wrap.getAttribute('data-sem');
+    const tiAttr = wrap.getAttribute('data-track');
+    if (tiAttr !== null) openTracks[isOpen ? 'add' : 'delete'](parseInt(tiAttr, 10));
+    if (miAttr !== null) {
+      window.SidebarAccordion.setOpen('module', parseInt(miAttr, 10), isOpen);
+    } else if (siAttr !== null) {
+      window.SidebarAccordion.setOpen('seminar', parseInt(siAttr, 10), isOpen);
+    }
+  }
+}
+
+/** Leave the open lesson. The video closes first, while its key is still known, so the minute is saved. */
+function clearLesson(){
+  closeVideo();
+  currentType = null;
+  currentSi = currentPi = currentMi = currentWi = currentDi = -1;
+  currentVideoId = null;
+  document.getElementById('lessonTabs').hidden = true;
+  document.getElementById('lessonNav').hidden = true;
+  document.getElementById('variantsBar').hidden = true;
+  if (window.LessonNotes) window.LessonNotes.render(null);
+  if (window.LessonTabs) window.LessonTabs.onLessonChange();
+}
+
+// ===== 10X practice (modules 1-3) =====
+function selectLimud(mi){
+  if (!hasLimud(mi)) return false;
+  clearLesson();
+  currentLimud = mi;
+  document.getElementById('hero').style.display = 'none';
+  document.getElementById('limudTitle').textContent = `${LIMUD_LABEL}: ${MODULES[mi].title}`;
+  document.getElementById('limudSection').hidden = false;
+  document.body.classList.add('limud-open');
+  window.bwcLimudModule.open(document.getElementById('limudView'), mi);
+  if (window.SidebarAccordion) window.SidebarAccordion.openForCurrent('module', mi);
+  renderSidebar(document.getElementById('lessonSearch').value);
+  try { history.replaceState(null, '', location.pathname + '#limud=' + mi); } catch (_) {}
+  window.scrollTo({top:0, behavior:'smooth'});
+  return true;
+}
+window.selectLimud = selectLimud;
+
+function closeLimud(){
+  if (currentLimud < 0) return;
+  currentLimud = -1;
+  window.bwcLimudModule.close();
+  document.getElementById('limudSection').hidden = true;
+  document.body.classList.remove('limud-open');
+  document.getElementById('hero').style.display = '';
+}
+
+/** course.html?open=m2 | s1 | seminars | modules | <track id>: show that part of the lesson list. */
+function openGroup(id){
+  const list = document.getElementById('sideList');
+  const TRACK_LIST = (typeof TRACKS !== 'undefined' && TRACKS) || [];
+  const m = /^([ms])(\d)$/.exec(id);
+  const ti = TRACK_LIST.findIndex(t => t.id === id);
+  const selector = m ? `[data-${m[1] === 'm' ? 'mod' : 'sem'}="${m[2]}"]` : ti >= 0 ? `[data-track="${ti}"]` : '';
+  const group = selector && list.querySelector(selector);
+  if (group && !group.classList.contains('open')) toggleMod(group.querySelector('.v1-mod__hd'));
+  document.body.classList.remove('side-collapsed');
+  if (!drawerMq.matches) openDrawer();
+  requestAnimationFrame(() => {
+    // Looked up here: the login render may have replaced the list since the click.
+    const target = (selector && list.querySelector(selector))
+      || (id === 'seminars' ? list.querySelector('h3') : list.firstElementChild);
+    if (!target) return;
+    // Instant: a re-render would cancel a smooth scroll half way.
+    list.scrollTo({ top: list.scrollTop + target.getBoundingClientRect().top - list.getBoundingClientRect().top, behavior: 'instant' });
+  });
+}
+
+// Scroll sidebar to active lesson
+function jumpToCurrent(){
+  const active = document.querySelector('#sideList .v1-les.active');
+  if (active) {
+    active.scrollIntoView({behavior:'smooth', block:'center'});
+  } else {
+    document.getElementById('sidebar').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+document.getElementById('jumpToCurrent').addEventListener('click', jumpToCurrent);
+
+// ===== Hero =====
+function renderHero(){
+  const total = flatLessons.length;
+  const done  = flatLessons.filter(l => completedLessons.includes(lessonKey(l))).length;
+  const pct   = total > 0 ? Math.round((done/total) * 100) : 0;
+  const allDone = total > 0 && done >= total;
+  const freshStart = done === 0;
+
+  // The CTA used to be nextUncompleted() — the first lesson in COURSE ORDER
+  // without a completion mark — while the label said "המשך מהשיעור שעצרת בו".
+  // For anyone who jumped around, or who watched a lesson without it getting
+  // marked, those are two different lessons and the label was simply false.
+  // The saved position now wins, and nextUncompleted() becomes the fallback
+  // for a learner who has no position yet.
+  const upNext = nextAfterLastActivity() || nextUncompleted() || flatLessons[0];
+  // "Completed" is NOT a reason to drop the position. A lesson is auto-marked
+  // complete after 45 seconds of playback, so a learner who watched 20 minutes
+  // of a 40-minute lesson and left was sent to the NEXT lesson on their return,
+  // with the exact minute sitting in storage, unused. That was the whole
+  // complaint. The position is cleared when the video actually reaches its end
+  // (see persistResumePoint), so a genuinely finished lesson holds no position
+  // to come back to and the CTA falls through to the next lesson by itself.
+  const resumeRec = window.bwcResume ? window.bwcResume.get() : null;
+  // One exception to the rule above: a position of ~0 seconds inside a lesson
+  // that IS already complete is not a position at all — it is the trace of
+  // opening a finished lesson for a moment. Honouring it would pin the hero to
+  // a lesson the learner is done with, which is its own kind of "it does not
+  // remember where I was".
+  const resumeUsable = !!resumeRec &&
+    ((resumeRec.seconds || 0) >= 30 || !completedLessons.includes(resumeRec.key));
+  const resumeItem = resumeUsable
+    ? flatLessons.find(l => lessonKey(l) === resumeRec.key)
+    : null;
+  const resumeSecs = resumeItem ? (resumeRec.seconds || 0) : 0;
+  const next = (!allDone && resumeItem) ? resumeItem : upNext;
+
+  if (!next) {
+    return;   // no lesson data loaded
+  }
+
+  // Personalize eyebrow + CTA text based on progress state.
+  // Three states: fresh start (no progress) → "התחל את הקורס";
+  // mid-course → "המשך מהשיעור שעצרת בו";
+  // all done → celebrate + redirect CTA to practice.
+  const eyebrowEl = document.getElementById('heroEyebrowText');
+  const ctaTextEl = document.getElementById('heroCtaText');
+  // The eyebrow only promises "שעצרת בו" when that is literally true — i.e.
+  // when a saved position is what the CTA points at. Otherwise it says what
+  // is actually happening: the next lesson in line.
+  const resumeLabel = resumeItem ? formatResumeTime(resumeSecs) : '';
+  if (eyebrowEl) {
+    // Order matters: a saved position outranks "freshStart". Someone who
+    // watched 16 minutes without ever pressing "סמן כהושלם" has done === 0,
+    // and greeting them with "השיעור הראשון שלך" is exactly the erasure being
+    // fixed here.
+    eyebrowEl.textContent = allDone
+      ? 'סיימת את כל השיעורים 🎉'
+      : resumeItem ? (resumeLabel ? `עצרת כאן ב${resumeLabel}` : 'השיעור שעצרת בו')
+      : freshStart ? 'השיעור הראשון שלך'
+      : 'השיעור הבא שלך';
+  }
+  if (ctaTextEl) {
+    ctaTextEl.textContent = allDone
+      ? 'תרגול'
+      : resumeItem ? (resumeLabel ? `המשך מ${resumeLabel}` : 'המשך ללמוד')
+      : freshStart ? 'תיכנס לשיעור'
+      : 'המשך ללמוד';
+  }
+
+  document.getElementById('heroTitle').textContent = next.type === 'seminar'
+    ? SEMINARS[next.si].parts[next.pi].title
+    : MODULES[next.mi].weeks[next.wi].days[next.di].title;
+
+  let metaHtml = '';
+  if (next.type === 'seminar') {
+    const sem = SEMINARS[next.si];
+    metaHtml = `<span><i class="fa-regular fa-folder-open"></i> ${sem.title}</span>`
+      + `<span class="v1-hero__dot">·</span>`
+      + `<span><i class="fa-solid fa-users"></i> סמינר חי</span>`
+      + `<span class="v1-hero__dot">·</span>`
+      + `<span><i class="fa-regular fa-circle-play"></i> ${sem.parts[next.pi].title}</span>`;
+    document.getElementById('heroPreviewTag').textContent = sem.title;
+  } else {
+    const mod = MODULES[next.mi];
+    const week = mod.weeks[next.wi];
+    metaHtml = `<span><i class="fa-regular fa-folder-open"></i> מודול ${next.mi+1}: ${mod.title}</span>`
+      + `<span class="v1-hero__dot">·</span>`
+      + `<span><i class="fa-solid fa-calendar-week"></i> ${week.title}</span>`;
+    document.getElementById('heroPreviewTag').textContent = `מודול ${next.mi+1} · ${mod.title}`;
+  }
+  document.getElementById('heroMeta').innerHTML = metaHtml;
+  const heroImg = document.getElementById('heroPreviewImg');
+  heroImg.src = `https://img.youtube.com/vi/${next.videoId}/maxresdefault.jpg`;
+  heroImg.alt = `תצוגה מקדימה של השיעור: ${next.title}`;
+  heroImg.removeAttribute('data-ph');
+  heroImg.onload = function(){ if (window.bwcThumbCheck) bwcThumbCheck(this); };
+  heroImg.onerror = function(){
+    if (this.src.indexOf('/maxresdefault.jpg') !== -1) this.src = `https://img.youtube.com/vi/${next.videoId}/hqdefault.jpg`;
+    else if (window.bwcThumbFail) bwcThumbFail(this);
+  };
+  // The floating AI button (home) opens THIS lesson in the teacher tab.
+  window.__bwcHeroNext = { item: next, secs: resumeSecs };
+
+  document.getElementById('heroDoneCount').textContent = done;
+  document.getElementById('heroTotalCount').textContent = total;
+  document.getElementById('heroProgressPct').textContent = pct + '%';
+  document.getElementById('heroProgressFill').style.width = pct + '%';
+
+  // headerProgressFill / headerProgressPct were removed in the unified-nav redesign;
+  // guard each lookup so renderHero doesn't throw if any progress element is missing.
+  const headerFill = document.getElementById('headerProgressFill');
+  if (headerFill) headerFill.style.width = pct + '%';
+  const headerPct = document.getElementById('headerProgressPct');
+  if (headerPct) headerPct.textContent = pct + '%';
+  const sideFillEl = document.getElementById('sideFill');
+  if (sideFillEl) sideFillEl.style.width = pct + '%';
+  const sidePctEl = document.getElementById('sidePct');
+  if (sidePctEl) sidePctEl.textContent = pct + '%';
+  const sideCountEl = document.getElementById('sideCount');
+  if (sideCountEl) sideCountEl.textContent = `${done}/${total} שיעורים`;
+
+  // When all lessons done, route the main CTA to practice instead of replaying lesson 1.
+  // Skip + preview keep their "play this lesson" behavior in case the user wants to revisit.
+  if (allDone) {
+    document.getElementById('heroCta').onclick = () => { window.location.href = 'pages/game.html'; };
+  } else {
+    // Resuming means resuming: the CTA carries the saved seconds, so pressing
+    // it lands inside the video where the learner left, not at 0:00.
+    document.getElementById('heroCta').onclick = () => playByItem(next, resumeSecs);
+  }
+  // "דלג לשיעור הבא" now genuinely skips. While the CTA resumes an unfinished
+  // lesson, skip goes to the next one in line — previously both buttons did
+  // exactly the same thing, which made the pair meaningless.
+  const skipTarget = (next === resumeItem && upNext && upNext !== resumeItem) ? upNext : next;
+  document.getElementById('heroSkip').onclick = () => playByItem(skipTarget, 0);
+  document.getElementById('heroPreview').onclick = () => playByItem(next, resumeSecs);
+}
+
+function playByItem(item, seconds){
+  if (item.type === 'seminar') selectSeminar(item.si, item.pi);
+  else selectLesson(item.mi, item.wi, item.di);
+  pendingResumeSeconds = Math.max(0, Math.floor(seconds || 0));
+  playCurrent();
+}
+
+// ===== Selection =====
+function persistCurrentLesson(){
+  // Saved so prev/next labels survive a reload — read back in restoreCurrentLesson().
+  try {
+    const payload = currentType === 'seminar'
+      ? { type: 'seminar', si: currentSi, pi: currentPi }
+      : { type: 'module',  mi: currentMi, wi: currentWi, di: currentDi };
+    localStorage.setItem('bwc_current_lesson', JSON.stringify(payload));
+  } catch (_) { /* quota / private mode — non-fatal */ }
+}
+
+function selectSeminar(si, pi, autoPlay){
+  currentType = 'seminar';
+  currentSi = si; currentPi = pi;
+  currentMi = currentWi = currentDi = -1;
+  currentVariantIdx = null;   // seminars never have instructor variants
+  pendingResumeSeconds = 0;   // see selectLesson() — selecting resets the seek
+  persistCurrentLesson();
+  if (window.SidebarAccordion) window.SidebarAccordion.openForCurrent('seminar', si);
+  const sem = SEMINARS[si];
+  const part = sem.parts[pi];
+  currentVideoId = part.videoId;
+  renderAfterSelect();
+  if (autoPlay) playCurrent();
+}
+
+function selectLesson(mi, wi, di, autoPlay){
+  currentType = 'module';
+  currentMi = mi; currentWi = wi; currentDi = di;
+  currentSi = currentPi = -1;
+  // Selecting a lesson always clears the pending seek. Only an explicit resume
+  // (restoreCurrentLesson / playByItem) sets it again, immediately after this
+  // call. Without this, a deep link landing after a restore inherited the
+  // previous lesson's timestamp and opened a different video mid-way.
+  pendingResumeSeconds = 0;
+  persistCurrentLesson();
+  if (window.SidebarAccordion) window.SidebarAccordion.openForCurrent('module', mi);
+  const day = MODULES?.[mi]?.weeks?.[wi]?.days?.[di];
+  if (!day) { console.warn('[selectLesson] no lesson at', { mi, wi, di }); return; }
+  if (day.variants) {
+    currentVideoId = day.variants[0].videoId;
+    currentVariantIdx = 0;
+    renderVariants(day.variants);
+  } else {
+    currentVideoId = day.videoId;
+    currentVariantIdx = null;
+    document.getElementById('variantsBar').hidden = true;
+    document.getElementById('variantsBar').innerHTML = '';
+  }
+  renderAfterSelect();
+  if (autoPlay) playCurrent();
+}
+
+function renderVariants(variants){
+  const bar = document.getElementById('variantsBar');
+  bar.hidden = false;
+  bar.innerHTML = variants.map((v, i) =>
+    `<button type="button" class="v1-variant ${i===0?'active':''}" onclick="switchVariant(${i}, this, ${JSON.stringify(variants).replace(/"/g,'&quot;')})" aria-pressed="${i===0?'true':'false'}">${v.label}</button>`
+  ).join('');
+}
+function switchVariant(idx, btn, variants){
+  currentVideoId = variants[idx].videoId;
+  // Switching instructor is a different video, so the old timestamp is
+  // meaningless — start the new cut from the beginning, not from minute 14.
+  if (currentVariantIdx !== idx) pendingResumeSeconds = 0;
+  currentVariantIdx = idx;
+  document.querySelectorAll('.v1-variant').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', 'false');
+  });
+  btn.classList.add('active');
+  btn.setAttribute('aria-pressed', 'true');
+  if (document.getElementById('videoSection').classList.contains('show')) {
+    playCurrent();
+  }
+}
+
+/**
+ * Play a lesson from a curated track. A track never owns a video of its own —
+ * it points at a real {mi, wi, di}, so this is the ordinary lesson selection
+ * plus (when the track asked for it) the right instructor variant.
+ */
+function selectTrackLesson(ti, li, autoPlay){
+  const TRACK_LIST = (typeof TRACKS !== 'undefined' && TRACKS) || [];
+  const lesson = TRACK_LIST?.[ti]?.lessons?.[li];
+  if (!lesson) { console.warn('[selectTrackLesson] no lesson at', { ti, li }); return; }
+  selectLesson(lesson.mi, lesson.wi, lesson.di, false);
+  const day = MODULES?.[lesson.mi]?.weeks?.[lesson.wi]?.days?.[lesson.di];
+  applyVariantParam(day, lesson.variantIndex);
+  if (autoPlay) playCurrent();
+}
+window.selectTrackLesson = selectTrackLesson;
+
+/** Deep-link helper: select instructor variant `raw` on an already-selected day. */
+function applyVariantParam(day, raw){
+  if (raw == null || !day || !Array.isArray(day.variants)) return;
+  const idx = parseInt(raw, 10);
+  if (!Number.isInteger(idx) || idx <= 0 || idx >= day.variants.length) return;
+  const chip = document.querySelectorAll('#variantsBar .v1-variant')[idx];
+  if (chip) chip.click();
+}
+
+function renderAfterSelect(){
+  closeLimud();
+  const tabsEl = document.getElementById('lessonTabs');
+  if (tabsEl) tabsEl.hidden = false;   // a lesson exists now, so its tabs do too
+  renderSidebar(document.getElementById('lessonSearch').value);
+  updateLessonNav();
+  updateAboutTab();
+  updateAITab();
+  loadNotes();
+  // הטאבים צריכים לדעת שהשיעור התחלף: לעדכן את ה-hash, לשחזר את הטאב
+  // שנזכר לשיעור הזה, ולסמן את התרגול/המבחן המוטמעים כלא-עדכניים.
+  if (window.LessonTabs) window.LessonTabs.onLessonChange();
+}
+
+function updateLessonNav(){
+  const idx = flatIndexOfCurrent();
+  const nav = document.getElementById('lessonNav');
+  if (idx < 0) { nav.hidden = true; return; }
+  nav.hidden = false;
+
+  const total = flatLessons.length;
+  document.getElementById('lessonIdxNow').textContent = idx + 1;
+  document.getElementById('lessonIdxTotal').textContent = total;
+
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  prevBtn.disabled = idx <= 0;
+  nextBtn.disabled = idx >= total - 1;
+
+  document.getElementById('prevName').textContent = idx > 0
+    ? flatLessons[idx-1].title.split(' · ').pop()
+    : '—';
+  document.getElementById('nextName').textContent = idx < total - 1
+    ? flatLessons[idx+1].title.split(' · ').pop()
+    : '—';
+
+  prevBtn.onclick = () => { if (idx > 0) playByItem(flatLessons[idx-1]); };
+  nextBtn.onclick = () => { if (idx < total - 1) playByItem(flatLessons[idx+1]); };
+
+  const markBtn = document.getElementById('markCompleteBtn');
+  markBtn.onclick = () => markCurrentComplete();
+  const isDone = completedLessons.includes(currentLessonKey());
+  markBtn.classList.toggle('is-done', isDone);
+  markBtn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+  markBtn.title = isDone ? 'לחיצה מסירה את הסימון' : '';
+  markBtn.innerHTML = isDone
+    ? '<i class="fa-solid fa-circle-check"></i> הושלם'
+    : '<i class="fa-solid fa-check"></i> סמן כהושלם';
+}
+
+function updateAboutTab(){
+  const titleEl = document.getElementById('aboutTitle');
+  const descEl  = document.getElementById('aboutDesc');
+  const metaEl  = document.getElementById('aboutMeta');
+  const emptyEl = document.getElementById('aboutEmptyState');
+  const contentEl = document.getElementById('aboutContent');
+  if (currentType === 'seminar') {
+    if (emptyEl)   emptyEl.hidden   = true;
+    if (contentEl) contentEl.hidden = false;
+    const sem = SEMINARS[currentSi];
+    titleEl.textContent = `${sem.title} · ${sem.parts[currentPi].title}`;
+    descEl.textContent = sem.description || sem.shortDescription || '';
+    metaEl.innerHTML = `
+      <span class="v1-about__meta-tag"><i class="fa-solid fa-users"></i> סמינר חי</span>
+      <span class="v1-about__meta-tag"><i class="fa-solid fa-video"></i> ${sem.parts.length} חלקים</span>`;
+  } else if (currentType === 'module') {
+    if (emptyEl)   emptyEl.hidden   = true;
+    if (contentEl) contentEl.hidden = false;
+    const mod = MODULES[currentMi];
+    const week = mod.weeks[currentWi];
+    const day = week.days[currentDi];
+    const total = mod.weeks.reduce((s,w) => s + w.days.length, 0);
+    titleEl.textContent = day.title;
+    descEl.textContent = mod.description || mod.shortDescription || '';
+    metaEl.innerHTML = `
+      <span class="v1-about__meta-tag"><i class="fa-solid fa-layer-group"></i> מודול ${currentMi+1}: ${mod.title}</span>
+      <span class="v1-about__meta-tag"><i class="fa-solid fa-calendar-week"></i> ${week.title}</span>
+      <span class="v1-about__meta-tag"><i class="fa-solid fa-video"></i> ${total} שיעורים במודול</span>`;
+  } else {
+    // No lesson selected → show inviting empty state
+    renderAboutEmptyState();
+  }
+}
+
+// Resolve the most recent lesson the user touched (last completed),
+// returning a flatLessons-shaped item, or null if no progress exists.
+function lastTouchedLesson(){
+  if (!Array.isArray(completedLessons) || completedLessons.length === 0) return null;
+  // Last entry pushed = most recently completed
+  const lastKey = completedLessons[completedLessons.length - 1];
+  return flatLessons.find(l => lessonKey(l) === lastKey) || null;
+}
+
+// Render the About-tab empty state and pick the right CTA based on progress
+function renderAboutEmptyState(){
+  const emptyEl   = document.getElementById('aboutEmptyState');
+  const contentEl = document.getElementById('aboutContent');
+  if (!emptyEl) return;
+  // 🐛 2026-08-09: הפונקציה נקראת ב-init *אחרי* שחזור השיעור האחרון, ודרסה
+  // את התוכן שלו במצב הריק ("קדימה — מתחילים את המסע"). clearLesson() מאפס
+  // currentType לפני שהוא קורא לכאן, אז השער הזה לא פוגע בו.
+  if (currentType) return;
+  if (emptyEl)   emptyEl.hidden   = false;
+  if (contentEl) contentEl.hidden = true;
+
+  const titleEl    = document.getElementById('aboutEmptyTitle');
+  const subtitleEl = document.getElementById('aboutEmptySubtitle');
+  const ctaTextEl  = document.getElementById('aboutEmptyCtaText');
+
+  const last = lastTouchedLesson();
+  if (last) {
+    if (titleEl)    titleEl.textContent    = 'ברוכים השבים — נמשיך מאיפה שעצרתם';
+    if (subtitleEl) subtitleEl.textContent = `השיעור האחרון שסיימתם: ${last.title}`;
+    if (ctaTextEl)  ctaTextEl.textContent  = 'חזרו לשיעור האחרון';
+  } else {
+    if (titleEl)    titleEl.textContent    = 'קדימה — מתחילים את המסע שלכם';
+    if (subtitleEl) subtitleEl.textContent = 'תוכנית עסק ללא מתחרים מחכה לכם. שיעור אחד בכל פעם, צעד אחד קדימה.';
+    if (ctaTextEl)  ctaTextEl.textContent  = 'התחילו מהשיעור הראשון';
+  }
+}
+
+// Click handler for the empty-state CTA
+function aboutEmptyAction(){
+  const last = lastTouchedLesson();
+  if (last) {
+    if (last.type === 'seminar') {
+      selectSeminar(last.si, last.pi, true);
+    } else {
+      selectLesson(last.mi, last.wi, last.di, true);
+    }
+  } else {
+    selectLesson(0, 0, 0, true);
+  }
+}
+window.aboutEmptyAction = aboutEmptyAction;
+
+function updateAITab(){
+  const c = document.getElementById('aiContent');
+  const lessonKey = currentLessonKey();
+  if (!currentVideoId || !lessonKey) {
+    c.innerHTML = `<div class="v1-ai__placeholder"><i class="fa-solid fa-robot"></i><p>בחר שיעור עם וידאו כדי להפעיל את פרוטוקול הלמידה</p></div>`;
+    return;
+  }
+  const externalGptUrl = (currentType === 'module' && MODULES[currentMi]?.aiCoachUrl) || null;
+  if (window.Protocol && typeof window.Protocol.render === 'function') {
+    window.Protocol.render(c, { videoId: currentVideoId, lessonKey, externalGptUrl });
+  } else {
+    c.innerHTML = `<div class="v1-ai__placeholder"><i class="fa-solid fa-robot"></i><p>טוען את פרוטוקול הלמידה...</p></div>`;
+  }
+}
+
+// ===== Notes =====
+// 2026-10-08: the single textarea per lesson (bwc_notes_<key>, localStorage
+// only) became timestamped notes + living documents. Data: js/notes-store.js,
+// tab UI: js/lesson-notes.js. The old keys are imported once and kept as a
+// local backup, never deleted.
+function loadNotes(){
+  if (window.LessonNotes) window.LessonNotes.render(currentLessonKey());
+}
+
+/* The player surface the notes need: where are we in the video, and jump
+   there. Reads go through the same YT.Player the resume ticker uses; when the
+   IFrame API is blocked the position is honestly unknown (null). */
+window.bwcPlayer = {
+  currentSeconds(){
+    const sec = document.getElementById('videoSection');
+    if (!sec || !sec.classList.contains('show')) return null;
+    if (!ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return null;
+    let t = null;
+    try { t = ytPlayer.getCurrentTime(); } catch (_) { return null; }
+    return (isFinite(t) && t >= 0) ? Math.floor(t) : null;
+  },
+  variant(){ return currentVariantIdx; },
+  seek(seconds, variant){
+    const secs = Math.max(0, Math.floor(Number(seconds) || 0));
+    // A note written on the other instructor's cut points into a different video.
+    if (variant != null && currentVariantIdx != null && variant !== currentVariantIdx) {
+      const chip = document.querySelectorAll('#variantsBar .v1-variant')[variant];
+      if (chip) chip.click();
+    }
+    const sec = document.getElementById('videoSection');
+    const open = sec && sec.classList.contains('show');
+    if (open && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+      try {
+        ytPlayer.seekTo(secs, true);
+        if (typeof ytPlayer.playVideo === 'function') ytPlayer.playVideo();
+      } catch (_) {}
+    } else {
+      // Player closed, or the API is blocked: reopen the embed at that second.
+      pendingResumeSeconds = secs;
+      openPlayer(true);
+    }
+    if (sec) sec.scrollIntoView({behavior:'smooth', block:'center'});
+  },
+};
+
+// ===== Tabs =====
+// 2026-08-09: האקורדיון הוחלף ברצועת טאבים אמיתית. כל הבקרה — מקלדת, hash,
+// כפתור "אחורה", זיכרון טאב והטמעת התרגול/המבחן — יושבת ב-js/lesson-tabs.js.
+// כאן רק מחברים אותה לנתוני השיעור של הדף.
+
+/** מוצא שיעור לפי מפתח (m{mi}-{wi}-{di} / s{si}-{pi}) ובוחר אותו. */
+function selectLessonByKey(key){
+  const item = flatLessons.find(l => lessonKey(l) === key);
+  if (!item) return false;
+  if (item.type === 'seminar') selectSeminar(item.si, item.pi);
+  else selectLesson(item.mi, item.wi, item.di);
+  return true;
+}
+window.selectLessonByKey = selectLessonByKey;
+
+function initLessonTabs(){
+  if (!window.LessonTabs) return;
+  window.LessonTabs.init({
+    getLessonKey: () => currentLessonKey(),
+    getModuleIdx: () => (currentType === 'module' ? currentMi : -1),
+    selectLessonByKey,
+    onActivate: (name) => { activeTab = name; }
+  });
+}
+
+// ===== Video =====
+/* --------------------------------------------------------------------------
+   RESUME TRACKING
+   The portal used a bare <iframe src="…/embed/ID">, which can tell us nothing
+   about where the learner is inside the video. The YouTube IFrame API is
+   attached ON TOP of that same iframe purely to read getCurrentTime().
+
+   Deliberately NOT taking over playback: the iframe src is still the single
+   thing that decides which video plays and where it starts (`start=` seconds).
+   So if the API script is blocked — filtered network, ad-blocker, offline —
+   playback and lesson-level resume keep working exactly as before, and the
+   only thing lost is second-level precision. Failure degrades, it does not
+   break the player.
+   -------------------------------------------------------------------------- */
+let ytPlayer = null;
+let ytApiState = 'idle';        // idle | loading | ready | failed
+let resumeTicker = null;
+let isRestoringResume = false;  // true only while the page restores a position
+
+// Writes the current lesson + position. Skipped during restore so that reading
+// a saved position never rewrites its own timestamp — that would let a stale
+// local record outrank a newer one arriving from another device.
+// A position is only worth keeping while there is still something left to
+// watch. Reaching the end is the honest moment to forget it — and forgetting
+// is what stops a finished lesson from dragging the learner back into it.
+const RESUME_END_MARGIN = 60;   // seconds from the end that count as "finished"
+
+function reachedTheEnd(seconds){
+  if (!ytPlayer || typeof ytPlayer.getDuration !== 'function') return false;
+  let d = 0;
+  try { d = ytPlayer.getDuration(); } catch (_) { return false; }
+  if (!isFinite(d) || d <= 0) return false;   // duration unknown — never guess
+  return (d - seconds) <= RESUME_END_MARGIN;
+}
+
+// Drop the saved position, but only if it still points at this lesson: the
+// learner may already have moved on elsewhere.
+function forgetResumePoint(key){
+  if (!window.bwcResume) return;
+  const rec = window.bwcResume.get();
+  if (!rec || (key && rec.key !== key)) return;
+  window.bwcResume.clear();
+}
+
+function persistResumePoint(seconds){
+  if (isRestoringResume) return;
+  if (!window.bwcResume) return;
+  const key = currentLessonKey();
+  if (!key) return;
+  if (reachedTheEnd(seconds || 0)) { forgetResumePoint(key); return; }
+  window.bwcResume.save(key, seconds || 0, currentVariantIdx);
+}
+
+function stopResumeTicker(){
+  if (resumeTicker) { clearInterval(resumeTicker); resumeTicker = null; }
+}
+
+function startResumeTicker(){
+  stopResumeTicker();
+  resumeTicker = setInterval(() => {
+    if (!ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+    let t = 0;
+    try { t = ytPlayer.getCurrentTime(); } catch (_) { return; }
+    if (isFinite(t) && t > 0) persistResumePoint(Math.floor(t));
+  }, 5000);
+}
+
+function markYtReady(){
+  if (ytApiState === 'ready') return;
+  ytApiState = 'ready';
+  window.__bwcYtState = 'ready';   // exposed for verification only
+  attachYtPlayer();
+}
+
+function loadYtApi(){
+  if (ytApiState === 'ready' || ytApiState === 'loading') return;
+  ytApiState = 'loading';
+  window.__bwcYtState = 'loading';
+
+  // Chain onto any existing callback instead of clobbering it.
+  const prev = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function(){
+    if (typeof prev === 'function') { try { prev(); } catch (_) {} }
+    markYtReady();
+  };
+
+  if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.async = true;
+    s.onerror = () => { ytApiState = 'failed'; window.__bwcYtState = 'failed'; };
+    document.head.appendChild(s);
+  }
+
+  // The callback alone is not reliable. iframe_api loads a SECOND script
+  // (www-widgetapi.js); on a slow or filtered connection YT.Player can exist
+  // while onYouTubeIframeAPIReady has not fired yet, and if any other code
+  // ever loads the API first the callback may already have been spent.
+  // Measured here: YT.Player was present and the callback never arrived, so
+  // nothing attached and the position could never advance past its start
+  // value. Polling for the real readiness flag closes that hole.
+  let waited = 0;
+  const poll = setInterval(() => {
+    if (ytApiState === 'ready') { clearInterval(poll); return; }
+    if (window.YT && window.YT.Player && (window.YT.loaded === 1 || typeof window.YT.Player === 'function')) {
+      clearInterval(poll);
+      markYtReady();
+      return;
+    }
+    waited += 400;
+    if (waited >= 20000) {           // genuinely unreachable — stop trying
+      clearInterval(poll);
+      if (ytApiState !== 'ready') { ytApiState = 'failed'; window.__bwcYtState = 'failed'; }
+    }
+  }, 400);
+}
+
+function attachYtPlayer(attempt){
+  if (ytApiState !== 'ready' || !window.YT || !window.YT.Player) return;
+  // Do NOT call ensureVideoFrame() here: if the frame is missing there is
+  // nothing playing to attach to, and rebuilding a blank one would attach the
+  // API to an empty player.
+  const frame = document.getElementById('videoFrame');
+  if (!frame || !frame.src || frame.src.indexOf('youtube.com/embed/') === -1) return;
+  try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (_) {}
+  ytPlayer = null;
+  window.__bwcYtPlayer = null;
+  try {
+    ytPlayer = new YT.Player('videoFrame', {
+      events: {
+        onStateChange: (e) => {
+          // 1 = playing, 2 = paused, 0 = ended. Pausing and finishing are the
+          // two moments a learner most often walks away, so both write.
+          if (e.data === 1) startResumeTicker();
+          else {
+            stopResumeTicker();
+            // 0 = ended. Watching a lesson to its end leaves nothing to return
+            // to, and keeping a position there is what made "continue" reopen
+            // a lesson the learner had already finished.
+            if (e.data === 0) { forgetResumePoint(currentLessonKey()); return; }
+            let t = 0;
+            try { t = ytPlayer.getCurrentTime(); } catch (_) {}
+            if (isFinite(t) && t > 0) persistResumePoint(Math.floor(t));
+            if (window.bwcResume) window.bwcResume.flush();
+          }
+        }
+      }
+    });
+    window.__bwcYtPlayer = ytPlayer;
+  } catch (_) {
+    ytPlayer = null;
+    window.__bwcYtPlayer = null;
+    // The widget layer can still be settling right after YT.Player appears.
+    // Two short retries cost nothing and turn a permanent "no tracking" into
+    // a momentary one.
+    const n = (attempt || 0) + 1;
+    if (n <= 2) setTimeout(() => attachYtPlayer(n), 600);
+  }
+}
+
+/* YT.Player.destroy() REMOVES the iframe it manages from the DOM — it does not
+   just detach the API wrapper. Every later getElementById('videoFrame') then
+   returns null, so closing the player threw and reopening it silently wrote
+   `src` onto a detached node. Caught in a real browser: closeVideo() failed
+   with "Cannot set properties of null".
+   The frame is therefore treated as disposable: whoever needs it asks for it
+   here, and it is rebuilt with the exact same attributes if it is gone. */
+function ensureVideoFrame(){
+  let frame = document.getElementById('videoFrame');
+  if (frame) return frame;
+  const sec = document.getElementById('videoSection');
+  if (!sec) return null;
+  frame = document.createElement('iframe');
+  frame.id = 'videoFrame';
+  frame.src = 'about:blank';
+  frame.title = 'נגן וידאו של השיעור';
+  frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+  frame.setAttribute('allowfullscreen', '');
+  sec.appendChild(frame);
+  return frame;
+}
+
+// Dead-video card: swaps the player for a branded card (see #videoDead).
+function setVideoGone(sec, gone){
+  sec.classList.toggle('is-dead', gone);
+  const card = document.getElementById('videoDead');
+  if (card) card.hidden = !gone;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-dead-tab]');
+  if (!b) return;
+  if (window.LessonTabs) window.LessonTabs.open(b.getAttribute('data-dead-tab'));
+  const tabs = document.querySelector('.v1-tabs');
+  if (tabs) tabs.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+/**
+ * The single entry point that puts a video on screen.
+ * @param {boolean} autoplay  false for a restored position (browsers block
+ *                            autoplay without a gesture, and a video that
+ *                            starts itself on page load is hostile anyway).
+ */
+function openPlayer(autoplay){
+  if (!currentVideoId) return;
+  const sec = document.getElementById('videoSection');
+  if (!sec) return;
+
+  // Is the video still there? Asked once per id, cached. Until the verdict is in
+  // we neither consume the resume position nor touch the iframe; the call simply
+  // repeats itself once the answer exists. A slow network never blocks (2.5s cap).
+  const guard = window.bwcVideoGuard;
+  if (guard && !guard.known(currentVideoId)) {
+    const asked = currentVideoId;
+    guard.check(asked).then(() => { if (currentVideoId === asked) openPlayer(autoplay); });
+    return;
+  }
+  const gone = !!(guard && guard.isDead(currentVideoId));
+  setVideoGone(sec, gone);
+  if (gone) {
+    stopResumeTicker();
+    try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (_) {}
+    ytPlayer = null;
+    window.__bwcYtPlayer = null;
+    pendingResumeSeconds = 0;
+    const f = ensureVideoFrame();
+    if (f) f.src = 'about:blank';
+    sec.classList.add('show');
+    const h = document.getElementById('hero');
+    if (h) h.style.display = 'none';
+    return;
+  }
+
+  const startAt = Math.max(0, Math.floor(pendingResumeSeconds || 0));
+  pendingResumeSeconds = 0;   // consumed — a normal click always starts at 0
+
+  // Detach before touching src: an attached YT.Player goes stale when the
+  // iframe navigates underneath it. destroy() also deletes the iframe, so the
+  // frame is fetched AFTER this, never before.
+  stopResumeTicker();
+  try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (_) {}
+  ytPlayer = null;
+  window.__bwcYtPlayer = null;
+
+  const frame = ensureVideoFrame();
+  if (!frame) return;
+
+  const params = ['rel=0', 'enablejsapi=1'];
+  if (autoplay) params.push('autoplay=1');
+  if (startAt > 0) params.push('start=' + startAt);
+  frame.src = `https://www.youtube.com/embed/${currentVideoId}?${params.join('&')}`;
+
+  sec.classList.add('show');
+  const heroEl = document.getElementById('hero');
+  if (heroEl) heroEl.style.display = 'none';
+  persistResumePoint(startAt);
+  if (ytApiState === 'ready') setTimeout(attachYtPlayer, 0);
+  else loadYtApi();
+}
+
+function playCurrent(){
+  if (!currentVideoId) return;
+  openPlayer(true);
+  setTimeout(() => {
+    const sec = document.getElementById('videoSection');
+    if (sec) sec.scrollIntoView({behavior:'smooth', block:'center'});
+  }, 80);
+  // Auto-mark complete after 45s
+  if (window.__completeTimer) clearTimeout(window.__completeTimer);
+  window.__completeTimer = setTimeout(() => {
+    if (window.bwcVideoGuard && window.bwcVideoGuard.isDead(currentVideoId)) return;   // nothing was watched
+    markCurrentComplete('auto');
+  }, 45000);
+}
+
+function closeVideo(){
+  const sec = document.getElementById('videoSection');
+  stopResumeTicker();
+  // Read the position one last time before the iframe is torn down — closing
+  // the player is exactly when a learner expects to be remembered.
+  if (ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+    let t = 0;
+    try { t = ytPlayer.getCurrentTime(); } catch (_) {}
+    if (isFinite(t) && t > 0) persistResumePoint(Math.floor(t));
+  }
+  if (window.bwcResume) window.bwcResume.flush();
+  try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (_) {}
+  ytPlayer = null;
+  window.__bwcYtPlayer = null;
+  // destroy() may have taken the iframe with it — rebuild before blanking, so
+  // the next open finds a live element instead of a detached one.
+  const frame = ensureVideoFrame();
+  if (frame) frame.src = 'about:blank';
+  sec.classList.remove('show');
+  setVideoGone(sec, false);
+  document.getElementById('hero').style.display = '';
+  if (window.__completeTimer) clearTimeout(window.__completeTimer);
+}
+window.closeVideo = closeVideo;
+
+// ===== Toast =====
+let __toastTimer = null;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  const m = document.getElementById('toastMsg');
+  if (!t || !m) return;
+  m.textContent = msg;
+  t.classList.add('show');
+  if (__toastTimer) clearTimeout(__toastTimer);
+  __toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+window.showToast = showToast;
+
+// FIX-ENGINE F-014 (2026-07-22): הכפתור הפך למתג — לחיצה על שיעור שכבר הושלם מסירה את
+// הסימון (קודם לחיצה כזו רק הציגה טוסט ו"לא קרה כלום"). auto='auto' מהטיימר של 45 שניות
+// רק מסמן, לעולם לא מסיר.
+// 2026-08-07: כל סימון/ביטול עובר דרך window.bwcSync כדי שההתקדמות תיכתב לשרת
+// בזמן אמת (course_progress), ולא רק ל-localStorage. bwcSync כותב מקומית קודם
+// ורק אז דוחף לשרת, אז כשל רשת אף פעם לא מאבד את הלחיצה — היא נשארת בתור.
+function persistCompleted(key, done){
+  if (window.bwcSync && typeof window.bwcSync.markLesson === 'function') {
+    completedLessons = window.bwcSync.markLesson(key, done);
+    return;
+  }
+  // Fallback: sync engine not loaded (offline CDN / script error) — local only.
+  if (done) {
+    if (!completedLessons.includes(key)) completedLessons.push(key);
+  } else {
+    completedLessons = completedLessons.filter(k => k !== key);
+  }
+  try { localStorage.setItem('bwc_completed', JSON.stringify(completedLessons)); } catch(e){}
+}
+
+function markCurrentComplete(auto){
+  const key = currentLessonKey();
+  if (!key) return;
+  const wasNew = !completedLessons.includes(key);
+  if (wasNew) {
+    persistCompleted(key, true);
+    rememberActivity(key);   // this, not course order, is where the learner is
+    // Pressing "סמן כהושלם" by hand is the learner saying "I am done here" —
+    // the one completion signal strong enough to drop the saved position. The
+    // 45-second automatic mark is not, which is why it is excluded.
+    if (auto !== 'auto') forgetResumePoint(key);
+
+    // Streak. This used to keep its OWN counter in `bwc_streak`, stamped with
+    // new Date().toDateString() — the visitor's machine clock. The practice game
+    // kept a second counter in bwc_practice_v1 using Asia/Jerusalem. Two stores,
+    // two day boundaries, so the home page and the progress page drifted apart
+    // and showed different streaks. There is one store now, and it is the one
+    // that syncs to Supabase.
+    if (window.BwcProgress) window.BwcProgress.recordActivityToday();
+    renderHero();
+    renderSidebar(document.getElementById('lessonSearch').value);
+    updateLessonNav();
+    showToast('השיעור סומן כהושלם ✓');
+  } else {
+    if (auto === 'auto') return; // הטיימר האוטומטי לא מסיר סימון קיים
+    persistCompleted(key, false);
+    renderHero();
+    renderSidebar(document.getElementById('lessonSearch').value);
+    updateLessonNav();
+    showToast('הסימון הוסר — השיעור מסומן כלא נצפה');
+  }
+}
+
+// ===== Search =====
+const searchInput = document.getElementById('lessonSearch');
+const searchWrap  = document.getElementById('lessonSearchWrap');
+const searchClear = document.getElementById('lessonSearchClear');
+const searchCount = document.getElementById('lessonSearchCount');
+let searchDebounce = null;
+
+function applySearch(){
+  const q = searchInput.value.trim();
+  searchWrap.classList.toggle('has-value', q.length > 0);
+  renderSidebar(q);
+  const n = q ? document.querySelectorAll('#sideList .v1-les').length : 0;
+  searchCount.textContent = !q ? '' : n === 0 ? 'אין תוצאות' : `${n} תוצאות`;
+}
+
+function clearLessonSearch(){
+  searchInput.value = '';
+  applySearch();
+  searchInput.focus();
+}
+window.clearLessonSearch = clearLessonSearch;
+
+searchInput.addEventListener('input', () => {
+  if (searchDebounce) clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(applySearch, 200);
+});
+
+searchClear.addEventListener('click', clearLessonSearch);
+
+// Esc clears (when search is focused)
+searchInput.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && searchInput.value) {
+    e.preventDefault();
+    e.stopPropagation();
+    clearLessonSearch();
+  }
+});
+
+// FIX-ENGINE F-016 (2026-07-22): קיצור Ctrl+K הוסר לבקשת הלל.
+
+// ===== FAB AI =====
+document.getElementById('fabAi').addEventListener('click', () => {
+  // On the home view no lesson is open, so there are no tabs and the button used
+  // to do nothing. It now opens the lesson the hero is pointing at (the saved
+  // position, or the next lesson in line), without starting playback, and lands
+  // on its teacher tab.
+  let fromHome = false;
+  if (currentType === null && window.__bwcHeroNext && window.__bwcHeroNext.item) {
+    fromHome = true;
+    const h = window.__bwcHeroNext;
+    if (h.item.type === 'seminar') selectSeminar(h.item.si, h.item.pi);
+    else selectLesson(h.item.mi, h.item.wi, h.item.di);
+    pendingResumeSeconds = Math.max(0, Math.floor(h.secs || 0));
+    openPlayer(false);
+  }
+  if (window.LessonTabs) window.LessonTabs.open('ai');
+  // From home the hero collapses a moment later (after the video check), so wait for the layout to settle.
+  setTimeout(() => {
+    const tabs = document.querySelector('.v1-tabs');
+    if (tabs) tabs.scrollIntoView({behavior:'smooth', block:'start'});
+  }, fromHome ? 450 : 0);
+});
+
+// ===== Mobile sidebar drawer =====
+const sidebarToggle  = document.getElementById('sidebarToggle');
+const sidebarClose   = document.getElementById('sidebarClose');
+const drawerOverlay  = document.getElementById('drawerOverlay');
+const sidebarEl      = document.getElementById('sidebar');
+
+let drawerLastFocus = null;
+
+function openDrawer(){
+  drawerLastFocus = document.activeElement;
+  /* Reset the filter on every open. The field kept whatever had been typed in a
+     previous session (the browser restores input values across reloads), so the
+     drawer could open showing 3 lessons out of 131 with no visible reason why.
+     A filter the learner does not remember setting reads as a broken list. */
+  var searchEl = document.getElementById('lessonSearch');
+  if (searchEl && searchEl.value) {
+    searchEl.value = '';
+    if (typeof renderSidebar === 'function') renderSidebar('');
+    var clearBtn = document.getElementById('lessonSearchClear');
+    if (clearBtn) clearBtn.style.display = 'none';
+    var countEl = document.getElementById('lessonSearchCount');
+    if (countEl) countEl.textContent = '';
+  }
+  document.body.classList.add('drawer-open');
+  if (sidebarToggle) sidebarToggle.setAttribute('aria-expanded', 'true');
+  drawerOverlay && drawerOverlay.setAttribute('aria-hidden', 'false');
+  // Focus the close button so screen readers/keyboard users land inside the drawer
+  setTimeout(() => sidebarClose && sidebarClose.focus(), 60);
+}
+
+function closeDrawer(){
+  document.body.classList.remove('drawer-open');
+  if (sidebarToggle) sidebarToggle.setAttribute('aria-expanded', 'false');
+  drawerOverlay && drawerOverlay.setAttribute('aria-hidden', 'true');
+  // Return focus to the trigger
+  if (drawerLastFocus && typeof drawerLastFocus.focus === 'function') {
+    drawerLastFocus.focus();
+  } else if (sidebarToggle) {
+    sidebarToggle.focus();
+  }
+}
+
+function isDrawerOpen(){ return document.body.classList.contains('drawer-open'); }
+
+if (sidebarToggle) {
+  sidebarToggle.addEventListener('click', () => {
+    isDrawerOpen() ? closeDrawer() : openDrawer();
+  });
+}
+if (sidebarClose)  sidebarClose.addEventListener('click', closeDrawer);
+if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+
+// ===== Desktop sidebar collapse =====
+// FIX-ENGINE F-017 (2026-07-22): מיזעור מלא של הסרגל בדסקטופ, נשמר בין ביקורים, לבקשת הלל.
+const sidebarCollapse = document.getElementById('sidebarCollapse');
+const sidebarExpand   = document.getElementById('sidebarExpand');
+function setSideCollapsed(on){
+  document.body.classList.toggle('side-collapsed', on);
+  try { localStorage.setItem('bwc_side_collapsed', on ? '1' : '0'); } catch(e){}
+}
+if (sidebarCollapse) sidebarCollapse.addEventListener('click', () => setSideCollapsed(true));
+if (sidebarExpand)   sidebarExpand.addEventListener('click', () => setSideCollapsed(false));
+try { if (localStorage.getItem('bwc_side_collapsed') === '1') document.body.classList.add('side-collapsed'); } catch(e){}
+
+// ESC closes drawer
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && isDrawerOpen()) {
+    e.preventDefault();
+    closeDrawer();
+  }
+});
+
+// Auto-close drawer when crossing back above the drawer breakpoint (1100px).
+// The drawer CSS applies at max-width:1100px, so it must auto-close at >=1101px.
+const drawerMq = window.matchMedia('(min-width: 1101px)');
+drawerMq.addEventListener('change', e => { if (e.matches && isDrawerOpen()) closeDrawer(); });
+
+// Close drawer when a lesson is selected from inside it (mobile UX)
+if (sidebarEl) {
+  sidebarEl.addEventListener('click', e => {
+    if (!isDrawerOpen()) return;
+    const lessonRow = e.target.closest('.v1-les');
+    if (lessonRow) closeDrawer();
+  });
+}
+
+// Focus trap inside drawer when open
+document.addEventListener('keydown', e => {
+  if (!isDrawerOpen() || e.key !== 'Tab') return;
+  const focusables = sidebarEl.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  );
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last  = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault(); last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault(); first.focus();
+  }
+});
+
+// ===== Keyboard navigation =====
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'ArrowLeft') {
+    const idx = flatIndexOfCurrent();
+    if (idx >= 0 && idx < flatLessons.length - 1) playByItem(flatLessons[idx+1]);
+  } else if (e.key === 'ArrowRight') {
+    const idx = flatIndexOfCurrent();
+    if (idx > 0) playByItem(flatLessons[idx-1]);
+  }
+});
+
+// ===== Auth state =====
+// Auth may resolve after DOMContentLoaded (deferred scripts), so this runs both
+// from the bwc:auth-change event and once on init.
+function applyAuthState(user) {
+  if (user && user.id) pullLastActivity();
+  // Re-read progress from localStorage and refresh hero/stats — login may have triggered
+  // a Supabase merge that updated bwc_completed / bwc_quiz_scores in another module.
+  try {
+    completedLessons = JSON.parse(localStorage.getItem('bwc_completed') || '[]');
+  } catch (_) { completedLessons = []; }
+  if (typeof renderHero === 'function')      renderHero();
+}
+
+// Restore the last viewed lesson so prev/next labels and breadcrumb populate
+// on a fresh page load instead of showing "—". Does not auto-play.
+//
+// Returns true when a real resume point was restored (lesson + position), so
+// the caller knows to actually open the player instead of leaving the learner
+// on the hero. That gap is the whole reason "return to where I was" never
+// appeared to work: the state WAS restored, it just stayed invisible.
+function restoreCurrentLesson(){
+  isRestoringResume = true;
+  try {
+    const rec = window.bwcResume ? window.bwcResume.get() : null;
+    if (rec && selectLessonByKey(rec.key)) {
+      applyVariantIndex(rec.variant);
+      pendingResumeSeconds = rec.seconds || 0;
+      return true;
+    }
+    // Fallback: the legacy pointer, which knows the lesson but not the minute.
+    const raw = localStorage.getItem('bwc_current_lesson');
+    if (!raw) return false;
+    const s = JSON.parse(raw);
+    if (s && s.type === 'module'
+        && Number.isInteger(s.mi) && Number.isInteger(s.wi) && Number.isInteger(s.di)
+        && MODULES[s.mi] && MODULES[s.mi].weeks[s.wi] && MODULES[s.mi].weeks[s.wi].days[s.di]) {
+      selectLesson(s.mi, s.wi, s.di);
+      return true;
+    } else if (s && s.type === 'seminar'
+        && Number.isInteger(s.si) && Number.isInteger(s.pi)
+        && SEMINARS[s.si] && SEMINARS[s.si].parts[s.pi]) {
+      selectSeminar(s.si, s.pi);
+      return true;
+    }
+    return false;
+  } catch (_) {
+    return false;   // malformed payload — never block the page load
+  } finally {
+    isRestoringResume = false;
+  }
+}
+
+// Click the instructor chip for a saved variant. Reuses the existing chip so
+// the variant logic lives in exactly one place (same reasoning as the `&v=`
+// deep-link parameter).
+function applyVariantIndex(idx){
+  if (idx === null || idx === undefined) return;
+  const i = parseInt(idx, 10);
+  if (!Number.isInteger(i) || i <= 0) return;
+  const chip = document.querySelectorAll('#variantsBar .v1-variant')[i];
+  if (chip) chip.click();
+}
+
+// "3 דקות" / "1:04 שעות" — a position is only reassuring if the learner can
+// read it. Anything under a minute is not worth mentioning.
+function formatResumeTime(seconds){
+  const s = Math.floor(seconds || 0);
+  if (s < 60) return '';
+  const m = Math.floor(s / 60);
+  if (m < 60) return `דקה ${m}`;
+  const h = Math.floor(m / 60);
+  const rem = m % 60;
+  return `${h}:${String(rem).padStart(2, '0')} שעות`;
+}
+
+// ===== Init =====
+document.addEventListener('DOMContentLoaded', () => {
+  buildFlat();
+  // Deep link ב-hash קודם לשיעור השמור: #lesson=m0-1-0&tab=practice
+  const hashLesson = window.LessonTabs ? window.LessonTabs.hashLesson() : null;
+  // `&t=<seconds>` (+ optional `&v=<variant>`) come from a note in "המסמכים שלי":
+  // open that lesson at the minute the note was written. Read now, before
+  // LessonTabs rewrites the hash to `#lesson=…&tab=…`.
+  const hashParams = new URLSearchParams(String(window.location.hash || '').replace(/^#/, ''));
+  const hashSeconds = parseInt(hashParams.get('t'), 10);
+  const hashVariant = hashParams.get('v');
+  // One-shot: a reload later should resume where the learner got to, not
+  // jump back to the note's minute again.
+  if (hashParams.has('t') || hashParams.has('v')) {
+    hashParams.delete('t'); hashParams.delete('v');
+    try { history.replaceState(history.state, '', location.pathname + location.search + '#' + hashParams.toString()); } catch (_) {}
+  }
+  const hashLinkApplied = !!(hashLesson && selectLessonByKey(hashLesson));
+  if (hashLinkApplied && hashVariant != null && currentType === 'module') {
+    applyVariantParam(MODULES?.[currentMi]?.weeks?.[currentWi]?.days?.[currentDi], hashVariant);
+  }
+  // Set AFTER the variant: switching instructor resets the pending seek.
+  if (hashLinkApplied && Number.isFinite(hashSeconds) && hashSeconds > 0) pendingResumeSeconds = hashSeconds;
+  const params = new URLSearchParams(window.location.search);
+  // The 10X practice and the ?open= links ask for a place of their own, so the
+  // saved lesson is not opened over them.
+  const limudWanted = hashLinkApplied ? null : (params.get('limud') || hashParams.get('limud'));
+  const groupWanted = params.get('open');
+  const resumeRestored = (hashLinkApplied || limudWanted || groupWanted) ? false : restoreCurrentLesson();
+  initLessonTabs();
+  renderSidebar();
+  renderHero();
+  renderAboutEmptyState();
+
+  // Auth state — set up listener once auth.js has loaded.
+  // auth.js dispatches `bwc:auth-change` on login/logout from any tab.
+  window.addEventListener('bwc:auth-change', (ev) => {
+    const user = ev && ev.detail && ev.detail.user;
+    applyAuthState(user);
+  });
+  // 2026-08-07: sync-localstorage.js מושך מהשרת וממזג אחרי ההתחברות (אסינכרוני,
+  // מסתיים אחרי bwc:auth-change). בלי זה, לומד שנכנס ממכשיר חדש היה רואה 0 שיעורים
+  // עד רענון הדף.
+  // A position saved on another device arrives after login, i.e. after the
+  // page already rendered. Refresh the hero so the CTA points at it — but do
+  // NOT yank the player open underneath someone who is already reading.
+  // A quiet, dismissible offer respects whatever they are doing right now.
+  window.addEventListener('bwc:resume-ready', (ev) => {
+    const rec = ev && ev.detail && ev.detail.record;
+    if (typeof renderHero === 'function') renderHero();
+    if (!rec || !ev.detail.fromServer || currentLimud >= 0) return;
+    const label = formatResumeTime(rec.seconds || 0);
+    const playerOpen = document.getElementById('videoSection').classList.contains('show');
+
+    if (!playerOpen) {
+      if (label) showToast(`במכשיר אחר עצרת ב${label} — הכפתור בראש הדף ימשיך משם`);
+      return;
+    }
+    // The player already opened on the position THIS device remembered, and the
+    // server just said the learner actually moved on somewhere else. Leaving
+    // them inside the stale lesson is the bug they report as "it didn't
+    // remember". Correcting is only allowed while nothing is playing yet —
+    // once a video is running, whatever they chose to watch wins.
+    if (rec.key === currentLessonKey()) return;
+    let playing = false;
+    try { playing = !!(ytPlayer && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1); } catch (_) {}
+    if (playing) {
+      if (label) showToast(`במכשיר אחר עצרת בשיעור אחר (${label})`);
+      return;
+    }
+    if (!selectLessonByKey(rec.key)) return;
+    applyVariantIndex(rec.variant);
+    pendingResumeSeconds = rec.seconds || 0;
+    showPlayerNoAutoplay();
+    showToast(label ? `המשכנו מהמקום שעצרת בו במכשיר אחר — ${label}` : 'המשכנו מהשיעור שעצרת בו במכשיר אחר');
+  });
+  window.addEventListener('bwc:sync-done', (ev) => {
+    const merged = ev && ev.detail && ev.detail.merged;
+    completedLessons = Array.isArray(merged) ? merged : completedLessons;
+    if (typeof renderHero === 'function')      renderHero();
+    const searchEl = document.getElementById('lessonSearch');
+    if (typeof renderSidebar === 'function')   renderSidebar(searchEl ? searchEl.value : '');
+    if (typeof updateLessonNav === 'function') updateLessonNav();
+  });
+  // Also check current state (auth may have resolved before this handler attached).
+  // Cap retries at ~5s; the bwc:auth-change event above will catch any later changes.
+  let authInitRetries = 0;
+  const tryInit = () => {
+    if (window.bwcAuth && typeof window.bwcAuth.getUser === 'function') {
+      applyAuthState(window.bwcAuth.getUser());
+      if (typeof window.bwcAuth.ready === 'function') {
+        window.bwcAuth.ready().then(() => applyAuthState(window.bwcAuth.getUser()));
+      }
+    } else if (authInitRetries++ < 25) {
+      setTimeout(tryInit, 200);
+    }
+  };
+  tryInit();
+
+  // Deep link
+  // Show the player UI (without autoplay — browser autoplay blockers require a user gesture).
+  // The user still has to click the YouTube play button, but they see the right lesson immediately
+  // instead of staring at the hero/home view as if nothing happened.
+  function showPlayerNoAutoplay(){
+    if (!currentVideoId) return;
+    const sec = document.getElementById('videoSection');
+    // openPlayer() consumes pendingResumeSeconds, so a restored position lands
+    // as `start=` on the embed. No autoplay — the learner still presses play,
+    // but on the right lesson at the right minute instead of the hero.
+    openPlayer(false);
+    // אם הקישור ביקש טאב ספציפי (למשל #tab=practice) — הטאב מנצח את
+    // הגלילה לנגן, אחרת שתי גלילות מתחרות והלומד נוחת במקום הלא נכון.
+    // A note's time link (`&t=`) is about the video moment, so the player wins.
+    const wantsTab = window.LessonTabs && window.LessonTabs.current() !== 'about' &&
+                     !(Number.isFinite(hashSeconds) && hashSeconds > 0);
+    if (!wantsTab && sec) setTimeout(() => sec.scrollIntoView({behavior:'smooth', block:'center'}), 80);
+  }
+
+  let deepLinkApplied = hashLinkApplied;
+  if (params.has('module')) {
+    const mi = parseInt(params.get('module'));
+    const wi = parseInt(params.get('week') || '0');
+    const di = parseInt(params.get('day') || '0');
+    if (mi >= 0 && mi < MODULES.length) {
+      const mod = MODULES[mi];
+      if (wi < mod.weeks.length && di < mod.weeks[wi].days.length) {
+        selectLesson(mi, wi, di);
+        deepLinkApplied = true;
+        // `&v=` picks a specific instructor variant (e.g. the Tamar cut of a
+        // lesson that also has a Tzvika cut). Without it selectLesson always
+        // lands on variant 0, so the curated tracks could never open their own
+        // version. Clicking the rendered chip keeps the bar's active state and
+        // the variant logic in one place instead of duplicating it here.
+        applyVariantParam(mod.weeks[wi].days[di], params.get('v'));
+      }
+    }
+  } else if (params.has('seminar')) {
+    const si = parseInt(params.get('seminar'));
+    const pi = parseInt(params.get('part') || '0');
+    if (si >= 0 && si < SEMINARS.length && pi < SEMINARS[si].parts.length) {
+      selectSeminar(si, pi);
+      deepLinkApplied = true;
+    }
+  }
+  // A deep link is used once: a reload later stays on the lesson the learner moved to.
+  if (['module', 'seminar', 'limud', 'open'].some(k => params.has(k))) {
+    try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (_) {}
+  }
+  if (!deepLinkApplied && limudWanted && selectLimud(Number(limudWanted))) return;
+  if (!deepLinkApplied && groupWanted) { openGroup(groupWanted); return; }
+  if (deepLinkApplied) {
+    // Defer one tick so selectLesson/selectSeminar finished rendering (sidebar, crumb, tabs)
+    // before we hide the hero and reveal the player.
+    setTimeout(showPlayerNoAutoplay, 0);
+  } else if (resumeRestored) {
+    // THE ACTUAL RESUME. Only when there is a real position to return to:
+    // at least 30 seconds in. Below that bar the hero is the better landing —
+    // its CTA points at the same lesson anyway, so nothing is lost.
+    // A completion mark is deliberately NOT a blocker here: 45 seconds of
+    // playback marks a lesson complete, so requiring "not complete" meant
+    // abandoning the learner's real position on every lesson they actually
+    // watched. A lesson watched to its end holds no position at all.
+    const secs = pendingResumeSeconds || 0;
+    const key  = currentLessonKey();
+    const worthResuming = secs >= 30 && !!key;
+    if (worthResuming) {
+      const label = formatResumeTime(secs);
+      setTimeout(() => {
+        showPlayerNoAutoplay();
+        // Landing straight inside a video is only pleasant if the portal says
+        // why. Silent teleporting reads as a glitch.
+        if (label) showToast(`חזרנו לאיפה שעצרת — ${label}`);
+      }, 0);
+    }
+  }
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="js/supabase-config.js" defer></script>
+<script src="js/auth.js" defer></script>
+<script src="js/auth-modal.js" defer></script>
+<script src="js/sync-localstorage.js" defer></script>
+<!-- resume.js owns "המשך מאיפה שעצרת" (lesson + minute, local + server).
+     MUST load after auth.js + supabase-config.js — it subscribes to auth
+     changes to pull the position saved on another device. -->
+<script src="js/resume.js" defer></script>
+<!-- notes: store (local + cloud, migration 011) -> shared card UI -> lesson tab.
+     After auth.js + supabase-config.js + api-host.js. -->
+<script src="js/notes-store.js" defer></script>
+<script src="js/notes-ui.js" defer></script>
+<script src="js/lesson-notes.js" defer></script>
+<script src="js/global-nav.js?v=8" defer></script>
+<script src="js/limud-core.js?v=1" defer></script>
+<script src="js/limud.js?v=6" defer></script>
+<script src="js/credit-stamp.js" defer></script>
+
+<!-- FIX-ENGINE: מנוע תיקונים (פיגום נשלף; מזריק CSS+UI לבד). הסרה = מחיקת שורה זו + js/fix-engine.js + החזרת תגיות data-area/data-src. כיבוי בזמן ריצה: localStorage 'fixEngine.enabled'='false'. -->
+<script src="js/fix-engine.js?v=3" data-project="business-without-competitors"></script>
+</body>
+</html>

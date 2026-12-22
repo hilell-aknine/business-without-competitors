@@ -97,7 +97,7 @@
     if (hasExplicitChoice(type, idx)) {
       return isOpen(type, idx, true);
     }
-    return true;
+    return false;
   }
 
   /**

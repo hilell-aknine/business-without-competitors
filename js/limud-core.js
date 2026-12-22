@@ -1,4 +1,4 @@
-/* limud-core.js: the practice part of לימוד 10X, shared by js/limud.js (a module)
+/* limud-core.js: the practice part of לימוד 10X, shared by js/limud.js (a module, in course.html)
    and js/private-course.js (a practice lesson in a private course). It draws the
    model and its steps, the checklist, and the three practice paths with the AI
    teacher. Extracted from js/limud.js on 2026-12-22. Holds no course content.
