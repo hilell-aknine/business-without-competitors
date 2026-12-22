@@ -9,7 +9,7 @@ const SEMINARS = [
         icon: 'fa-rocket',
         parts: [
             { title: 'חלק א׳', videoId: '3m_uXrZ3tu0', origVideoId: 'xiOdeSKL5yQ' },
-            { title: 'חלק ב׳', videoId: 'g6274N0WWHY' }
+            { title: 'חלק ב׳', videoId: 'qTAghibkbvY', origVideoId: 'g6274N0WWHY' }
         ],
         presentationUrl: 'https://docs.google.com/presentation/d/166_NWujaCTtYkGfJYD5RXSKn5wdpXjku/edit?usp=sharing&ouid=105866972918707903553&rtpof=true&sd=true'
     },
