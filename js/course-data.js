@@ -19,7 +19,7 @@ const SEMINARS = [
         description: 'צלילה עמוקה לתוך המתודולוגיה האטומית — איך כל רכיב בעסק שלכם מתחבר למערכת אחת חזקה שמייצרת תוצאות מצטברות ובלתי ניתנות לחיקוי.',
         icon: 'fa-atom',
         parts: [
-            { title: 'חלק א׳', videoId: 'Nmmc2UQ2Iwc' },
+            { title: 'חלק א׳', videoId: 'K-l5LC_jWmk', origVideoId: 'Nmmc2UQ2Iwc' },
             { title: 'חלק ב׳', videoId: 'ii2h4PKEgjo' },
             { title: 'חלק ג׳', videoId: 'CHEQ8f9b3Is' }
         ],
