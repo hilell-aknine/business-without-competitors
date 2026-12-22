@@ -48,7 +48,7 @@ async function newContext(options) {
   });
   return ctx;
 }
-async function open(url, { width = 1366, theme = 'light', wait = '.lib-item' } = {}) {
+async function open(url, { width = 1366, theme = 'light', wait = '.shelf-book.is-active' } = {}) {
   const ctx = await newContext({ viewport: { width, height: 850 } });
   await ctx.addInitScript(t => localStorage.setItem('bwc-theme', t), theme);
   const page = await ctx.newPage();
@@ -63,7 +63,27 @@ async function open(url, { width = 1366, theme = 'light', wait = '.lib-item' } =
 const shot = (page, name) => SHOTS ? page.screenshot({ path: path.join(SHOTS, name + '.png'), fullPage: true }) : null;
 const settle = (page) => page.waitForTimeout(1200);
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-const titles = (page) => page.$$eval('.lib-cover__title', a => a.map(e => e.textContent).join('|'));
+// Our own items; the books of MindSet stand on both sides of them.
+const OWN = '.shelf-book:not([data-book^="ms-"])';
+const titles = (page) => page.$$eval(OWN + ' .lib-cover__title', a => a.map(e => e.textContent).join('|'));
+const active = (page) => page.getAttribute('.shelf-book.is-active', 'data-book');
+const count = (page, sel) => page.locator(sel).count();
+// How far the open book is from the middle of the shelf.
+const off = (page) => page.evaluate(() => { const t = document.getElementById('shelfTrack').getBoundingClientRect(), r = document.querySelector('.shelf-book.is-active').getBoundingClientRect(); return Math.abs(Math.round(r.left + r.width / 2 - t.left - t.width / 2)); });
+async function pick(page, id) {      // step by step, as a reader would
+  for (let n = 0; n < 40 && await active(page) !== id; n++) {
+    const [at, to] = await page.evaluate(id => { const b = [...document.querySelectorAll('.shelf-book')]; return [b.findIndex(e => e.classList.contains('is-active')), b.findIndex(e => e.dataset.book === id)]; }, id);
+    await page.evaluate(d => document.getElementById(d > 0 ? 'shelfNext' : 'shelfPrev').click(), to - at);
+    await page.waitForTimeout(450);
+  }
+  await page.waitForTimeout(500);
+}
+// What the panel under the shelf says of each of our items.
+async function panels(page) {
+  const ids = await page.$$eval(OWN, a => a.map(e => e.dataset.book)), out = {};
+  for (const id of ids) { await pick(page, id); out[id] = { lock: await count(page, '#shelfInfo .fa-lock'), sw: await count(page, '#shelfInfo [data-switch]') }; }
+  return Object.values(out);
+}
 
 async function looks(A) {
   const expect = { guest: 'עסק ללא מתחרים', user: 'עסק ללא מתחרים|הרגלים קטנים', admin: 'עסק ללא מתחרים|שיחת מכירה רגועה|Limitless|הרגלים קטנים' };
@@ -75,10 +95,16 @@ async function looks(A) {
     ok(!await overflow(p), `${L}: no sideways scroll`);
     ok(await p.isVisible('#libLogin') === (role === 'guest'), `${L}: login button only for a guest`);
     ok(await p.isVisible('#libNext') === (role !== 'guest'), `${L}: continue card only when signed in`);
-    ok(await p.locator('[data-more]').count() === (role === 'admin' ? 3 : 0), `${L}: the switch is only for the admin`);
-    ok(await p.locator('.lib-meta .fa-lock').count() === (role === 'admin' ? 2 : 0), `${L}: lock on private cards`);
-    ok(!await p.isVisible('#libTools'), `${L}: no search with few items`);
+    ok(await count(p, '.shelf-book[data-book^="ms-"]') === 22 && await count(p, '.shelf-book.is-active') === 1, `${L}: MindSet's books are there, one book is open`);
+    ok(await off(p) <= 1 && !/^ms-/.test(await active(p)), `${L}: opens on one of ours, in the middle`);
+    const ms = await p.getAttribute('[data-book="ms-grit"] .shelf-hit', 'href');
+    ok(ms === `https://mindset-omega.vercel.app/${role === 'admin' ? 'book' : 'preview'}/grit`, `${L}: MindSet address ${ms}`);
     await shot(p, `${role}-${width}-${theme}`);
+    if (theme === 'light') {
+      const all = await panels(p);
+      ok(all.filter(x => x.sw).length === (role === 'admin' ? 3 : 0), `${L}: the switch is only for the admin`);
+      ok(all.filter(x => x.lock).length === (role === 'admin' ? 2 : 0), `${L}: lock on private items`);
+    }
     await p.context().close();
   }))));
 }
@@ -94,9 +120,10 @@ async function continueCard(A) {
   ok(!await overflow(a), 'private-course: no sideways scroll');
   await shot(a, 'private-course-1366');
   await a.click('.pc-back');
-  await a.waitForSelector('.lib-item');
+  await a.waitForSelector('.shelf-book.is-active');
   ok(new URL(a.url()).pathname === '/index.html', 'the back link returns to the library');
-  await a.click('.lib-link[href*="demo-habits"]');
+  await pick(a, 'demo-habits');
+  await a.click('.shelf-book.is-active .shelf-hit');
   await a.waitForSelector('#pcLessonTitle:not(:empty)');
   ok(!await a.isVisible('#pcBadge'), 'an open course has no private badge');
   await a.click('.pc-back');
@@ -119,33 +146,27 @@ async function continueCard(A) {
 async function visibilitySwitch(B) {
   const a = await open(`${B}/?as=admin`, { width: 390 });
   await settle(a);
-  const btn = a.locator('[aria-controls="libMenu-demo-sales"]');
+  await pick(a, 'demo-sales');
+  const btn = a.locator('#shelfInfo [data-switch="demo-sales"]');
   const user = async () => { const u = await open(`${B}/?as=user`); await settle(u); const t = await titles(u); await u.context().close(); return t; };
   await btn.click();
-  await a.waitForTimeout(150);
-  await shot(a, 'switch-menu-390');
-  await a.click('#libMenu-demo-sales button');
   ok(await a.isVisible('#libDialog') && /שיחת מכירה רגועה/.test(await a.innerText('#libDialog')), 'opening asks first, with the name');
   await shot(a, 'switch-confirm-390');
   await a.click('#libDialogNo');
   ok(!await a.isVisible('#libDialog') && !/שיחת מכירה/.test(await user()), 'cancel changes nothing');
   // the same with the keyboard only
-  ok(await btn.evaluate(e => e === document.activeElement), 'cancel returns the focus to the card button');
+  ok(await btn.evaluate(e => e === document.activeElement), 'cancel returns the focus to the button');
   await a.keyboard.press('Enter');
-  ok(await btn.getAttribute('aria-expanded') === 'true', 'keyboard: Enter opens the menu');
-  await a.keyboard.press('Escape');
-  ok(await btn.getAttribute('aria-expanded') === 'false', 'keyboard: Escape closes the menu');
-  await a.keyboard.press('Enter'); await a.keyboard.press('Tab'); await a.keyboard.press('Enter');
   ok(await a.locator('#libDialogNo').evaluate(e => e === document.activeElement), 'keyboard: the safe button has the focus');
   await a.keyboard.press('Escape');
   await a.waitForTimeout(100);
   ok(!await a.isVisible('#libDialog') && !/שיחת מכירה/.test(await user()), 'keyboard: Escape cancels');
-  await btn.click(); await a.click('#libMenu-demo-sales button'); await a.click('#libDialogYes');
+  await btn.click(); await a.click('#libDialogYes');
   await a.waitForFunction(() => /פתוח עכשיו/.test(document.getElementById('libNote').textContent));
-  ok(await a.locator('.lib-meta .fa-lock').count() === 1, 'after opening, the lock is gone');
-  ok(await btn.evaluate(e => e === document.activeElement), 'after opening, the focus is back on the card');
+  ok(await count(a, '#shelfInfo .fa-lock') === 0 && await active(a) === 'demo-sales', 'after opening, the lock is gone and the book stays open');
+  ok(await btn.evaluate(e => e === document.activeElement), 'after opening, the focus is back on the button');
   ok(/שיחת מכירה/.test(await user()), 'after opening, an ordinary user sees it');
-  await btn.click(); await a.click('#libMenu-demo-sales button');
+  await btn.click();
   await a.waitForFunction(() => /שוב פרטי/.test(document.getElementById('libNote').textContent));
   ok(!/שיחת מכירה/.test(await user()), 'back to private hides it again');
   ok(!a.problems.length, 'switch: clean console ' + a.problems.join(' ; '));
@@ -156,23 +177,41 @@ async function search(C) {
   await Promise.all([390, 1366].map(async width => {
     const p = await open(`${C}/?as=admin`, { width });
     await settle(p);
-    ok(await p.isVisible('#libTools') && await p.locator('.lib-item').count() === 8, `${width}: 8 items bring the search`);
+    ok(await p.isVisible('#libTools') && await count(p, OWN) === 8, `${width}: 8 items of ours, and the search`);
     ok(!await overflow(p), `${width}: 8 items, no sideways scroll`);
     await shot(p, `many-${width}`);
     await p.fill('#libSearch', 'קוויק');
     ok(await titles(p) === 'Limitless', 'search by author');
     await p.fill('#libSearch', 'אין דבר כזה');
     ok(await p.isVisible('.lib-empty'), 'an empty result says so');
+    ok(!await p.isVisible('#libShelf'), 'and no empty shelf');
+    await p.fill('#libSearch', 'טולה');
+    ok(await count(p, '.shelf-book') === 1 && await active(p) === 'ms-power-of-now' && await off(p) <= 1, 'search finds a MindSet book, in the middle');
     await p.fill('#libSearch', '');
-    await p.selectOption('#libStatus', 'done');
-    ok(await titles(p) === 'לישון טוב', 'filter: finished');
-    await p.selectOption('#libStatus', 'mid');
-    ok(await titles(p) === 'עסק ללא מתחרים|Limitless', 'filter: in the middle');
-    await p.selectOption('#libStatus', '');
-    ok((await p.$$eval('.lib-shelf h2', a => a.map(e => e.textContent))).pop() === 'עוד בספרייה', 'items without a topic are on the last shelf');
+    const topics = await p.$$eval('[data-topic]', a => a.map(e => e.textContent));
+    ok(topics[0] === 'הכול' && topics.at(-1) === 'עוד בספרייה', 'topics: all first, items without a topic last');
+    await p.click('[data-topic="כסף"]'); await p.waitForTimeout(500);
+    ok(await count(p, '.shelf-book[data-book^="ms-"]') === 3 && await off(p) <= 1 && await p.getAttribute('[data-topic="כסף"]', 'aria-pressed') === 'true', 'a topic shows only its books');
+    await p.click('[data-topic=""]'); await p.waitForTimeout(500);
+    ok(await count(p, '.shelf-book') === 30, 'and back to all');
     ok(!p.problems.length, 'search: clean console ' + p.problems.join(' ; '));
     await p.context().close();
   }));
+}
+
+async function hands(A) {
+  const p = await open(`${A}/?as=admin`); await settle(p);
+  const box = await p.locator('#shelfTrack').boundingBox(), y = box.y + 180, before = p.url(), was = await active(p);
+  const nth = async d => { const i = await p.$$eval('.shelf-book', a => a.findIndex(e => e.classList.contains('is-active'))); return p.locator('.shelf-hit').nth(i + d); };
+  await (await nth(3)).click(); await p.waitForTimeout(1000);
+  ok(await active(p) !== was && await off(p) <= 1 && p.url() === before, 'click on a closed book brings it out, and opens nothing');
+  const a = await active(p);
+  await p.mouse.move(500, y); await p.mouse.down(); await p.mouse.move(760, y, { steps: 8 }); await p.mouse.up(); await p.waitForTimeout(1000);
+  ok(await active(p) !== a && await off(p) <= 1 && p.url() === before, 'dragging moves the shelf, and opens nothing');
+  await p.setViewportSize({ width: 900, height: 800 }); await p.waitForTimeout(400);
+  ok(await off(p) <= 1, 'the open book stays in the middle when the window changes');
+  ok(!p.problems.length, 'hands: clean console ' + p.problems.join(' ; '));
+  await p.context().close();
 }
 
 async function links(A) {
@@ -213,7 +252,7 @@ async function authHashes() {
       return r.fulfill({ status: 200, headers, contentType: 'application/json', body: /auth\/v1\/user/.test(u) ? JSON.stringify(user) : /is_admin/.test(u) ? 'false' : '[]' });
     });
     await page.goto('https://site.test/' + hash);
-    await page.waitForSelector('.lib-item', { timeout: 20000 });
+    await page.waitForSelector('.shelf-book.is-active', { timeout: 20000 });
     await page.waitForTimeout(800);
     const out = { url: page.url(), signedIn: await page.evaluate(() => !!window.bwcAuth.getUser()), guest: await page.isVisible('#libGuest'), errors };
     await ctx.close();
@@ -229,8 +268,8 @@ async function authHashes() {
 async function before018(D) {
   const p = await open(`${D}/?as=admin`);
   await settle(p);
-  ok(await p.locator('.lib-item').count() === 4 && await p.locator('.lib-meta .fa-lock').count() === 3, 'before 018: every database item is shown as private');
-  ok(await p.locator('[data-more]').count() === 0, 'before 018: no switch');
+  ok(await count(p, OWN) === 4 && (await panels(p)).filter(x => x.lock).length === 3, 'before 018: every database item is shown as private');
+  ok((await panels(p)).every(x => !x.sw), 'before 018: no switch');
   ok(!p.problems.length, 'before 018: clean console ' + p.problems.join(' ; '));
   await shot(p, 'before-018-1366');
   await p.context().close();
@@ -244,10 +283,14 @@ async function keyboardAndLogin(A) {
     await p.keyboard.press('Tab');
     const f = await p.evaluate(() => { const e = document.activeElement; return { id: e.id || e.className, ring: getComputedStyle(e).outlineStyle !== 'none' }; });
     seen.push(f);
-    if (f.id === 'lib-link') break;
+    if (f.id === 'shelf-hit') break;
   }
-  const own = seen.filter(f => /^lib/.test(f.id));
-  ok(own.map(f => f.id).join() === 'libLogin,lib-link' && own.every(f => f.ring), 'Tab reaches the login button and the card, with a visible ring ' + JSON.stringify(own));
+  const own = seen.filter(f => /^(libLogin|shelf-hit)$/.test(f.id));
+  ok(own.map(f => f.id).join() === 'libLogin,shelf-hit' && own.every(f => f.ring), 'Tab reaches the login button and the card, with a visible ring ' + JSON.stringify(own));
+  const was = await active(p);
+  await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(500);
+  const now = await p.evaluate(() => document.activeElement.closest('.shelf-book').dataset.book);
+  ok(now !== was && now === await active(p) && await off(p) <= 1, 'arrow: the next book opens and has the focus');
   await p.click('#libLogin');
   await p.fill('#bwcAuthEmail', 'user@preview.local'); await p.fill('#bwcAuthPw', '123456');
   await p.click('.bwc-auth-submit');
@@ -275,7 +318,7 @@ try {
   const run = (name, f) => f().catch(e => ok(false, `${name}: ${e.message.split('\n').slice(0, 3).join(' ')}`));
   await Promise.all([
     run('looks', () => looks(A)), run('continue', () => continueCard(A)), run('switch', () => visibilitySwitch(B)), run('search', () => search(C)),
-    run('links', () => links(A)), run('auth', authHashes), run('before 018', () => before018(D)), run('keyboard', () => keyboardAndLogin(A)), run('pages', () => otherPages(A)),
+    run('links', () => links(A)), run('hands', () => hands(A)), run('auth', authHashes), run('before 018', () => before018(D)), run('keyboard', () => keyboardAndLogin(A)), run('pages', () => otherPages(A)),
   ]);
 } finally {
   await browser.close();

@@ -35,29 +35,35 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/css/design-tokens.css">
 <link rel="stylesheet" href="css/global-nav.css?v=6">
-<link rel="stylesheet" href="css/library-home.css?v=1">
-  <link rel="stylesheet" href="css/course-themes.css?v=1">
+<link rel="stylesheet" href="css/library-home.css?v=2">
+  <link rel="stylesheet" href="css/course-themes.css?v=2">
 </head>
 <body>
 <header class="gnav" data-page="library"></header>
 
 <main class="lib">
-  <h1 class="lib-h1">הספרייה</h1>
+  <div class="lib-top">
+    <h1 class="lib-h1">הספרייה</h1>
+    <div id="libTools" class="lib-tools" hidden>
+      <input type="search" id="libSearch" placeholder="חיפוש בספרייה" aria-label="חיפוש בספרייה" autocomplete="off">
+    </div>
+  </div>
   <div id="libGuest" class="lib-guest" hidden>
     <p>מתחברים, וממשיכים כל פעם מאיפה שעצרתם.</p>
     <button type="button" class="lib-btn" id="libLogin">התחברות</button>
   </div>
   <section id="libNext" aria-label="ממשיכים מכאן" hidden></section>
-  <div id="libTools" class="lib-tools" hidden>
-    <input type="search" id="libSearch" placeholder="חיפוש בספרייה" aria-label="חיפוש בספרייה" autocomplete="off">
-    <select id="libStatus" aria-label="סינון לפי התקדמות">
-      <option value="">הכול</option>
-      <option value="new">עוד לא התחלתי</option>
-      <option value="mid">באמצע</option>
-      <option value="done">סיימתי</option>
-    </select>
-  </div>
-  <div id="libShelves" aria-busy="true"></div>
+  <div id="libTopics" class="lib-topics" role="group" aria-label="נושאים" hidden></div>
+  <section id="libShelf" class="shelf" aria-busy="true" aria-label="המדף" hidden>
+    <div class="shelf-room">
+      <ul id="shelfTrack" class="shelf-track"></ul>
+      <div class="shelf-plank" aria-hidden="true"></div>
+    </div>
+    <button type="button" class="shelf-arrow shelf-arrow--prev" id="shelfPrev" aria-label="הספר הקודם"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <div id="shelfInfo" class="shelf-info"></div>
+    <button type="button" class="shelf-arrow shelf-arrow--next" id="shelfNext" aria-label="הספר הבא"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  </section>
+  <p id="libEmpty" class="lib-empty" hidden>לא נמצא כאן כלום. אפשר לנסות מילה אחרת.</p>
   <p id="libNote" class="lib-note" role="status"></p>
 </main>
 
@@ -79,6 +85,7 @@
 <script src="js/sync-localstorage.js" defer></script>
 <script src="js/resume.js" defer></script>
 <script src="js/global-nav.js?v=8" defer></script>
-<script src="js/library-home.js?v=2" defer></script>
+<script src="js/mindset-books.js?v=1" defer></script>
+<script src="js/library-home.js?v=3" defer></script>
 </body>
 </html>

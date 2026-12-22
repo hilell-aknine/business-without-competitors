@@ -25,6 +25,7 @@
   var rows = [];                      // private_courses
   var progress = {};                  // course id -> {done: {ord: true}, at}
   var canSwitch = {};                 // course id -> true
+  var admin = false;
   var courseAt = '';                  // last completed lesson of the built-in course
   var next = null;                    // what the continue card shows
   var shown = {};                     // element id -> html on screen
@@ -96,12 +97,24 @@
     };
   }
 
+  function mindsetItem(b) {
+    return {
+      id: 'ms-' + b.id, title: b.title, author: b.author, kind: 'book', topic: b.topic, about: b.about, cloth: b.cloth,
+      open: true, outside: true, // Without an account there, /book sends to the home page; /preview opens a first lesson.
+      href: 'https://mindset-omega.vercel.app/' + (admin ? 'book/' : 'preview/') + encodeURIComponent(b.id),
+      lessons: [], done: {}, count: b.lessons, at: 0,
+    };
+  }
+
   function items() {
     var list = rows.slice().sort(function (a, b) { return (a.sort_order || 0) - (b.sort_order || 0); }).map(rowItem);
     list.unshift(mainItem());
+    // Our own stand in the middle of the shelf, with books on both sides.
+    var more = (window.MINDSET_BOOKS || []).map(mindsetItem), half = Math.floor(more.length / 2);
+    list = more.slice(0, half).concat(list, more.slice(half));
     list.forEach(function (it, i) {
       it.tone = i % 4;
-      it.total = it.lessons.length;
+      it.total = it.count || it.lessons.length;
       it.doneN = it.lessons.filter(function (l) { return it.done[l.key]; }).length;
       it.status = it.total && it.doneN >= it.total ? 'done' : it.doneN ? 'mid' : 'new';
     });
@@ -139,44 +152,160 @@
     return kind + ' · ' + it.total + ' שיעורים';
   }
 
-  function card(it) {
+  function book(it) {
+    var cloth = it.cloth == null ? '' : ' lib-cloth lib-cloth--' + it.cloth;
+    var course = esc(it.id || 'main');
     var pct = it.total ? it.doneN / it.total * 100 : 0;
-    var menuId = 'libMenu-' + it.id;
-    return '<li class="lib-item">' +
-      '<a class="lib-link" href="' + esc(it.href) + '">' +
-        '<span class="lib-stand"><span class="lib-cover lib-cover--' + it.tone + '" data-course="' + esc(it.id || 'main') + '">' +
-          '<span class="lib-cover__title' + (it.title.length > 26 ? ' is-long' : '') + '">' + esc(it.title) + '</span>' +
-          (it.author ? '<span class="lib-cover__author">' + esc(it.author) + '</span>' : '') +
-          art(it) +
-        '</span></span>' +
-        '<span class="lib-meta">' +
-          (it.open ? '' : '<i class="fa-solid fa-lock" aria-hidden="true"></i><span class="lib-sr">פרטי. </span>') +
-          esc(progressText(it)) + '</span>' +
-        (pct ? '<span class="lib-bar" aria-hidden="true"><span style="inline-size:' + pct.toFixed(1) + '%"></span></span>' : '') +
-      '</a>' +
-      (canSwitch[it.id]
-        ? '<button type="button" class="lib-more" data-more aria-expanded="false" aria-controls="' + esc(menuId) + '" aria-label="אפשרויות: ' + esc(it.title) + '"><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></button>' +
-          '<div class="lib-menu" id="' + esc(menuId) + '" hidden><button type="button" data-switch="' + esc(it.id) + '">' + (it.open ? 'להחזיר לפרטי' : 'לפתוח לכולם') + '</button></div>'
-        : '') +
-    '</li>';
+    return '<li class="shelf-book" data-book="' + course + '"><div class="shelf-push"><div class="shelf-box">' +
+      '<span class="shelf-face lib-cover lib-cover--' + it.tone + cloth + '" data-course="' + course + '" aria-hidden="true">' +
+        '<span class="lib-cover__title' + (it.title.length > 26 ? ' is-long' : '') + '">' + esc(it.title) + '</span>' +
+        (it.author ? '<span class="lib-cover__author">' + esc(it.author) + '</span>' : '') + art(it) + '</span>' +
+      '<span class="shelf-spine lib-cover--' + it.tone + cloth + '" data-spine="' + course + '" aria-hidden="true">' +
+        (pct ? '<span class="shelf-fill" style="block-size:' + pct.toFixed(1) + '%"></span>' : '') +
+        '<span class="shelf-spine__title">' + esc(it.title) + '</span></span>' +
+      '</div></div>' +
+      // The click sits on a flat link: a face turned 90 degrees has almost no area to hit.
+      '<a class="shelf-hit" href="' + esc(it.href) + '"' + (it.outside ? ' target="_blank" rel="noopener"' : '') + '>' +
+        '<span class="lib-sr">' + esc(it.title + (it.author ? ', ' + it.author : '') + '. ' + progressText(it)) + '</span></a></li>';
   }
 
-  function renderShelves(list) {
-    var q = $('libSearch').value.trim().toLowerCase();
-    var status = $('libStatus').value;
-    var many = list.length > MANY;
-    $('libTools').hidden = !many;
-    if (many) list = list.filter(function (it) {
-      return (!status || it.status === status) &&
+  function panel(it, i, n) {
+    var pct = it.total ? it.doneN / it.total * 100 : 0;
+    return '<div class="shelf-info__text"><h2>' + esc(it.title) + '</h2>' +
+      '<p class="lib-meta">' + (it.open ? '' : '<i class="fa-solid fa-lock" aria-hidden="true"></i> פרטי · ') +
+        esc((it.author ? it.author + ' · ' : '') + progressText(it)) + '</p>' +
+      (it.about ? '<p class="shelf-info__about">' + esc(it.about) + '</p>' : '') +
+      (pct ? '<span class="lib-bar" aria-hidden="true"><span style="inline-size:' + pct.toFixed(1) + '%"></span></span>' : '') + '</div>' +
+      '<div class="shelf-info__do"><a class="lib-btn" href="' + esc(it.href) + '"' + (it.outside ? ' target="_blank" rel="noopener"' : '') + '>' +
+        (it.outside ? 'לפתוח במיינדסט' : it.doneN ? 'להמשיך ללמוד' : 'לפתוח') + '</a>' +
+      (canSwitch[it.id] ? '<button type="button" class="lib-btn lib-btn--quiet" data-switch="' + esc(it.id) + '">' + (it.open ? 'להחזיר לפרטי' : 'לפתוח לכולם') + '</button>' : '') + '</div>';
+  }
+
+  /* --------------------------------------------------------------- shelf
+     The 3D shelf of MindSet: closed books show their spine, the one in the
+     middle comes forward and turns its cover. Three things keep it smooth:
+     a book's place never changes width (neighbours move by transform only),
+     every book has its own perspective, and the click is on a flat link. */
+  var topic = '';
+  var onShelf = [];
+  var activeId = null;
+  var holding = false;                // our own jump, not the reader's scroll
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function places() { return Array.prototype.slice.call(document.querySelectorAll('.shelf-book')); }
+  function offset(el) {
+    var t = $('shelfTrack').getBoundingClientRect(), r = el.getBoundingClientRect();
+    return r.left + r.width / 2 - (t.left + t.width / 2);
+  }
+  function setActive(i) {
+    var it = onShelf[i];
+    if (!it) return;
+    activeId = it.id;
+    places().forEach(function (el, n) {
+      el.classList.toggle('is-active', n === i);
+      el.classList.toggle('is-before', n < i);
+      el.classList.toggle('is-after', n > i);
+      el.querySelector('.shelf-hit').tabIndex = n === i ? 0 : -1;   // one Tab stop, arrows move
+    });
+    put('shelfInfo', panel(it, i, onShelf.length));
+  }
+  function center(i, jump) {
+    var el = places()[i];
+    if (el) $('shelfTrack').scrollBy({ left: offset(el), behavior: jump || still.matches ? 'instant' : 'smooth' });
+  }
+  function activeIndex() { return onShelf.findIndex(function (x) { return x.id === activeId; }); }
+  function nearest() {
+    var best = 0, d = Infinity;
+    places().forEach(function (el, i) { var o = Math.abs(offset(el)); if (o < d) { d = o; best = i; } });
+    return best;
+  }
+
+  function renderShelves(all) {
+    var topics = [];
+    all.forEach(function (it) { if (topics.indexOf(it.topic) === -1) topics.push(it.topic); });
+    topics.sort(function (a, b) { return (a === OTHER) - (b === OTHER); });
+    if (topics.indexOf(topic) === -1) topic = '';
+    var many = all.length > MANY;
+    $('libTools').hidden = $('libTopics').hidden = !many;
+    put('libTopics', [''].concat(topics).map(function (t) {
+      return '<button type="button" data-topic="' + esc(t) + '" aria-pressed="' + (t === topic) + '">' + esc(t || 'הכול') + '</button>';
+    }).join(''));
+
+    var q = many ? $('libSearch').value.trim().toLowerCase() : '';
+    var list = all.filter(function (it) {
+      return (!many || !topic || it.topic === topic) &&
         (!q || [it.title, it.author, it.topic, KINDS[it.kind]].join(' ').toLowerCase().indexOf(q) !== -1);
     });
-    var topics = [];
-    list.forEach(function (it) { if (topics.indexOf(it.topic) === -1) topics.push(it.topic); });
-    topics.sort(function (a, b) { return (a === OTHER) - (b === OTHER); });
-    put('libShelves', topics.map(function (t) {
-      return '<section class="lib-shelf"><h2>' + esc(t) + '</h2><ul>' +
-        list.filter(function (it) { return it.topic === t; }).map(card).join('') + '</ul></section>';
-    }).join('') || '<p class="lib-empty">לא נמצא כאן כלום. אפשר לנסות מילה אחרת.</p>');
+    $('libShelf').hidden = !list.length;
+    $('libEmpty').hidden = !!list.length;
+    var same = onShelf.map(function (x) { return x.id; }).join() === list.map(function (x) { return x.id; }).join();
+    onShelf = list;
+    if (!list.length) return;
+    put('shelfTrack', list.map(book).join(''));
+    var i = same ? activeIndex() : -1;
+    if (i < 0) {      // the last one studied, else the first of ours, else the middle
+      var recent = list.filter(function (x) { return x.at; }).sort(function (a, b) { return b.at - a.at; })[0];
+      i = recent ? list.indexOf(recent) : list.findIndex(function (x) { return !x.outside; });
+      if (i < 0) i = Math.floor(list.length / 2);
+    }
+    setActive(i);
+    // Safari snaps back to the first book when the list is new, so once more
+    // after it has laid the shelf out.
+    holding = true;
+    center(i, true);
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      center(activeIndex(), true);
+      requestAnimationFrame(function () { holding = false; });
+    }); });
+  }
+
+  function wireShelf() {
+    var track = $('shelfTrack'), waiting = 0;
+    track.addEventListener('scroll', function () {
+      if (waiting) return;
+      waiting = requestAnimationFrame(function () { waiting = 0; if (holding) return; var i = nearest(); if (onShelf[i] && onShelf[i].id !== activeId) setActive(i); });
+    }, { passive: true });
+    // Dragging with a mouse; a finger scrolls by itself.
+    var from = null, dragged = false;
+    track.addEventListener('pointerdown', function (e) { dragged = false; if (e.pointerType === 'mouse' && e.button === 0) from = { x: e.clientX, at: track.scrollLeft }; });
+    window.addEventListener('pointermove', function (e) {
+      if (!from) return;
+      if (Math.abs(e.clientX - from.x) > 5) { dragged = true; track.classList.add('is-dragged'); }
+      if (dragged) track.scrollLeft = from.at - (e.clientX - from.x);
+    });
+    window.addEventListener('pointerup', function () {
+      if (!from) return;
+      from = null;
+      if (dragged) { center(nearest()); setTimeout(function () { track.classList.remove('is-dragged'); }, 350); }
+    });
+    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    track.addEventListener('click', function (e) {
+      var el = e.target.closest('.shelf-book');
+      if (!el) return;
+      if (dragged) { e.preventDefault(); dragged = false; return; }
+      if (e.ctrlKey || e.metaKey || e.detail === 0) return;      // Enter is only possible on the open one
+      if (!el.classList.contains('is-active')) { e.preventDefault(); center(places().indexOf(el)); }
+    });
+    track.addEventListener('keydown', function (e) {
+      var step = { ArrowLeft: 1, ArrowRight: -1 }[e.key];
+      var i = activeIndex() + step;
+      if (!step || !onShelf[i]) return;
+      e.preventDefault();
+      setActive(i);
+      places()[i].querySelector('.shelf-hit').focus({ preventScroll: true });
+      center(i, true);
+    });
+    $('shelfPrev').addEventListener('click', function () { center(Math.max(0, activeIndex() - 1)); });
+    $('shelfNext').addEventListener('click', function () { center(Math.min(onShelf.length - 1, activeIndex() + 1)); });
+    window.addEventListener('resize', function () { center(activeIndex(), true); });
+    $('libTopics').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-topic]');
+      if (!b) return;
+      topic = b.getAttribute('data-topic');
+      render();
+      var again = $('libTopics').querySelector('[aria-pressed="true"]');
+      if (again) again.focus({ preventScroll: true });
+    });
   }
 
   // The lesson to open: the last one opened if it is not done, else the first
@@ -230,7 +359,7 @@
     $('libGuest').hidden = !!user;
     renderNext(list);
     renderShelves(list);
-    $('libShelves').setAttribute('aria-busy', 'false');
+    $('libShelf').setAttribute('aria-busy', 'false');
   }
 
   /* ---------------------------------------------------------------- load */
@@ -241,7 +370,7 @@
     if (loadedFor === id) return;
     loadedFor = id;
     user = u || null;
-    rows = []; progress = {}; canSwitch = {}; courseAt = ''; next = null;
+    rows = []; progress = {}; canSwitch = {}; admin = false; courseAt = ''; next = null;
     note('');
     if (!user) { render(); return; }
 
@@ -261,6 +390,7 @@
         c.done[p.ord] = true;
         if (time(p.completed_at) > time(c.at)) c.at = p.completed_at;
       });
+      admin = r[3].data === true;
       // The switch needs an admin, a grant, and migration 018 in place.
       if (r[3].data === true) (r[2].data || []).forEach(function (a) {
         if (rows.some(function (c) { return c.id === a.course_id && c.visibility; })) canSwitch[a.course_id] = true;
@@ -272,18 +402,8 @@
   }
 
   /* -------------------------------------------------------------- switch */
-  function closeMenus(focusBack) {
-    var b = document.querySelector('[data-more][aria-expanded="true"]');
-    if (!b) return;
-    b.setAttribute('aria-expanded', 'false');
-    b.nextElementSibling.hidden = true;
-    if (focusBack) b.focus();
-  }
-
   var pending = null;
-  function moreButton(id) {
-    return document.querySelector('[aria-controls="' + (window.CSS && CSS.escape ? CSS.escape('libMenu-' + id) : 'libMenu-' + id) + '"]');
-  }
+  function switchButton() { return $('shelfInfo').querySelector('[data-switch]'); }
   function askSwitch(id) {
     var row = rows.find(function (c) { return c.id === id; });
     if (!row) return;
@@ -301,34 +421,26 @@
       note(value === 'open' ? '״' + row.title + '״ פתוח עכשיו לכל מי שנרשם.' : '״' + row.title + '״ שוב פרטי.');
       render();
     }).catch(function () { note(plain ? 'אי אפשר לפתוח עדיין: חומר הרקע של המורה בקורס הזה לא מוצפן.' : 'השינוי לא נשמר. כדאי לנסות שוב.'); })
-      .then(function () { var b = moreButton(row.id); if (b) b.focus(); });
+      .then(function () { var b = switchButton(); if (b) b.focus(); });
   }
 
   /* -------------------------------------------------------------- wiring */
   function boot() {
     $('libSearch').addEventListener('input', render);
-    $('libStatus').addEventListener('change', render);
+    wireShelf();
     $('libLogin').addEventListener('click', function () { if (window.bwcAuthModal) window.bwcAuthModal.open('login'); });
     document.addEventListener('click', function (e) {
-      var more = e.target.closest('[data-more]');
       var sw = e.target.closest('[data-switch]');
-      var wasOpen = more && more.getAttribute('aria-expanded') === 'true';
-      closeMenus();
-      if (more && !wasOpen) {
-        more.setAttribute('aria-expanded', 'true');
-        more.nextElementSibling.hidden = false;
-      }
       if (sw) askSwitch(sw.getAttribute('data-switch'));
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenus(true); });
     var dialog = $('libDialog');
     $('libDialogYes').addEventListener('click', function () { var row = pending; dialog.close(); if (row) setVisibility(row, 'open'); });
     $('libDialogNo').addEventListener('click', function () { dialog.close(); });
     dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
-    dialog.addEventListener('close', function () { var b = pending && moreButton(pending.id); pending = null; if (b) b.focus(); });
+    dialog.addEventListener('close', function () { var b = pending && switchButton(); pending = null; if (b) b.focus(); });
 
     ['bwc:sync-done', 'bwc:resume-ready'].forEach(function (ev) {
-      window.addEventListener(ev, function () { if ($('libShelves').getAttribute('aria-busy') === 'false') render(); });
+      window.addEventListener(ev, function () { if ($('libShelf').getAttribute('aria-busy') === 'false') render(); });
     });
     // Back from a lesson with the browser's back button: read everything again.
     window.addEventListener('pageshow', function (e) { if (e.persisted) { loadedFor = undefined; load(user); } });

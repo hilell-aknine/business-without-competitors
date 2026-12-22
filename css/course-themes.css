@@ -94,3 +94,8 @@
   :root[data-course] .pc-hero::before { opacity: .17; inline-size: 60%; }
   .lib-cover[data-course="limitless"] .lib-cover__title { font-size: 1.85rem; } }
 .lib-cover--mini[data-course] { background-size: auto, cover, auto; }
+
+/* The spine on the 3D shelf: the ground and ink of the same cover. */
+.shelf-spine[data-spine="main"]      { --tone: 193, 221, 234; --ink: 22, 29, 33; }
+.shelf-spine[data-spine="limitless"] { --tone: 14, 26, 60;    --ink: 220, 227, 70; }
+.shelf-spine[data-spine="sr-2026"]   { --tone: 12, 37, 66;    --ink: 255, 255, 255; }
