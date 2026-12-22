@@ -13,9 +13,11 @@
 // vimeo catalog (optional): { videos:[{link:"https://vimeo.com/<id>/<hash>"}] }
 // gives the unlisted-link hash the player needs (?h=). Nothing else is used.
 //
+// Needs KB_SECRET: the teacher's text (tutor_grounding) is written encrypted.
 // Idempotent: upserts by primary key, never deletes. Only private_* tables.
 
 import { readFileSync } from 'node:fs';
+import { encryptGrounding } from '../api/_lib/grounding.js';
 
 const args = process.argv.slice(2);
 function flag(name) {
@@ -80,7 +82,7 @@ for (const l of src.lessons || []) {
     'INSERT INTO public.private_course_lessons (course_id, ord, stage_ord, module_ord, title, video_type, video_id, video_hash, content_status, summary, key_points, practice_questions, workbook, tutor_grounding) VALUES (' +
     [lit(courseId), l.order | 0, l.stage_order | 0, l.module_order | 0, lit(l.title), lit(type),
       type === 'none' ? 'NULL' : lit(l.video_id), lit(hash), lit(status), lit(l.summary || null),
-      json(l.key_points || []), json(l.practice_questions || []), json(l.workbook || null), lit(l.tutor_grounding || null)].join(', ') +
+      json(l.key_points || []), json(l.practice_questions || []), json(l.workbook || null), lit(encryptGrounding(l.tutor_grounding, courseId, l.order | 0) || null)].join(', ') +
     ') ON CONFLICT (course_id, ord) DO UPDATE SET stage_ord = EXCLUDED.stage_ord, module_ord = EXCLUDED.module_ord, title = EXCLUDED.title,' +
     ' video_type = EXCLUDED.video_type, video_id = EXCLUDED.video_id, video_hash = EXCLUDED.video_hash, content_status = EXCLUDED.content_status,' +
     ' summary = EXCLUDED.summary, key_points = EXCLUDED.key_points, practice_questions = EXCLUDED.practice_questions,' +

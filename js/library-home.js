@@ -293,12 +293,14 @@
     $('libDialog').showModal();
   }
   function setVisibility(row, value) {
+    var plain = false;
     window.bwcSupabase.rpc('set_course_visibility', { p_course_id: row.id, p_visibility: value }).then(function (r) {
+      plain = !!(r && r.error && r.error.code === '55000');
       if (!r || r.error) throw new Error('refused');
       row.visibility = value;
       note(value === 'open' ? '״' + row.title + '״ פתוח עכשיו לכל מי שנרשם.' : '״' + row.title + '״ שוב פרטי.');
       render();
-    }).catch(function () { note('השינוי לא נשמר. כדאי לנסות שוב.'); })
+    }).catch(function () { note(plain ? 'אי אפשר לפתוח עדיין: חומר הרקע של המורה בקורס הזה לא מוצפן.' : 'השינוי לא נשמר. כדאי לנסות שוב.'); })
       .then(function () { var b = moreButton(row.id); if (b) b.focus(); });
   }
 

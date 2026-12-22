@@ -119,5 +119,33 @@ ok(r.code === 200 && !JSON.stringify(r.body).includes('סוד-'), 'module path: 
 r = await post({ moduleIdx: 3, ...chat });
 ok(r.code === 404 && r.body.reason === 'no_model', 'unknown module: 404 no_model');
 
+// The teacher's text as it is stored now: encrypted, tied to its lesson.
+process.env.KB_SECRET = 'ab'.repeat(32);
+const { encryptGrounding, decryptGrounding } = await import('../api/_lib/grounding.js');
+const sealed = encryptGrounding(grounding, 'test-course', 5);
+ok(sealed.startsWith('enc1:') && !sealed.includes('modelName') && encryptGrounding(sealed, 'test-course', 5) === sealed, 'encrypted once, and nothing of the text shows');
+const refuses = (v, c, o) => { try { decryptGrounding(v, c, o); return false; } catch { return true; } };
+ok(decryptGrounding(sealed, 'test-course', 5) === grounding && refuses(sealed, 'test-course', 6) && refuses(sealed, 'other', 5) && refuses(sealed.slice(0, -8), 'test-course', 5), 'opens only at its own course and lesson');
+ok(decryptGrounding(null, 'a', 1) === null && decryptGrounding('טקסט', 'a', 1) === 'טקסט', 'empty and plain text pass through');
+rows = [{ tutor_grounding: sealed }];
+r = await post({ ...course, ...chat });
+ok(r.code === 200 && prompt().includes('מודל בדיקה'), 'encrypted lesson: the teacher answers from it');
+r = await post({ ...course, action: 'model' });
+ok(r.code === 200 && !JSON.stringify(r.body).includes('סוד-') && !JSON.stringify(r.body).includes('enc1:'), 'encrypted lesson: public model only');
+const { default: coach } = await import('../api/private-coach.js');
+async function ask(row) {
+  calls = []; rows = [row];
+  const res = { code: 0, body: null, setHeader() {}, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; } };
+  await coach({ method: 'POST', headers: { origin: 'http://localhost', 'x-forwarded-for': '10.0.1.' + (++ip), authorization: 'Bearer jwt-1' }, body: { ...course, question: 'שאלה?' } }, res);
+  return res;
+}
+r = await ask({ title: 'שיעור', summary: 'ס', key_points: [], tutor_grounding: encryptGrounding('רקע סודי', 'test-course', 5) });
+ok(r.code === 200 && JSON.stringify(ai().body).includes('רקע סודי'), 'private coach: reads the encrypted text');
+r = await ask({ title: 'שיעור', summary: 'ס', key_points: [], tutor_grounding: encryptGrounding('רקע סודי', 'test-course', 6) });
+ok(r.code === 503 && !ai(), 'private coach: text of another lesson is refused, no AI');
+rows = [{ tutor_grounding: sealed }]; process.env.KB_SECRET = 'cd'.repeat(32);
+r = await post({ ...course, ...chat });
+ok(r.code === 503 && !ai(), 'wrong key: 503, no AI');
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

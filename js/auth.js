@@ -54,10 +54,95 @@
     } catch (_) { /* old browsers */ }
   }
 
-  function setUser(u) {
+  /* ---- One device, several accounts ----------------------------------------
+     Progress, position, drafts and unsent changes sit in localStorage under
+     names without a user id, and sync pushes whatever it finds there to the
+     account that is signed in. So they belong to one account at a time
+     (OWNER_KEY). On sign-out, or when another account signs in, everything of
+     the owner moves to 'bwc_vault:<id>:<name>' and comes back, unsent changes
+     included, when the owner signs in here again. The page then reloads,
+     because it already holds the previous account's values in memory.
+     Work done before signing in has no owner and goes to whoever signs in. */
+  var OWNER_KEY = 'bwc_device_owner';
+  var VAULT = 'bwc_vault:';
+  var SHARED = /^(bwc-theme|bwc_auth_v1.*|bwc_pending_profile|bwc_device_owner|bwc_vault:.*|bwc_sidebar_open|bwc_side_collapsed|bwc_game_sound|bwc_lesson_tab_.*)$/;
+  var HAS_USER_ID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+  var leaving = false;
+
+  function isPersonal(k) { return /^bwc/.test(k) && !SHARED.test(k) && !HAS_USER_ID.test(k); }
+
+  function moveItem(from, to) {
+    var v = localStorage.getItem(from);
+    localStorage.removeItem(from);          // first, so a nearly full storage has room
+    try { localStorage.setItem(to, v); } catch (e) {
+      localStorage.setItem(from, v);
+      throw e;
+    }
+  }
+
+  function park(ownerId) {
+    Object.keys(localStorage).filter(isPersonal).forEach(function (k) {
+      var to = VAULT + ownerId + ':' + k;
+      // Already parked by another tab: that copy is the full one.
+      if (localStorage.getItem(to) !== null) localStorage.removeItem(k);
+      else moveItem(k, to);
+    });
+    localStorage.removeItem(OWNER_KEY);
+  }
+
+  function unpark(ownerId) {
+    var pre = VAULT + ownerId + ':', found = false;
+    Object.keys(localStorage).forEach(function (k) {
+      if (k.indexOf(pre) !== 0) return;
+      found = true;
+      moveItem(k, k.slice(pre.length));
+    });
+    return found;
+  }
+
+  // Returns true when this page must reload before it goes on.
+  function settleDevice(prevId, nextId, signedOut) {
+    try {
+      var owner = localStorage.getItem(OWNER_KEY);
+      if (!nextId) {
+        if (!signedOut || !(owner || prevId)) return false;
+        // Another account may already be signed in through another tab.
+        if (!owner || !prevId || owner === prevId) park(owner || prevId);
+        return true;
+      }
+      var stale = !!prevId && prevId !== nextId;   // this tab still shows someone else
+      if (owner === nextId) return stale;
+      if (owner) park(owner);
+      var back = unpark(nextId);
+      localStorage.setItem(OWNER_KEY, nextId);
+      return stale || !!owner || back;
+    } catch (e) {
+      console.error('[auth] could not separate the accounts on this device', e);
+      return false;
+    }
+  }
+
+  function reloadClean() {
+    leaving = true;
+    // Pages save on the way out; from here on that would be the wrong account's.
+    try {
+      var set = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) { if (!isPersonal(String(k))) return set.call(this, k, v); };
+    } catch (e) { /* the reload still happens */ }
+    // Signing up and resetting a password keep nothing personal and must not restart.
+    if (!/\/(signup|reset-password)(\.html)?$/.test(location.pathname)) location.reload();
+    else leaving = false;
+  }
+
+  function setUser(u, event) {
+    if (leaving) return;
     var next = pickUser(u);
     var prevId = currentUser && currentUser.id;
     var nextId = next && next.id;
+    if (settleDevice(prevId, nextId, event === 'SIGNED_OUT')) {
+      reloadClean();
+      if (leaving) return;
+    }
     currentUser = next;
     if (prevId !== nextId || (!prevId && !nextId && initialized === false)) {
       emit();
@@ -124,7 +209,7 @@
   });
 
   sb.auth.onAuthStateChange(function (event, session) {
-    setUser(session ? session.user : null);
+    setUser(session ? session.user : null, event);
   });
 
   function ready() {

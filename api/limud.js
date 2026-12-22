@@ -17,6 +17,7 @@ import { callAI } from './_lib/providers.js';
 import { passesGuard, requireAuth } from './_lib/guard.js';
 import { loadKb } from './_lib/kb.js';
 import { consume } from './_lib/quota.js';
+import { decryptGrounding } from './_lib/grounding.js';
 
 const MODEL = process.env.LIMUD_MODEL || 'claude-sonnet-5-5'; // compared 17.12: Haiku broke character and wrote the learner's answers for him
 const LIMITS = { habit: 6, roleplay: 8, investigate: 10 }; // learner turns per exercise
@@ -66,7 +67,14 @@ async function courseModel(req, body) {
   }
   // No row = no grant, or no such lesson. Same answer for both on purpose.
   if (!Array.isArray(rows) || !rows[0]) return { status: 404, reason: 'not_found' };
-  const model = parseModel(rows[0].tutor_grounding);
+  let text;
+  try {
+    text = decryptGrounding(rows[0].tutor_grounding, courseId, ord);
+  } catch (err) {
+    console.error(`[limud] teacher text did not open: ${err.message}`);
+    return { status: 503, reason: 'lesson_unavailable' };
+  }
+  const model = parseModel(text);
   return model ? { model } : { status: 404, reason: 'no_model' };
 }
 

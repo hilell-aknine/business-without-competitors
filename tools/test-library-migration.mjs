@@ -140,6 +140,21 @@ const l2 = (await db.query(`SELECT topic, visibility FROM public.private_courses
 ok(!again && l2.topic === 'X' && l2.visibility === 'open', `018 can run twice and keeps later edits ${again ? again.message : ''}`);
 ok(MIG('018_library.sql').split('\n').filter(l => l.trim().startsWith('--')).every(l => /^[\x00-\x7f]*$/.test(l)), 'comments are ASCII-only');
 
+// ---- 019: no course opens while the teacher's text is readable
+const M19 = MIG('019_lock_open_switch.sql');
+await db.exec(M19); await db.exec(M19);
+const run = (sql) => db.query(sql).then(() => 'ok', e => e.code);
+const text = (id, v) => run(`UPDATE public.private_course_lessons SET tutor_grounding = '${v}' WHERE course_id = '${id}'`);
+await set(A, ADMIN, 'limitless', 'private');
+ok(await text('limitless', 'plain') === 'ok', '019: plain text is fine in a private course');
+ok((await set(A, ADMIN, 'limitless', 'open')).code === '55000', '019: the switch refuses to open it');
+ok(await run(`UPDATE public.private_courses SET visibility = 'open' WHERE id = 'limitless'`) === '55000', '019: so does a direct update');
+await text('limitless', 'enc1:AAAA');
+ok((await set(A, ADMIN, 'limitless', 'open')).rows?.[0].v === 'open', '019: encrypted, it opens');
+ok(await text('limitless', 'plain') === '55000', '019: an open course takes no plain text');
+ok(await text('limitless', '') === 'ok', '019: empty text is fine');
+ok((await set(A, ADMIN, 'limitless', 'private')).rows?.[0].v === 'private', '019: closing always works');
+
 await db.close();
 console.log(`passed: ${pass} · failed: ${fail}\nRESULT: ${fail ? 'FAIL' : 'PASS'}`);
 process.exit(fail ? 1 : 0);

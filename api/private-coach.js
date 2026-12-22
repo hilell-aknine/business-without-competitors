@@ -12,6 +12,7 @@
 
 import { callAI } from './_lib/providers.js';
 import { passesGuard, requireAuth } from './_lib/guard.js';
+import { decryptGrounding } from './_lib/grounding.js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://hiosnmkszdktirpfzjqi.supabase.co';
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY ||
@@ -107,6 +108,13 @@ export default async function handler(req, res) {
   // No row = no grant, or no such lesson. Same answer for both on purpose.
   if (!lesson) {
     res.status(404).json({ ok: false, reason: 'not_found' });
+    return;
+  }
+  try {
+    lesson.tutor_grounding = decryptGrounding(lesson.tutor_grounding, courseId, ord);
+  } catch (err) {
+    console.error(`[private-coach] teacher text did not open: ${err.message}`);
+    res.status(503).json({ ok: false, reason: 'lesson_unavailable' });
     return;
   }
   if (!lesson.tutor_grounding && !lesson.summary) {
