@@ -91,6 +91,6 @@
 }
 
 @media (max-width: 700px) {
-  :root[data-course] .pc-hero::before { opacity: .26; inline-size: 60%; }
+  :root[data-course] .pc-hero::before { opacity: .17; inline-size: 60%; }
   .lib-cover[data-course="limitless"] .lib-cover__title { font-size: 1.85rem; } }
 .lib-cover--mini[data-course] { background-size: auto, cover, auto; }
