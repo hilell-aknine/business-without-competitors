@@ -1,0 +1,161 @@
+/* psychology-of-money: a gallery wall. The framed table is the lesson list; a paper note means something was really done. */
+@import url("https://fonts.googleapis.com/css2?family=Cousine:wght@400;700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap");
+:root[data-skin="psychology-of-money"][data-course][data-theme] {
+  --bg-rgb: 239, 231, 214; --bg2-rgb: 251, 246, 234; --bg3-rgb: 226, 213, 186; --surface-rgb: 251, 246, 234;
+  --fg-rgb: 30, 59, 51; --brand-rgb: 30, 59, 51; --brand-hi-rgb: 44, 83, 71; --brand-deep-rgb: 18, 39, 32; --brand2-rgb: 84, 99, 90; --brand2-hi-rgb: 63, 80, 71;
+  --accent-rgb: 168, 71, 43; --on-brand-rgb: 251, 246, 234; --shadow-rgb: 40, 30, 10; --glass-rgb: 255, 255, 255; --glass-k: 9; --well-rgb: 255, 255, 255; --ink-k: 1.4;
+  --rail: #b9ab8a; --paper: #FFFDF6; --drop: 2px 4px 0 rgba(30, 40, 30, .16); --font-heading: Tinos, serif; color-scheme: light;
+}
+[data-skin="psychology-of-money"] body { background: #EFE7D6; }
+[data-skin="psychology-of-money"] .pc { position: relative; font: 400 1.125rem/1.6 Tinos, 'Times New Roman', serif; }
+[data-skin="psychology-of-money"] .pc :is(button, input) { font-family: inherit; }
+[data-skin="psychology-of-money"] .pc :focus-visible { outline: 3px solid #A8472B; outline-offset: 3px; }
+[data-skin="psychology-of-money"] .pc-back { font-weight: 400; }
+
+/* name on the wall, the picture under it, a place on the table for every lesson */
+[data-skin="psychology-of-money"] .pc .pc-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 2rem; align-items: baseline; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; overflow: visible; color: rgb(var(--fg-rgb)); }
+[data-skin="psychology-of-money"] .pc .pc-hero::before, [data-skin="psychology-of-money"] .pc .pc-hero::after { content: none; }
+[data-skin="psychology-of-money"] .pc .pc-hero__title { grid-area: 1 / 1; margin: 0; font: 700 clamp(2.4rem, 5vw, 3.9rem)/1.05 Tinos, serif; letter-spacing: 0; }
+[data-skin="psychology-of-money"] .pc .pc-hero__sub { grid-area: 2 / 1; margin: .4rem 0 1rem; font-size: 1.2rem; font-style: italic; color: rgb(var(--brand2-rgb)); }
+[data-skin="psychology-of-money"] .pc-progress { grid-area: 2 / 2; }
+[data-skin="psychology-of-money"] .pc .pc-progress__bar, [data-skin="psychology-of-money"] .pc .pc-progress__pct { display: none; }
+[data-skin="psychology-of-money"] .pc .pc-progress__row { margin: 0; font-size: 1.2rem; font-style: italic; color: rgb(var(--brand2-rgb)); }
+[data-skin="psychology-of-money"] .pc .pc-hero__badge { grid-area: 1 / 2; justify-self: end; padding: 0; background: none; font-size: 1rem; font-weight: 400; color: rgb(var(--brand2-rgb)); }
+[data-skin="psychology-of-money"] .pc-art { grid-area: 3 / 1 / auto / span 2; box-sizing: border-box; block-size: clamp(230px, 26vw, 340px); padding: 15px; background: #33231a; box-shadow: inset 0 0 0 2px #5b4130, inset 0 0 0 9px #2a1b13, inset 0 0 0 15px #b98f4e, 0 16px 22px -6px rgba(25, 20, 10, .42); }
+[data-skin="psychology-of-money"] .pc-art canvas { block-size: 100%; background: #3a4238; }
+
+[data-skin="psychology-of-money"] .pc-layout { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+[data-skin="psychology-of-money"] .pc-side { order: -1; position: static; max-block-size: none; overflow: visible; margin-block: .5rem 2.4rem; padding: 0 15px; background: none; border: 0; }
+[data-skin="psychology-of-money"] .pc-search { margin: 0; border: 0; border-block-end: 2px solid rgb(var(--fg-rgb)); border-radius: 0; color: rgb(var(--brand2-rgb)); }
+[data-skin="psychology-of-money"] .pc-search input::placeholder { color: rgb(var(--brand2-rgb)); }
+[data-skin="psychology-of-money"] .pc-search:focus-within { outline: 3px solid #A8472B; outline-offset: 2px; }
+[data-skin="psychology-of-money"] .pc-search input:focus-visible { outline: 0; }
+[data-skin="psychology-of-money"] .pc-stage { border: 0; min-inline-size: 0; }
+[data-skin="psychology-of-money"] .pc-stage__num { display: none; }
+[data-skin="psychology-of-money"] .pc-stage summary { min-block-size: 44px; padding: 0 .5rem; justify-content: center; font-size: 1.05rem; font-weight: 400; font-style: italic; color: rgb(var(--brand2-rgb)); }
+[data-skin="psychology-of-money"] .pc-stage__title { flex: none; }
+[data-skin="psychology-of-money"] .pc-stage__count { font-size: 1.05rem; color: inherit; }
+[data-skin="psychology-of-money"] .pc-mod { padding: 0; }
+[data-skin="psychology-of-money"] .pc-mod__title { font-size: 1rem; }
+[data-skin="psychology-of-money"] .pc-les { font-size: 1.16rem; line-height: 1.25; border-radius: 0; color: rgb(var(--brand2-rgb)); }
+[data-skin="psychology-of-money"] .pc-les.is-done { color: rgb(var(--fg-rgb)); }
+[data-skin="psychology-of-money"] .pc-les:hover { background: none; color: rgb(var(--fg-rgb)); text-decoration: underline; text-underline-offset: 4px; }
+[data-skin="psychology-of-money"] .pc-les.is-active { background: none; color: rgb(var(--fg-rgb)); font-weight: 700; }
+@media (min-width: 961px) {
+  [data-skin="psychology-of-money"] .pc-search { position: absolute; inset-block-start: 1.2rem; inset-inline-end: 16px; inline-size: 250px; }
+  [data-skin="psychology-of-money"] #pcToc { display: flex; align-items: flex-start; }
+  [data-skin="psychology-of-money"] .pc-stage { flex: 1 1 0; }
+  [data-skin="psychology-of-money"] .pc-mod { display: flex; }
+  [data-skin="psychology-of-money"] .pc-mod__title { display: none; }
+  [data-skin="psychology-of-money"] .pc-les { flex: 1 1 0; justify-content: center; align-items: flex-start; min-block-size: 60px; padding: .4rem .5rem; text-align: center; border-block-start: 4px solid transparent; }
+  [data-skin="psychology-of-money"] .pc-les__title { flex: 0 1 auto; text-wrap: balance; }
+  [data-skin="psychology-of-money"] .pc-les.is-active { border-color: #A8472B; }
+  [data-skin="psychology-of-money"] .pc-mark { display: none; }
+}
+
+[data-skin="psychology-of-money"] .pc-lesson { max-inline-size: none; }
+[data-skin="psychology-of-money"] .pc-lesson__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 2rem; align-items: end; padding: 0; }
+[data-skin="psychology-of-money"] .pc-lesson__crumbs { grid-column: 1; font-size: 1.05rem; font-style: italic; color: rgb(var(--brand2-rgb)); }
+[data-skin="psychology-of-money"] .pc-lesson__title { grid-column: 1; margin: 0; font: 700 clamp(1.8rem, 3.4vw, 2.5rem)/1.12 Tinos, serif; letter-spacing: 0; text-wrap: balance; }
+[data-skin="psychology-of-money"] .pc-lesson__actions { grid-area: 1 / 2 / span 2 / 3; }
+[data-skin="psychology-of-money"] .pc-btn { min-block-size: 48px; padding: .5rem 1.25rem; border: 2px solid rgb(var(--fg-rgb)); border-radius: 0; background: none; font-size: 1.08rem; font-weight: 700; color: rgb(var(--fg-rgb)); }
+[data-skin="psychology-of-money"] .pc-btn:hover:not(:disabled) { border-color: rgb(var(--fg-rgb)); background: rgb(var(--bg3-rgb)); }
+[data-skin="psychology-of-money"] .pc-btn--primary { background: rgb(var(--fg-rgb)); color: rgb(var(--on-brand-rgb)); }
+[data-skin="psychology-of-money"] .pc-btn--primary:hover:not(:disabled) { background: #2c5347; }
+[data-skin="psychology-of-money"] .pc-btn--primary.is-done, [data-skin="psychology-of-money"] .pc-btn--primary.is-done:hover:not(:disabled) { background: var(--paper); color: rgb(var(--fg-rgb)); }
+[data-skin="psychology-of-money"] #pcDone i { display: none; }
+[data-skin="psychology-of-money"] #pcDone.is-done i { display: block; font-size: 0; inline-size: 30px; block-size: 24px; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='20 10 31 24' fill='none'%3E%3Cpath d='M21 13 31 17' stroke='%2333231a' stroke-width='1.6'/%3E%3Cpath d='M31 12 49 15 46 32 28 28Z' fill='%23fff' stroke='%231E3B33' stroke-width='1.4'/%3E%3Cpath d='M33 18 45 20M32 23 42 25' stroke='%231E3B33' stroke-width='1.8'/%3E%3C/svg%3E"); }
+
+[data-skin="psychology-of-money"] .pc-tabs { gap: 4px; margin-block: 1.4rem 0; padding: 0; border-block-end: 2px solid rgb(var(--fg-rgb)); }
+[data-skin="psychology-of-money"] .pc-tab { min-block-size: 48px; padding: .4rem 1rem; border: 0; font-size: 1.12rem; font-weight: 400; color: rgb(var(--fg-rgb)); }
+[data-skin="psychology-of-money"] .pc .pc-tab span { font-size: 1em; }
+[data-skin="psychology-of-money"] .pc-tab i, [data-skin="psychology-of-money"] .pc-today__title i { display: none; }
+[data-skin="psychology-of-money"] .pc-tab:hover { background: rgb(var(--bg3-rgb)); }
+[data-skin="psychology-of-money"] .pc-tab.is-active { background: rgb(var(--fg-rgb)); color: rgb(var(--on-brand-rgb)); font-weight: 700; }
+[data-skin="psychology-of-money"] .pc-tab:focus-visible { outline-offset: -4px; }
+[data-skin="psychology-of-money"] .pc-panel { padding: 1.8rem 0 0; }
+[data-skin="psychology-of-money"] :is(.pc-text, .pc-points, .pc-claims) { max-inline-size: 66ch; font-size: 1.2rem; line-height: 1.7; color: rgb(var(--fg-rgb)); }
+[data-skin="psychology-of-money"] .pc-h3 { font: 700 1.6rem/1.2 Tinos, serif; margin: 1.8rem 0 1rem; }
+
+/* the step for today is a note beside the text */
+[data-skin="psychology-of-money"] .pc-today { margin: 0 0 1.6rem; padding: 1.2rem 1.3rem 1.4rem; background: var(--paper); border: 0; border-radius: 0; box-shadow: var(--drop); }
+[data-skin="psychology-of-money"] .pc-today__title { margin: 0 0 .5rem; padding-block-end: .5rem; border-block-end: 1.5px dashed #7b8078; font: 700 1.1rem/1.4 Cousine, monospace; color: rgb(var(--fg-rgb)); }
+[data-skin="psychology-of-money"] .pc-today p { font: 400 1.06rem/1.65 Cousine, monospace; }
+@media (min-width: 961px) {
+  [data-skin="psychology-of-money"] .pc-panel:has(> .pc-today) { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 4rem; align-items: start; }
+  [data-skin="psychology-of-money"] .pc-panel > .pc-today { grid-column: 2; grid-row: 1 / span 12; }
+  [data-skin="psychology-of-money"] .pc-panel > * { grid-column: 1; }
+  [data-skin="psychology-of-money"] .pc-panel:has(.pc-write) > .pc-today { grid-row: 1; }
+  [data-skin="psychology-of-money"] .pc-panel:has(.pc-write) > .pc-text { grid-row: 1; }
+  [data-skin="psychology-of-money"] .pc-panel:has(.pc-write) > :is(.pc-h3, .pc-points, .pc-saved) { grid-column: 1 / -1; }
+  [data-skin="psychology-of-money"] .pc-points:has(.pc-write) { grid-template-columns: 1fr 1fr; }
+}
+[data-skin="psychology-of-money"] .pc-claims { border: 0; border-block-start: 1px solid var(--rail); border-radius: 0; }
+[data-skin="psychology-of-money"] .pc-claims summary { padding-inline: 0; font-size: 1.1rem; font-style: italic; font-weight: 400; }
+[data-skin="psychology-of-money"] .pc-claims ul { padding-inline: 0; }
+[data-skin="psychology-of-money"] .pc-claims li { font-size: 1.1rem; }
+
+/* workbook: every question is a card; a note is left on the wood once something is written */
+[data-skin="psychology-of-money"] .pc-points:has(.pc-write) { max-inline-size: none; gap: 1.6rem; padding: 0; list-style-position: inside; }
+[data-skin="psychology-of-money"] .pc-points:has(.pc-write) > li { position: relative; display: flex; flex-direction: column; padding: 1.2rem 1.3rem 1.4rem; background: var(--paper); box-shadow: var(--drop); font-size: 1.12rem; line-height: 1.55; }
+[data-skin="psychology-of-money"] .pc-points:has(.pc-write) { counter-reset: q; }
+[data-skin="psychology-of-money"] .pc-points > li:has(.pc-write) > span:first-child::before { counter-increment: q; content: counter(q) '. ' / ''; font-weight: 700; }
+[data-skin="psychology-of-money"] .pc-points--q > li:has(.pc-write) > span:first-child::before { content: none; }
+[data-skin="psychology-of-money"] .pc-write { margin: auto 0 0; min-block-size: calc(5.4rem + 2px); padding: 0 4px; padding-inline-end: 76px; border: 0; border-block-end: 2px solid rgb(var(--fg-rgb)); border-radius: 0; font: 400 1.05rem/1.8rem Cousine, monospace; color: rgb(var(--fg-rgb)); background: repeating-linear-gradient(#0000 0 calc(1.8rem - 2px), #c9bfa6 0 1.8rem) 0 2px local; }
+[data-skin="psychology-of-money"] .pc-points > li > span:first-child { margin-block-end: .9rem; }
+[data-skin="psychology-of-money"] .pc-wmark { display: block; position: absolute; inset-inline-end: 1.5rem; inset-block-end: 1.8rem; inline-size: 62px; block-size: 48px; pointer-events: none; }
+[data-skin="psychology-of-money"] .pc-wmark svg { display: block; inline-size: 100%; block-size: 100%; }
+[data-skin="psychology-of-money"] .pc-saved { margin-block-start: 1.2rem; font-size: 1.05rem; font-style: italic; }
+
+/* quiz: a receipt with a torn edge */
+[data-skin="psychology-of-money"] .pc-q { max-inline-size: 720px; margin: 0 0 1.6rem; padding: 1.8rem 1.6rem 2rem; gap: 0; border: 0; border-radius: 0; background: var(--paper); font-family: Cousine, monospace;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 16px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 16px 100%; }
+[data-skin="psychology-of-money"] .pc-q__t { margin-block-end: 1rem; padding: 0; font-size: 1.12rem; }
+[data-skin="psychology-of-money"] .pc-opt { position: relative; min-block-size: 50px; padding: .8rem 0; padding-inline-end: 2.4rem; border: 0; border-block-start: 1.5px dashed #7b8078; border-radius: 0; background: none; color: rgb(var(--fg-rgb)); font: 400 1.04rem/1.55 Cousine, monospace; }
+[data-skin="psychology-of-money"] .pc-opt:hover:not(:disabled) { background: rgba(201, 154, 69, .16); }
+[data-skin="psychology-of-money"] .pc-opt:focus-visible { outline-offset: -3px; }
+[data-skin="psychology-of-money"] .pc-opt:is(.is-correct, .is-chosen-wrong)::after { position: absolute; inset-inline-end: .4rem; inset-block-start: .8rem; font-weight: 700; }
+[data-skin="psychology-of-money"] .pc-opt.is-correct { background: none; font-weight: 700; }
+[data-skin="psychology-of-money"] .pc-opt.is-correct::after { content: '✓' / ''; }
+[data-skin="psychology-of-money"] .pc-opt.is-chosen-wrong { background: none; color: #8d3520; text-decoration: line-through; }
+[data-skin="psychology-of-money"] .pc-opt.is-chosen-wrong::after { content: '✕' / ''; }
+[data-skin="psychology-of-money"] .pc-q__explain { padding: 1rem 0 0; border-block-start: 2px solid rgb(var(--fg-rgb)); border-radius: 0; background: none; font-size: 1.02rem; color: rgb(var(--fg-rgb)); }
+[data-skin="psychology-of-money"] .pc-q__score { font-size: 1.2rem; }
+
+[data-skin="psychology-of-money"] .pc-limud { display: grid; gap: 1.8rem; max-inline-size: 860px; }
+[data-skin="psychology-of-money"] .pc-limud .sbx-card { margin: 0; padding: 1.5rem 1.6rem 1.7rem; background: rgb(var(--bg2-rgb)); border: 0; border-radius: 0; box-shadow: var(--drop); }
+[data-skin="psychology-of-money"] .pc-limud .sbx-card h2 { font: 700 1.7rem/1.2 Tinos, serif; letter-spacing: 0; }
+[data-skin="psychology-of-money"] .pc-limud :is(.lmd-sum, .lmd-step__body, .lmd-check, .sbx-hint, .sbx-what, .sbx-msg, .lmd-path span, .sbx-btn) { font-size: 1.12rem; color: inherit; }
+[data-skin="psychology-of-money"] .pc-limud .lmd-hits li { font-size: 1rem; }
+[data-skin="psychology-of-money"] .pc-limud .lmd-step { margin: 0; background: none; border: 0; border-block-start: 1px solid var(--rail); border-radius: 0; }
+[data-skin="psychology-of-money"] .pc-limud .lmd-step summary { padding-inline: 0; }
+[data-skin="psychology-of-money"] .pc-limud .lmd-n { border-radius: 0; font: 700 1rem Cousine, monospace; }
+[data-skin="psychology-of-money"] .pc-limud .lmd-path { background: var(--paper); border: 1px solid var(--rail); border-radius: 0; }
+[data-skin="psychology-of-money"] .pc-limud .lmd-src { background: rgb(var(--bg3-rgb)); border-radius: 0; }
+[data-skin="psychology-of-money"] .pc-limud .lmd-src a { color: rgb(var(--fg-rgb)); text-decoration: underline; }
+[data-skin="psychology-of-money"] .pc-limud .lmd-bar { block-size: 3px; border-radius: 0; }
+[data-skin="psychology-of-money"] .pc-limud .sbx-btn { min-block-size: 48px; border: 2px solid rgb(var(--fg-rgb)); border-radius: 0; font-weight: 700; }
+[data-skin="psychology-of-money"] .pc-limud .sbx-btn--main { color: rgb(var(--on-brand-rgb)); }
+[data-skin="psychology-of-money"] .pc-limud .sbx-msg { border-radius: 0; }
+[data-skin="psychology-of-money"] .pc-msg { border-radius: 0; }
+[data-skin="psychology-of-money"] :is(.pc-chat__form, .sbx-inputrow) textarea { background: var(--paper); border: 0; border-block-end: 2px solid rgb(var(--fg-rgb)); border-radius: 0; font-family: Cousine, monospace; }
+[data-skin="psychology-of-money"] .pc-chat__hint { color: rgb(var(--brand2-rgb)); }
+@media (max-width: 960px) {
+  [data-skin="psychology-of-money"] .pc .pc-hero { grid-template-columns: minmax(0, 1fr) auto; }
+  [data-skin="psychology-of-money"] .pc .pc-hero__title { grid-column: 1 / -1; font-size: 2.35rem; }
+  [data-skin="psychology-of-money"] .pc .pc-hero__sub { grid-area: 2 / 1 / auto / span 2; margin-block: .3rem .2rem; font-size: 1.1rem; }
+  [data-skin="psychology-of-money"] .pc-progress { grid-area: 3 / 1; margin-block-end: .7rem; }
+  [data-skin="psychology-of-money"] .pc .pc-progress__row { font-size: 1.1rem; }
+  [data-skin="psychology-of-money"] .pc .pc-hero__badge { grid-area: 3 / 2; }
+  [data-skin="psychology-of-money"] .pc-art { grid-row: 4; block-size: clamp(210px, 58vw, 340px); padding: 13px; box-shadow: inset 0 0 0 2px #5b4130, inset 0 0 0 8px #2a1b13, inset 0 0 0 13px #b98f4e, 0 12px 18px -6px rgba(25, 20, 10, .42); }
+  [data-skin="psychology-of-money"] .pc-lesson { margin-block-start: 1.5rem; }
+  [data-skin="psychology-of-money"] .pc-lesson__head { grid-template-columns: minmax(0, 1fr); }
+  [data-skin="psychology-of-money"] .pc-lesson__actions { grid-area: auto; margin-block-start: .9rem; }
+  [data-skin="psychology-of-money"] .pc-lesson__actions .pc-btn { flex: 1 1 auto; padding-inline: .6rem; }
+  [data-skin="psychology-of-money"] .pc-tab { padding-inline: .7rem; }
+  [data-skin="psychology-of-money"] .pc-side { order: 1; margin-block: 2.4rem 0; padding: 0; }
+  [data-skin="psychology-of-money"] .pc-stage summary { justify-content: space-between; padding: 0; }
+  [data-skin="psychology-of-money"] .pc-les { gap: .8rem; min-block-size: 58px; padding: .3rem 0; border-block-end: 1px solid var(--rail); }
+  [data-skin="psychology-of-money"] .pc-mark { inline-size: 56px; block-size: 43px; }
+  [data-skin="psychology-of-money"] .pc-q { padding-inline: 1.1rem; }
+}

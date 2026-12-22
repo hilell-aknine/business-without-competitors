@@ -1,0 +1,126 @@
+/* resultant-intelligence: the result first, on the right, and the way back from it to today. Mint liquid means a measured amount and nothing else. */
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&display=swap");
+:root[data-skin="resultant-intelligence"][data-course][data-theme] {
+  --bg-rgb: 10, 45, 43; --bg2-rgb: 15, 61, 58; --bg3-rgb: 27, 79, 75; --surface-rgb: 15, 61, 58;
+  --fg-rgb: 239, 251, 244; --brand-rgb: 123, 224, 187; --brand-hi-rgb: 160, 236, 208; --brand-deep-rgb: 60, 170, 135; --brand2-rgb: 185, 221, 207; --brand2-hi-rgb: 210, 236, 225;
+  --accent-rgb: 123, 224, 187; --on-brand-rgb: 10, 45, 43; --shadow-rgb: 2, 18, 17;
+  --font-heading: Rubik, sans-serif; --line: #2b6660; color-scheme: dark;
+}
+[data-skin="resultant-intelligence"] body { background: rgb(var(--bg-rgb)); }
+[data-skin="resultant-intelligence"] .pc { font: 400 1.05rem/1.65 Rubik, sans-serif; color: rgb(var(--fg-rgb)); }
+[data-skin="resultant-intelligence"] .pc :is(button, textarea, input) { font-family: inherit; }
+[data-skin="resultant-intelligence"] .pc :focus-visible { outline: 3px solid rgb(var(--fg-rgb)); outline-offset: 3px; }
+[data-skin="resultant-intelligence"] .pc-back { color: rgb(var(--brand2-rgb)); font-weight: 400; }
+
+/* the bench: title in the clear space beside the big flask, everything stands on one shelf */
+[data-skin="resultant-intelligence"] .pc .pc-hero { --flask: min(290px, 23vw); display: grid; grid-template-rows: auto auto auto 1fr; padding: 0; margin: 0; background: none; border: 0; border-radius: 0; color: inherit; }
+[data-skin="resultant-intelligence"] .pc .pc-hero::before, [data-skin="resultant-intelligence"] .pc .pc-hero::after { content: none; }
+[data-skin="resultant-intelligence"] .pc .pc-art { grid-area: 1 / 1 / 5 / 2; block-size: clamp(390px, 31vw, 440px); }
+[data-skin="resultant-intelligence"] .pc .pc-hero > :not(.pc-art) { grid-column: 1; position: relative; z-index: 1; margin-inline-start: calc(var(--flask) + 90px); }
+[data-skin="resultant-intelligence"] .pc .pc-hero__title { grid-row: 1; margin-block: 0; font: 500 clamp(2.6rem, 5.5vw, 4.9rem)/1.05 Rubik, sans-serif; letter-spacing: -.035em; }
+[data-skin="resultant-intelligence"] .pc .pc-hero__sub { grid-row: 2; margin-block: .5rem 0; font-size: 1.2rem; color: rgb(var(--brand2-rgb)); }
+[data-skin="resultant-intelligence"] .pc .pc-progress { grid-row: 3; }
+[data-skin="resultant-intelligence"] .pc .pc-progress__row { margin: .2rem 0 0; font-size: 1.2rem; font-weight: 500; color: inherit; }
+[data-skin="resultant-intelligence"] .pc :is(.pc-progress__bar, .pc-progress__pct) { display: none; }
+[data-skin="resultant-intelligence"] .pc .pc-hero__badge { grid-row: 1; justify-self: end; align-self: start; padding: .3rem 0; background: none; border-radius: 0; font-size: 1rem; font-weight: 400; color: rgb(var(--brand2-rgb)); }
+
+/* one sheet with ruled lines: the list under the result, the lesson beside it */
+[data-skin="resultant-intelligence"] .pc-layout { grid-template-columns: 350px minmax(0, 1fr); gap: 0; margin-block-start: 1.4rem; border: 1px solid var(--line); align-items: stretch; }
+[data-skin="resultant-intelligence"] .pc-side { grid-area: 1 / 1; position: static; max-block-size: none; overflow: visible; background: none; border: 0; border-inline-end: 1px solid var(--line); border-radius: 0; padding: 26px 26px 30px; }
+[data-skin="resultant-intelligence"] .pc-lesson { grid-area: 1 / 2; padding: 26px 36px 40px; }
+[data-skin="resultant-intelligence"] .pc-lesson__head { padding: 0 0 1.2rem; }
+[data-skin="resultant-intelligence"] .pc-lesson__crumbs { font-size: 1rem; color: rgb(var(--brand2-rgb)); }
+[data-skin="resultant-intelligence"] .pc-lesson__title { margin: .1rem 0 1rem; font-weight: 500; font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.15; letter-spacing: -.02em; }
+[data-skin="resultant-intelligence"] .pc-lesson__actions { gap: .7rem; }
+[data-skin="resultant-intelligence"] .pc-btn { min-block-size: 48px; padding: 8px 22px; border: 1.5px solid rgb(var(--fg-rgb)); border-radius: 3px; background: none; font-size: 1.02rem; font-weight: 500; }
+[data-skin="resultant-intelligence"] .pc-btn:hover:not(:disabled) { background: rgba(var(--fg-rgb), .12); }
+[data-skin="resultant-intelligence"] .pc-btn--primary { background: rgb(var(--brand-rgb)); border-color: rgb(var(--brand-rgb)); color: rgb(var(--on-brand-rgb)); }
+[data-skin="resultant-intelligence"] .pc-btn--primary:hover:not(:disabled) { background: rgb(var(--fg-rgb)); }
+[data-skin="resultant-intelligence"] .pc-btn--primary.is-done { background: none; border-color: rgb(var(--brand-rgb)); color: rgb(var(--brand-rgb)); }
+[data-skin="resultant-intelligence"] .pc-btn--primary.is-done:hover:not(:disabled) { background: rgba(var(--brand-rgb), .14); }
+[data-skin="resultant-intelligence"] .pc-tabs { gap: 4px; border: 0; padding: 0; }
+[data-skin="resultant-intelligence"] .pc-tab { flex: 1 0 auto; justify-content: center; min-block-size: 48px; padding: 4px 12px; font-size: 1.04rem; font-weight: 400; color: rgb(var(--fg-rgb)); border-block-end: 3px solid var(--line); }
+[data-skin="resultant-intelligence"] .pc-tab.is-active { color: rgb(var(--fg-rgb)); font-weight: 500; border-block-end-color: rgb(var(--brand-rgb)); }
+[data-skin="resultant-intelligence"] :is(.pc-tab i, .pc-today__title i) { display: none; }
+[data-skin="resultant-intelligence"] .pc-panel { padding: 1.6rem 0 0; }
+[data-skin="resultant-intelligence"] :is(.pc-text, .pc-points, .pc-today p, .pc-claims li, .pc-claims li span) { font-size: 1.06rem; line-height: 1.75; color: rgb(var(--fg-rgb)); max-inline-size: 64ch; }
+[data-skin="resultant-intelligence"] .pc-h3 { font-size: 1.3rem; font-weight: 500; margin-block: 1.6rem .6rem; color: rgb(var(--brand-rgb)); }
+[data-skin="resultant-intelligence"] .pc-today { padding: 0 0 1.4rem; background: none; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; }
+[data-skin="resultant-intelligence"] .pc-today__title { font-size: 1.3rem; font-weight: 500; color: rgb(var(--fg-rgb)); }
+[data-skin="resultant-intelligence"] .pc-points > li { position: relative; }
+[data-skin="resultant-intelligence"] .pc-points > li::marker { color: rgb(var(--brand-rgb)); font-weight: 500; }
+[data-skin="resultant-intelligence"] .pc-write { min-block-size: 104px; padding: 12px 14px; padding-inline-end: 56px; background: rgb(var(--fg-rgb)); color: #0A2D2B; border: 0; border-radius: 2px; font-size: 1.05rem; }
+[data-skin="resultant-intelligence"] .pc-write::placeholder { color: #3f6762; opacity: 1; }
+[data-skin="resultant-intelligence"] .pc-wmark { display: block; position: absolute; inset-inline-end: 12px; inset-block-end: 1.75rem; inline-size: 34px; block-size: 26px; pointer-events: none; }
+[data-skin="resultant-intelligence"] .pc-wmark svg { display: block; }
+[data-skin="resultant-intelligence"] .pc-saved { font-size: 1rem; color: rgb(var(--brand2-rgb)); }
+[data-skin="resultant-intelligence"] .pc-claims { border: 1px solid var(--line); border-radius: 0; }
+[data-skin="resultant-intelligence"] .pc-claims summary { font-size: 1.05rem; font-weight: 500; }
+
+/* quiz, coach, practice */
+[data-skin="resultant-intelligence"] .pc-q { padding: 0 0 1.5rem; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; gap: .55rem; }
+[data-skin="resultant-intelligence"] .pc-q__t { padding: 0; font-size: 1.16rem; font-weight: 500; }
+[data-skin="resultant-intelligence"] .pc-opt { min-block-size: 48px; font-size: 1.04rem; background: none; border: 1.5px solid #5f938a; border-radius: 3px; }
+[data-skin="resultant-intelligence"] .pc-opt.is-correct { background: rgb(var(--fg-rgb)); border-color: rgb(var(--fg-rgb)); color: #0A2D2B; font-weight: 500; }
+[data-skin="resultant-intelligence"] .pc-opt.is-chosen-wrong { background: none; border: 1.5px dashed rgb(var(--fg-rgb)); text-decoration: line-through; }
+[data-skin="resultant-intelligence"] .pc-q__explain { font-size: 1.04rem; color: rgb(var(--brand2-rgb)); background: none; padding: .3rem 0 0; border-radius: 0; }
+[data-skin="resultant-intelligence"] .pc :is(.pc-msg, .sbx-msg, .pc-chat__form textarea, .sbx-inputrow textarea, .pc-pending) { background: rgb(var(--bg2-rgb)); border: 1px solid #5f938a; border-radius: 3px; color: rgb(var(--fg-rgb)); }
+[data-skin="resultant-intelligence"] .pc :is(.pc-msg--user, .sbx-msg--me) { background: rgb(var(--bg3-rgb)); }
+[data-skin="resultant-intelligence"] .pc .sbx-card { padding: 0 0 1.8rem; margin-block-end: 1.8rem; background: none; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; }
+[data-skin="resultant-intelligence"] .pc .sbx-card h2 { font-size: 1.4rem; font-weight: 500; }
+[data-skin="resultant-intelligence"] .pc :is(.sbx-hint, .sbx-what, .sbx-msg, .sbx-btn, .sbx-error, .lmd-step__body, .lmd-path span) { font-size: 1.03rem; }
+[data-skin="resultant-intelligence"] .pc .sbx-btn { min-block-size: 48px; border-radius: 3px; border: 1.5px solid rgb(var(--fg-rgb)); }
+[data-skin="resultant-intelligence"] .lmd-step { background: none; border: 0; border-block-start: 1px solid var(--line); border-radius: 0; margin: 0; }
+[data-skin="resultant-intelligence"] .lmd-step summary { padding-inline: 0; min-block-size: 54px; font-weight: 500; }
+[data-skin="resultant-intelligence"] .lmd-n { border: 1.5px solid rgb(var(--fg-rgb)); border-radius: 0 0 9px 9px; font-size: 1rem; }
+[data-skin="resultant-intelligence"] .lmd-check input { color-scheme: light; accent-color: #1F7F66; }
+[data-skin="resultant-intelligence"] .lmd-path { background: rgb(var(--bg2-rgb)); border: 1.5px solid #5f938a; border-radius: 3px; }
+[data-skin="resultant-intelligence"] .lmd-hits li { font-size: .97rem; border: 1px solid #5f938a; border-radius: 3px; }
+[data-skin="resultant-intelligence"] .lmd-bar { border-radius: 9px; block-size: 14px; background: #1B4F4B; border: 2px solid rgb(var(--fg-rgb)); }
+[data-skin="resultant-intelligence"] .lmd-bar i { background: rgb(var(--brand-rgb)); }
+
+/* the list: vessels on one tube, liquid runs only out of a vessel that was filled */
+[data-skin="resultant-intelligence"] .pc-search { min-block-size: 48px; border: 1.5px solid #5f938a; border-radius: 3px; color: rgb(var(--brand2-rgb)); }
+[data-skin="resultant-intelligence"] .pc-search input::placeholder { color: rgb(var(--brand2-rgb)); opacity: 1; }
+[data-skin="resultant-intelligence"] .pc-stage { border: 0; }
+[data-skin="resultant-intelligence"] .pc-stage summary { min-block-size: 46px; padding-inline: 0; font-size: 1.05rem; font-weight: 500; color: rgb(var(--brand2-rgb)); }
+[data-skin="resultant-intelligence"] .pc-stage__num { display: none; }
+[data-skin="resultant-intelligence"] .pc-stage__count { font-size: 1rem; color: inherit; }
+[data-skin="resultant-intelligence"] .pc-mod__title { padding-inline: 0; font-size: 1rem; color: rgb(var(--brand2-rgb)); }
+[data-skin="resultant-intelligence"] .pc-les { position: relative; min-block-size: 74px; padding: 4px 0; gap: 14px; background: none; border-radius: 0; font-size: 1.04rem; line-height: 1.3; color: rgb(var(--fg-rgb)); }
+[data-skin="resultant-intelligence"] .pc-les:hover { background: none; }
+[data-skin="resultant-intelligence"] .pc-les:hover .pc-les__title { text-decoration: underline; text-underline-offset: 5px; }
+[data-skin="resultant-intelligence"] .pc-mark { position: relative; z-index: 1; inline-size: 46px; block-size: 50px; }
+[data-skin="resultant-intelligence"] .pc-mark svg { overflow: visible; }
+[data-skin="resultant-intelligence"] .pc-les::after { content: ''; position: absolute; inset-inline-start: 17.5px; inline-size: 11px; inset-block-start: calc(50% + 23px); block-size: 34px; background: linear-gradient(90deg, #EFFBF4 0 1.6px, #1B4F4B 1.6px 3px, var(--in, #1B4F4B) 3px 8px, #1B4F4B 8px 9.4px, #EFFBF4 9.4px 11px); }
+[data-skin="resultant-intelligence"] .pc-les.is-done::after { --in: #74DDB8; }
+[data-skin="resultant-intelligence"] .pc-mod .pc-les:last-of-type::after { content: none; }
+[data-skin="resultant-intelligence"] .pc-les.is-active { background: none; font-weight: 500; }
+[data-skin="resultant-intelligence"] .pc-les.is-active .pc-les__title { box-shadow: inset -3px 0 rgb(var(--brand-rgb)); padding-inline-start: 11px; padding-block: 6px; }
+[data-skin="resultant-intelligence"] .pc-tag { font-size: .92rem; background: none; border: 1px dashed; border-radius: 3px; color: inherit; }
+
+/* wide: the step for today stands beside the work, as on the bench sheet */
+@media (min-width: 1200px) {
+  [data-skin="resultant-intelligence"] .pc-panel:has(> .pc-today) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); column-gap: 40px; align-items: start; }
+  [data-skin="resultant-intelligence"] .pc-panel > * { grid-column: 2; }
+  [data-skin="resultant-intelligence"] .pc-panel > .pc-today { grid-column: 1; grid-row: 1 / span 30; border: 0; position: sticky; inset-block-start: 90px; }
+  [data-skin="resultant-intelligence"] .pc-panel > .pc-today + * { margin-block-start: 0; }
+}
+@media (max-width: 960px) {
+  [data-skin="resultant-intelligence"] .pc-layout { grid-template-columns: minmax(0, 1fr); border-inline: 0; border-block-end: 0; margin-inline: -16px; }
+  [data-skin="resultant-intelligence"] .pc-lesson { grid-area: 1 / 1; padding: 20px 18px 30px; }
+  [data-skin="resultant-intelligence"] .pc-side { grid-area: 2 / 1; border: 0; border-block-start: 1px solid var(--line); padding: 22px 18px 30px; }
+}
+@media (max-width: 700px) {
+  [data-skin="resultant-intelligence"] .pc .pc-hero { display: flex; flex-direction: column; }
+  [data-skin="resultant-intelligence"] .pc .pc-hero > :not(.pc-art) { margin-inline: 0; }
+  [data-skin="resultant-intelligence"] .pc .pc-hero__badge { position: absolute !important; inset-inline-end: 18px; inset-block-start: 78px; padding: 0; min-block-size: 44px; }
+  [data-skin="resultant-intelligence"] .pc .pc-hero__title { font-size: clamp(2rem, 9.6vw, 3.4rem); }
+  [data-skin="resultant-intelligence"] .pc .pc-hero__sub { margin-block-start: .2rem; font-size: 1.05rem; line-height: 1.4; }
+  [data-skin="resultant-intelligence"] .pc .pc-progress__row { margin: 0; font-size: 1.05rem; }
+  [data-skin="resultant-intelligence"] .pc .pc-art { order: 5; block-size: 236px; margin: 8px -16px 0; }
+  [data-skin="resultant-intelligence"] .pc-layout { margin-block-start: 6px; }
+  [data-skin="resultant-intelligence"] .pc-lesson__actions .pc-btn { padding-inline: 12px; }
+  [data-skin="resultant-intelligence"] .pc-tab { flex: 0 0 auto; padding-inline: 10px; }
+  [data-skin="resultant-intelligence"] .pc-tab span { font-size: 1rem; }
+}

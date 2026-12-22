@@ -85,12 +85,12 @@
       chat = null;
       $('#lmdPractice').innerHTML = '<h2>' + (first + 2) + '. תרגול עם המורה</h2><p class="sbx-hint">שלב נצבע אחרי שיישמת אותו בשיחה. באיזה נתיב ממשיכים?</p>' + hitsHtml() +
         '<div class="lmd-paths">' + Object.keys(PATHS).map(function (k) {
-          return '<button type="button" class="lmd-path" data-path="' + k + '"><b>' + PATHS[k].icon + ' ' + PATHS[k].title + '</b><span>' + PATHS[k].desc + '</span></button>';
+          return '<button type="button" class="lmd-path" data-path="' + k + '"><b>' + '<span class="lmd-ico">' + PATHS[k].icon + ' </span>' + PATHS[k].title + '</b><span>' + PATHS[k].desc + '</span></button>';
         }).join('') + '</div>';
       paintHits();
     }
     function chooseScenario() {
-      $('#lmdPractice').innerHTML = '<h2>🎬 מול מי מתאמנים?</h2><div class="lmd-paths">' + model.practice.roleplay.map(function (r) {
+      $('#lmdPractice').innerHTML = '<h2><span class="lmd-ico">🎬 </span>מול מי מתאמנים?</h2><div class="lmd-paths">' + model.practice.roleplay.map(function (r) {
         return '<button type="button" class="lmd-path" data-sc="' + esc(r.id) + '"><b>' + esc(r.role) + '</b><span>' + esc(r.situation) + '</span></button>';
       }).join('') + '</div><div class="sbx-actions"><button type="button" class="sbx-btn" data-a="paths">חזרה לנתיבים</button></div>';
     }
@@ -100,7 +100,7 @@
       var id = path + (scId ? ':' + scId : '');
       if (fresh || !store.chats[id]) store.chats[id] = { msgs: [], done: false };
       chat = { path: path, sc: sc, s: store.chats[id] };
-      $('#lmdPractice').innerHTML = '<h2>' + PATHS[path].icon + ' ' + PATHS[path].title + '</h2>' +
+      $('#lmdPractice').innerHTML = '<h2>' + '<span class="lmd-ico">' + PATHS[path].icon + ' </span>' + PATHS[path].title + '</h2>' +
         (sc ? '<p class="sbx-what">' + esc(sc.situation) + '</p>' : '') + hitsHtml() +
         '<div class="sbx-log" id="lmdLog" role="log" aria-live="polite" tabindex="0"></div>' +
         '<div class="sbx-inputrow" id="lmdRow"><textarea id="lmdTa" rows="2" maxlength="4000" aria-label="התשובה שלך" placeholder="התשובה שלך..."></textarea><button type="button" class="sbx-btn sbx-btn--main" data-a="send">שלח</button></div>' +

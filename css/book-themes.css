@@ -1,0 +1,132 @@
+/* Written by book-courses/themes.py. Do not edit by hand: change the brief and run it again.
+   One world per book: original art, its ground, its ink, its title font. Never the real cover. */
+
+/* ---------- shared by all of them ---------- */
+.lib-cover:is([data-course="atomic-habits"], [data-course="ms-atomic-habits"], [data-course="indistractable"], [data-course="ms-indistractable"], [data-course="three-second-rule"], [data-course="ms-three-second-rule"], [data-course="resultant-intelligence"], [data-course="ms-resultant-intelligence"], [data-course="deep-work"], [data-course="ms-deep-work"], [data-course="thinking-fast-slow"], [data-course="ms-thinking-fast-slow"], [data-course="mindset-book"], [data-course="ms-mindset-book"], [data-course="think-and-grow-rich"], [data-course="ms-think-and-grow-rich"], [data-course="positive-intelligence"], [data-course="ms-positive-intelligence"], [data-course="psychology-of-money"], [data-course="ms-psychology-of-money"], [data-course="millionaire-next-door"], [data-course="ms-millionaire-next-door"], [data-course="rich-dad-poor-dad"], [data-course="ms-rich-dad-poor-dad"], [data-course="happy-chemicals"], [data-course="ms-happy-chemicals"], [data-course="power-of-now"], [data-course="ms-power-of-now"], [data-course="grit"], [data-course="ms-grit"], [data-course="blue-ocean-strategy"], [data-course="ms-blue-ocean-strategy"], [data-course="next-five-moves"], [data-course="ms-next-five-moves"], [data-course="actionable-gamification"], [data-course="ms-actionable-gamification"], [data-course="strengths-finder"], [data-course="ms-strengths-finder"], [data-course="seven-habits"], [data-course="ms-seven-habits"], [data-course="awaken-the-giant"], [data-course="ms-awaken-the-giant"], [data-course="design-for-how-people-learn"], [data-course="ms-design-for-how-people-learn"]) {
+  color: rgb(var(--c-ink)); border: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, .3) 0, rgba(0, 0, 0, 0) 5px, rgba(0, 0, 0, .24) 9px, rgba(0, 0, 0, 0) 13px), var(--c-art) center bottom / cover no-repeat, rgb(var(--c-ground));
+}
+.lib-cover:is([data-course="atomic-habits"], [data-course="ms-atomic-habits"], [data-course="indistractable"], [data-course="ms-indistractable"], [data-course="three-second-rule"], [data-course="ms-three-second-rule"], [data-course="resultant-intelligence"], [data-course="ms-resultant-intelligence"], [data-course="deep-work"], [data-course="ms-deep-work"], [data-course="thinking-fast-slow"], [data-course="ms-thinking-fast-slow"], [data-course="mindset-book"], [data-course="ms-mindset-book"], [data-course="think-and-grow-rich"], [data-course="ms-think-and-grow-rich"], [data-course="positive-intelligence"], [data-course="ms-positive-intelligence"], [data-course="psychology-of-money"], [data-course="ms-psychology-of-money"], [data-course="millionaire-next-door"], [data-course="ms-millionaire-next-door"], [data-course="rich-dad-poor-dad"], [data-course="ms-rich-dad-poor-dad"], [data-course="happy-chemicals"], [data-course="ms-happy-chemicals"], [data-course="power-of-now"], [data-course="ms-power-of-now"], [data-course="grit"], [data-course="ms-grit"], [data-course="blue-ocean-strategy"], [data-course="ms-blue-ocean-strategy"], [data-course="next-five-moves"], [data-course="ms-next-five-moves"], [data-course="actionable-gamification"], [data-course="ms-actionable-gamification"], [data-course="strengths-finder"], [data-course="ms-strengths-finder"], [data-course="seven-habits"], [data-course="ms-seven-habits"], [data-course="awaken-the-giant"], [data-course="ms-awaken-the-giant"], [data-course="design-for-how-people-learn"], [data-course="ms-design-for-how-people-learn"]) .lib-art { display: none; }
+/* the title is drawn into these covers; the text stays for screen readers */
+.lib-cover:not(.lib-cover--mini):is([data-course="indistractable"], [data-course="ms-indistractable"], [data-course="resultant-intelligence"], [data-course="ms-resultant-intelligence"], [data-course="think-and-grow-rich"], [data-course="ms-think-and-grow-rich"], [data-course="positive-intelligence"], [data-course="ms-positive-intelligence"], [data-course="psychology-of-money"], [data-course="ms-psychology-of-money"], [data-course="rich-dad-poor-dad"], [data-course="ms-rich-dad-poor-dad"], [data-course="happy-chemicals"], [data-course="ms-happy-chemicals"], [data-course="blue-ocean-strategy"], [data-course="ms-blue-ocean-strategy"], [data-course="actionable-gamification"], [data-course="ms-actionable-gamification"], [data-course="strengths-finder"], [data-course="ms-strengths-finder"], [data-course="seven-habits"], [data-course="ms-seven-habits"], [data-course="awaken-the-giant"], [data-course="ms-awaken-the-giant"], [data-course="design-for-how-people-learn"], [data-course="ms-design-for-how-people-learn"]) :is(.lib-cover__title, .lib-cover__author) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lib-cover:is([data-course="atomic-habits"], [data-course="ms-atomic-habits"], [data-course="indistractable"], [data-course="ms-indistractable"], [data-course="three-second-rule"], [data-course="ms-three-second-rule"], [data-course="resultant-intelligence"], [data-course="ms-resultant-intelligence"], [data-course="deep-work"], [data-course="ms-deep-work"], [data-course="thinking-fast-slow"], [data-course="ms-thinking-fast-slow"], [data-course="mindset-book"], [data-course="ms-mindset-book"], [data-course="think-and-grow-rich"], [data-course="ms-think-and-grow-rich"], [data-course="positive-intelligence"], [data-course="ms-positive-intelligence"], [data-course="psychology-of-money"], [data-course="ms-psychology-of-money"], [data-course="millionaire-next-door"], [data-course="ms-millionaire-next-door"], [data-course="rich-dad-poor-dad"], [data-course="ms-rich-dad-poor-dad"], [data-course="happy-chemicals"], [data-course="ms-happy-chemicals"], [data-course="power-of-now"], [data-course="ms-power-of-now"], [data-course="grit"], [data-course="ms-grit"], [data-course="blue-ocean-strategy"], [data-course="ms-blue-ocean-strategy"], [data-course="next-five-moves"], [data-course="ms-next-five-moves"], [data-course="actionable-gamification"], [data-course="ms-actionable-gamification"], [data-course="strengths-finder"], [data-course="ms-strengths-finder"], [data-course="seven-habits"], [data-course="ms-seven-habits"], [data-course="awaken-the-giant"], [data-course="ms-awaken-the-giant"], [data-course="design-for-how-people-learn"], [data-course="ms-design-for-how-people-learn"]) .lib-cover__title, .shelf-spine__title, :root:is([data-course="atomic-habits"], [data-course="indistractable"], [data-course="three-second-rule"], [data-course="resultant-intelligence"], [data-course="deep-work"]) .pc-hero__title { font-synthesis: none; }
+:root:is([data-course="atomic-habits"], [data-course="indistractable"], [data-course="three-second-rule"], [data-course="resultant-intelligence"], [data-course="deep-work"]) .pc-hero { color: rgb(var(--h-ink)); border: 0; background: var(--h-ground); position: relative; overflow: hidden; isolation: isolate; }
+:root:is([data-course="atomic-habits"], [data-course="indistractable"], [data-course="three-second-rule"], [data-course="resultant-intelligence"], [data-course="deep-work"]) .pc-hero::before {
+  content: ''; position: absolute; z-index: -1; inset-block: 0; left: 0; inline-size: min(46%, 380px);
+  background: var(--h-art) center 88% / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(to right, #000 60%, transparent); mask-image: linear-gradient(to right, #000 60%, transparent);
+}
+:root:is([data-course="atomic-habits"], [data-course="indistractable"], [data-course="three-second-rule"], [data-course="resultant-intelligence"], [data-course="deep-work"]) .pc-hero__title { font-family: var(--h-title); }
+:root:is([data-course="atomic-habits"], [data-course="indistractable"], [data-course="three-second-rule"], [data-course="resultant-intelligence"], [data-course="deep-work"]) :is(.pc-hero__sub, .pc-hero .pc-progress__row) { color: rgba(var(--h-ink), .86); }
+:root:is([data-course="atomic-habits"], [data-course="indistractable"], [data-course="three-second-rule"], [data-course="resultant-intelligence"], [data-course="deep-work"]) .pc-hero__badge { background: rgba(var(--h-ink), .12); color: rgb(var(--h-ink)); }
+:root:is([data-course="atomic-habits"], [data-course="indistractable"], [data-course="three-second-rule"], [data-course="resultant-intelligence"], [data-course="deep-work"]) .pc-hero .pc-progress__bar { background: rgba(var(--h-ink), .18); }
+:root:is([data-course="atomic-habits"], [data-course="indistractable"], [data-course="three-second-rule"], [data-course="resultant-intelligence"], [data-course="deep-work"]) .pc-hero .pc-progress__pct { color: rgb(var(--h-accent)); }
+:root:is([data-course="atomic-habits"], [data-course="indistractable"], [data-course="three-second-rule"], [data-course="resultant-intelligence"], [data-course="deep-work"]) .pc-hero .pc-progress__fill { background: var(--h-fill); }
+@media (max-width: 700px) { :root:is([data-course="atomic-habits"], [data-course="indistractable"], [data-course="three-second-rule"], [data-course="resultant-intelligence"], [data-course="deep-work"]) .pc-hero::before { opacity: .2; inline-size: 60%; } }
+/* Karantina is narrow: it needs a larger size */
+.lib-cover:is([data-course="three-second-rule"], [data-course="ms-three-second-rule"], [data-course="grit"], [data-course="ms-grit"], [data-course="awaken-the-giant"], [data-course="ms-awaken-the-giant"]) .lib-cover__title { font-size: 2.3rem; line-height: .95; }
+.shelf-spine:is([data-spine="three-second-rule"], [data-spine="ms-three-second-rule"], [data-spine="grit"], [data-spine="ms-grit"], [data-spine="awaken-the-giant"], [data-spine="ms-awaken-the-giant"]) .shelf-spine__title { font-size: 1.5rem; line-height: 1; }
+:root:is([data-course="three-second-rule"]) .pc-hero__title { font-size: clamp(2.8rem, 7vw, 4.4rem); line-height: .95; }
+
+/* atomic-habits */
+.lib-cover[data-course="atomic-habits"], .lib-cover[data-course="ms-atomic-habits"] { --c-ground: 245, 238, 222; --c-ink: 42, 38, 32; --c-accent: 154, 106, 18; --c-art: url("../assets/covers/ms-atomic-habits.webp"); --c-title: 'Suez One', serif; }
+.shelf-spine[data-spine="atomic-habits"], .shelf-spine[data-spine="ms-atomic-habits"] { --tone: 220, 214, 200; --ink: 42, 38, 32; --c-title: 'Suez One', serif; }
+:root[data-course="atomic-habits"] { --h-ink: 42, 38, 32; --h-accent: 154, 106, 18; --h-fill: rgb(154, 106, 18); --h-ground: rgb(245, 238, 222); --h-art: url("../assets/covers/ms-atomic-habits.webp"); --h-title: 'Suez One', serif; }
+:root[data-course="atomic-habits"][data-theme="light"] { --bg-rgb: 249, 246, 238; --bg2-rgb: 252, 251, 248; --bg3-rgb: 238, 231, 216; --fg-rgb: 45, 38, 22; --brand-rgb: 145, 100, 17; --brand-hi-rgb: 171, 118, 20; --brand-deep-rgb: 104, 72, 12; --brand2-rgb: 131, 104, 40; --brand2-hi-rgb: 158, 124, 48; --accent-rgb: 145, 100, 17; --shadow-rgb: 66, 57, 36; }
+:root[data-course="atomic-habits"][data-theme="dark"] { --bg-rgb: 27, 22, 11; --bg2-rgb: 36, 29, 15; --bg3-rgb: 65, 55, 31; --surface-rgb: 45, 38, 22; --on-brand-rgb: 27, 22, 11; --brand-rgb: 229, 161, 35; --brand-hi-rgb: 255, 180, 39; --brand-deep-rgb: 183, 128, 28; --brand2-rgb: 245, 238, 222; --brand2-hi-rgb: 255, 255, 249; --accent-rgb: 229, 161, 35; }
+
+/* indistractable */
+.lib-cover[data-course="indistractable"], .lib-cover[data-course="ms-indistractable"] { --c-ground: 242, 194, 48; --c-ink: 27, 26, 23; --c-accent: 27, 26, 23; --c-art: url("../assets/covers/ms-indistractable.webp"); --c-title: 'Heebo', sans-serif; }
+.shelf-spine[data-spine="indistractable"], .shelf-spine[data-spine="ms-indistractable"] { --tone: 218, 175, 43; --ink: 27, 26, 23; --c-title: 'Heebo', sans-serif; }
+:root[data-course="indistractable"] { --h-ink: 27, 26, 23; --h-accent: 27, 26, 23; --h-fill: rgb(27, 26, 23); --h-ground: rgb(242, 194, 48); --h-art: url("../assets/covers/ms-indistractable.webp"); --h-title: 'Heebo', sans-serif; }
+:root[data-course="indistractable"][data-theme="light"] { --bg-rgb: 249, 246, 238; --bg2-rgb: 252, 251, 248; --bg3-rgb: 238, 233, 216; --fg-rgb: 45, 39, 22; --brand-rgb: 139, 106, 9; --brand-hi-rgb: 163, 126, 10; --brand-deep-rgb: 100, 77, 6; --brand2-rgb: 139, 106, 9; --brand2-hi-rgb: 166, 128, 10; --accent-rgb: 139, 106, 9; --shadow-rgb: 66, 59, 36; }
+:root[data-course="indistractable"][data-theme="dark"] { --bg-rgb: 27, 23, 11; --bg2-rgb: 36, 31, 15; --bg3-rgb: 65, 57, 31; --surface-rgb: 45, 39, 22; --on-brand-rgb: 27, 23, 11; --brand-rgb: 242, 194, 48; --brand-hi-rgb: 255, 217, 54; --brand-deep-rgb: 194, 155, 38; --brand2-rgb: 242, 194, 48; --brand2-hi-rgb: 255, 217, 54; --accent-rgb: 242, 194, 48; }
+
+/* three-second-rule */
+.lib-cover[data-course="three-second-rule"], .lib-cover[data-course="ms-three-second-rule"] { --c-ground: 213, 35, 21; --c-ink: 255, 246, 230; --c-accent: 255, 210, 90; --c-art: url("../assets/covers/ms-three-second-rule.webp"); --c-title: 'Karantina', 'Heebo', sans-serif; }
+.shelf-spine[data-spine="three-second-rule"], .shelf-spine[data-spine="ms-three-second-rule"] { --tone: 213, 35, 21; --ink: 255, 246, 230; --c-title: 'Karantina', 'Heebo', sans-serif; }
+:root[data-course="three-second-rule"] { --h-ink: 255, 246, 230; --h-accent: 255, 210, 90; --h-fill: rgb(255, 210, 90); --h-ground: rgb(213, 35, 21); --h-art: url("../assets/covers/ms-three-second-rule.webp"); --h-title: 'Karantina', 'Heebo', sans-serif; }
+:root[data-course="three-second-rule"][data-theme="light"] { --bg-rgb: 249, 239, 238; --bg2-rgb: 252, 248, 248; --bg3-rgb: 238, 217, 216; --fg-rgb: 45, 23, 22; --brand-rgb: 141, 103, 0; --brand-hi-rgb: 166, 121, 0; --brand-deep-rgb: 102, 74, 0; --brand2-rgb: 148, 95, 0; --brand2-hi-rgb: 178, 114, 0; --accent-rgb: 141, 103, 0; --shadow-rgb: 66, 38, 36; }
+:root[data-course="three-second-rule"][data-theme="dark"] { --bg-rgb: 27, 13, 11; --bg2-rgb: 36, 17, 15; --bg3-rgb: 65, 34, 31; --surface-rgb: 45, 23, 22; --on-brand-rgb: 27, 13, 11; --brand-rgb: 255, 210, 90; --brand-hi-rgb: 255, 235, 101; --brand-deep-rgb: 204, 168, 72; --brand2-rgb: 238, 98, 87; --brand2-hi-rgb: 255, 110, 98; --accent-rgb: 255, 210, 90; }
+
+/* resultant-intelligence */
+.lib-cover[data-course="resultant-intelligence"], .lib-cover[data-course="ms-resultant-intelligence"] { --c-ground: 15, 61, 58; --c-ink: 239, 251, 244; --c-accent: 127, 224, 184; --c-art: url("../assets/covers/ms-resultant-intelligence.webp"); --c-title: 'Secular One', sans-serif; }
+.shelf-spine[data-spine="resultant-intelligence"], .shelf-spine[data-spine="ms-resultant-intelligence"] { --tone: 15, 61, 58; --ink: 239, 251, 244; --c-title: 'Secular One', sans-serif; }
+:root[data-course="resultant-intelligence"] { --h-ink: 239, 251, 244; --h-accent: 127, 224, 184; --h-fill: rgb(127, 224, 184); --h-ground: rgb(15, 61, 58); --h-art: url("../assets/covers/ms-resultant-intelligence.webp"); --h-title: 'Secular One', sans-serif; }
+:root[data-course="resultant-intelligence"][data-theme="light"] { --bg-rgb: 238, 249, 248; --bg2-rgb: 248, 252, 252; --bg3-rgb: 216, 238, 237; --fg-rgb: 22, 45, 43; --brand-rgb: 29, 118, 81; --brand-hi-rgb: 34, 140, 96; --brand-deep-rgb: 21, 85, 59; --brand2-rgb: 31, 123, 69; --brand2-hi-rgb: 37, 147, 83; --accent-rgb: 29, 118, 81; --shadow-rgb: 36, 66, 64; }
+:root[data-course="resultant-intelligence"][data-theme="dark"] { --bg-rgb: 11, 27, 26; --bg2-rgb: 15, 36, 34; --bg3-rgb: 31, 65, 63; --surface-rgb: 22, 45, 43; --on-brand-rgb: 11, 27, 26; --brand-rgb: 127, 224, 184; --brand-hi-rgb: 142, 251, 206; --brand-deep-rgb: 102, 179, 147; --brand2-rgb: 43, 176, 167; --brand2-hi-rgb: 48, 197, 187; --accent-rgb: 127, 224, 184; }
+
+/* deep-work */
+.lib-cover[data-course="deep-work"], .lib-cover[data-course="ms-deep-work"] { --c-ground: 9, 23, 35; --c-ink: 234, 241, 245; --c-accent: 242, 180, 90; --c-art: url("../assets/covers/ms-deep-work.webp"); --c-title: 'Heebo', sans-serif; }
+.shelf-spine[data-spine="deep-work"], .shelf-spine[data-spine="ms-deep-work"] { --tone: 9, 23, 35; --ink: 234, 241, 245; --c-title: 'Heebo', sans-serif; }
+:root[data-course="deep-work"] { --h-ink: 234, 241, 245; --h-accent: 242, 180, 90; --h-fill: rgb(242, 180, 90); --h-ground: rgb(9, 23, 35); --h-art: url("../assets/covers/ms-deep-work.webp"); --h-title: 'Heebo', sans-serif; }
+:root[data-course="deep-work"][data-theme="light"] { --bg-rgb: 238, 244, 249; --bg2-rgb: 248, 250, 252; --bg3-rgb: 216, 228, 238; --fg-rgb: 22, 34, 45; --brand-rgb: 156, 98, 12; --brand-hi-rgb: 185, 115, 15; --brand-deep-rgb: 113, 70, 9; --brand2-rgb: 66, 112, 138; --brand2-hi-rgb: 79, 134, 166; --accent-rgb: 156, 98, 12; --shadow-rgb: 36, 52, 66; }
+:root[data-course="deep-work"][data-theme="dark"] { --bg-rgb: 11, 20, 27; --bg2-rgb: 15, 26, 36; --bg3-rgb: 31, 50, 65; --surface-rgb: 22, 34, 45; --on-brand-rgb: 11, 20, 27; --brand-rgb: 242, 180, 90; --brand-hi-rgb: 255, 202, 101; --brand-deep-rgb: 194, 144, 72; --brand2-rgb: 79, 149, 210; --brand2-hi-rgb: 89, 167, 235; --accent-rgb: 242, 180, 90; }
+
+/* thinking-fast-slow */
+.lib-cover[data-course="thinking-fast-slow"], .lib-cover[data-course="ms-thinking-fast-slow"] { --c-ground: 238, 235, 230; --c-ink: 34, 37, 43; --c-accent: 179, 52, 31; --c-art: url("../assets/covers/ms-thinking-fast-slow.webp"); --c-title: 'Frank Ruhl Libre', serif; }
+.shelf-spine[data-spine="thinking-fast-slow"], .shelf-spine[data-spine="ms-thinking-fast-slow"] { --tone: 214, 212, 207; --ink: 34, 37, 43; --c-title: 'Frank Ruhl Libre', serif; }
+
+/* mindset-book */
+.lib-cover[data-course="mindset-book"], .lib-cover[data-course="ms-mindset-book"] { --c-ground: 220, 236, 220; --c-ink: 31, 58, 44; --c-accent: 47, 107, 74; --c-art: url("../assets/covers/ms-mindset-book.webp"); --c-title: 'Varela Round', sans-serif; }
+.shelf-spine[data-spine="mindset-book"], .shelf-spine[data-spine="ms-mindset-book"] { --tone: 198, 212, 198; --ink: 31, 58, 44; --c-title: 'Varela Round', sans-serif; }
+
+/* think-and-grow-rich */
+.lib-cover[data-course="think-and-grow-rich"], .lib-cover[data-course="ms-think-and-grow-rich"] { --c-ground: 23, 12, 5; --c-ink: 243, 223, 168; --c-accent: 217, 164, 65; --c-art: url("../assets/covers/ms-think-and-grow-rich.webp"); --c-title: 'Frank Ruhl Libre', serif; }
+.shelf-spine[data-spine="think-and-grow-rich"], .shelf-spine[data-spine="ms-think-and-grow-rich"] { --tone: 23, 12, 5; --ink: 243, 223, 168; --c-title: 'Frank Ruhl Libre', serif; }
+
+/* positive-intelligence */
+.lib-cover[data-course="positive-intelligence"], .lib-cover[data-course="ms-positive-intelligence"] { --c-ground: 242, 177, 157; --c-ink: 74, 35, 64; --c-accent: 162, 59, 98; --c-art: url("../assets/covers/ms-positive-intelligence.webp"); --c-title: 'Varela Round', sans-serif; }
+.shelf-spine[data-spine="positive-intelligence"], .shelf-spine[data-spine="ms-positive-intelligence"] { --tone: 242, 177, 157; --ink: 74, 35, 64; --c-title: 'Varela Round', sans-serif; }
+
+/* psychology-of-money */
+.lib-cover[data-course="psychology-of-money"], .lib-cover[data-course="ms-psychology-of-money"] { --c-ground: 61, 80, 65; --c-ink: 30, 59, 51; --c-accent: 168, 71, 43; --c-art: url("../assets/covers/ms-psychology-of-money.webp"); --c-title: 'Suez One', serif; }
+.shelf-spine[data-spine="psychology-of-money"], .shelf-spine[data-spine="ms-psychology-of-money"] { --tone: 61, 80, 65; --ink: 250, 246, 236; --c-title: 'Suez One', serif; }
+
+/* millionaire-next-door */
+.lib-cover[data-course="millionaire-next-door"], .lib-cover[data-course="ms-millionaire-next-door"] { --c-ground: 179, 214, 230; --c-ink: 29, 47, 61; --c-accent: 122, 58, 28; --c-art: url("../assets/covers/ms-millionaire-next-door.webp"); --c-title: 'Secular One', sans-serif; }
+.shelf-spine[data-spine="millionaire-next-door"], .shelf-spine[data-spine="ms-millionaire-next-door"] { --tone: 161, 193, 207; --ink: 29, 47, 61; --c-title: 'Secular One', sans-serif; }
+
+/* rich-dad-poor-dad */
+.lib-cover[data-course="rich-dad-poor-dad"], .lib-cover[data-course="ms-rich-dad-poor-dad"] { --c-ground: 75, 42, 115; --c-ink: 255, 247, 223; --c-accent: 245, 197, 66; --c-art: url("../assets/covers/ms-rich-dad-poor-dad.webp"); --c-title: 'Heebo', sans-serif; }
+.shelf-spine[data-spine="rich-dad-poor-dad"], .shelf-spine[data-spine="ms-rich-dad-poor-dad"] { --tone: 75, 42, 115; --ink: 255, 247, 223; --c-title: 'Heebo', sans-serif; }
+
+/* happy-chemicals */
+.lib-cover[data-course="happy-chemicals"], .lib-cover[data-course="ms-happy-chemicals"] { --c-ground: 255, 217, 228; --c-ink: 75, 29, 94; --c-accent: 194, 40, 106; --c-art: url("../assets/covers/ms-happy-chemicals.webp"); --c-title: 'Varela Round', sans-serif; }
+.shelf-spine[data-spine="happy-chemicals"], .shelf-spine[data-spine="ms-happy-chemicals"] { --tone: 230, 195, 205; --ink: 75, 29, 94; --c-title: 'Varela Round', sans-serif; }
+
+/* power-of-now */
+.lib-cover[data-course="power-of-now"], .lib-cover[data-course="ms-power-of-now"] { --c-ground: 232, 241, 239; --c-ink: 39, 65, 74; --c-accent: 63, 124, 134; --c-art: url("../assets/covers/ms-power-of-now.webp"); --c-title: 'Bellefair', serif; }
+.shelf-spine[data-spine="power-of-now"], .shelf-spine[data-spine="ms-power-of-now"] { --tone: 209, 217, 215; --ink: 39, 65, 74; --c-title: 'Bellefair', serif; }
+
+/* grit */
+.lib-cover[data-course="grit"], .lib-cover[data-course="ms-grit"] { --c-ground: 40, 40, 41; --c-ink: 245, 237, 226; --c-accent: 240, 138, 60; --c-art: url("../assets/covers/ms-grit.webp"); --c-title: 'Karantina', 'Heebo', sans-serif; }
+.shelf-spine[data-spine="grit"], .shelf-spine[data-spine="ms-grit"] { --tone: 40, 40, 41; --ink: 245, 237, 226; --c-title: 'Karantina', 'Heebo', sans-serif; }
+
+/* blue-ocean-strategy */
+.lib-cover[data-course="blue-ocean-strategy"], .lib-cover[data-course="ms-blue-ocean-strategy"] { --c-ground: 224, 242, 244; --c-ink: 11, 60, 93; --c-accent: 11, 110, 153; --c-art: url("../assets/covers/ms-blue-ocean-strategy.webp"); --c-title: 'Secular One', sans-serif; }
+.shelf-spine[data-spine="blue-ocean-strategy"], .shelf-spine[data-spine="ms-blue-ocean-strategy"] { --tone: 202, 218, 220; --ink: 11, 60, 93; --c-title: 'Secular One', sans-serif; }
+
+/* next-five-moves */
+.lib-cover[data-course="next-five-moves"], .lib-cover[data-course="ms-next-five-moves"] { --c-ground: 12, 13, 19; --c-ink: 244, 241, 234; --c-accent: 224, 182, 76; --c-art: url("../assets/covers/ms-next-five-moves.webp"); --c-title: 'Heebo', sans-serif; }
+.shelf-spine[data-spine="next-five-moves"], .shelf-spine[data-spine="ms-next-five-moves"] { --tone: 12, 13, 19; --ink: 244, 241, 234; --c-title: 'Heebo', sans-serif; }
+
+/* actionable-gamification */
+.lib-cover[data-course="actionable-gamification"], .lib-cover[data-course="ms-actionable-gamification"] { --c-ground: 27, 20, 100; --c-ink: 255, 255, 255; --c-accent: 255, 210, 63; --c-art: url("../assets/covers/ms-actionable-gamification.webp"); --c-title: 'Secular One', sans-serif; }
+.shelf-spine[data-spine="actionable-gamification"], .shelf-spine[data-spine="ms-actionable-gamification"] { --tone: 27, 20, 100; --ink: 255, 255, 255; --c-title: 'Secular One', sans-serif; }
+
+/* strengths-finder */
+.lib-cover[data-course="strengths-finder"], .lib-cover[data-course="ms-strengths-finder"] { --c-ground: 224, 219, 238; --c-ink: 44, 35, 82; --c-accent: 91, 63, 176; --c-art: url("../assets/covers/ms-strengths-finder.webp"); --c-title: 'Frank Ruhl Libre', serif; }
+.shelf-spine[data-spine="strengths-finder"], .shelf-spine[data-spine="ms-strengths-finder"] { --tone: 202, 197, 214; --ink: 44, 35, 82; --c-title: 'Frank Ruhl Libre', serif; }
+
+/* seven-habits */
+.lib-cover[data-course="seven-habits"], .lib-cover[data-course="ms-seven-habits"] { --c-ground: 241, 228, 200; --c-ink: 23, 50, 77; --c-accent: 140, 59, 30; --c-art: url("../assets/covers/ms-seven-habits.webp"); --c-title: 'Frank Ruhl Libre', serif; }
+.shelf-spine[data-spine="seven-habits"], .shelf-spine[data-spine="ms-seven-habits"] { --tone: 217, 205, 180; --ink: 23, 50, 77; --c-title: 'Frank Ruhl Libre', serif; }
+
+/* awaken-the-giant */
+.lib-cover[data-course="awaken-the-giant"], .lib-cover[data-course="ms-awaken-the-giant"] { --c-ground: 255, 241, 220; --c-ink: 30, 15, 8; --c-accent: 255, 241, 220; --c-art: url("../assets/covers/ms-awaken-the-giant.webp"); --c-title: 'Karantina', 'Heebo', sans-serif; }
+.shelf-spine[data-spine="awaken-the-giant"], .shelf-spine[data-spine="ms-awaken-the-giant"] { --tone: 230, 217, 198; --ink: 30, 15, 8; --c-title: 'Karantina', 'Heebo', sans-serif; }
+
+/* design-for-how-people-learn */
+.lib-cover[data-course="design-for-how-people-learn"], .lib-cover[data-course="ms-design-for-how-people-learn"] { --c-ground: 255, 243, 201; --c-ink: 35, 50, 74; --c-accent: 209, 73, 91; --c-art: url("../assets/covers/ms-design-for-how-people-learn.webp"); --c-title: 'Varela Round', sans-serif; }
+.shelf-spine[data-spine="design-for-how-people-learn"], .shelf-spine[data-spine="ms-design-for-how-people-learn"] { --tone: 230, 219, 181; --ink: 35, 50, 74; --c-title: 'Varela Round', sans-serif; }

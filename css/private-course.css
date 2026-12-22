@@ -60,7 +60,7 @@ body { background: rgb(var(--bg-rgb)); color: var(--text-primary); }
 /* ---------- buttons ---------- */
 .pc-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
-  min-block-size: 42px; padding: .5rem 1rem; border-radius: var(--radius-lg);
+  min-block-size: 44px; padding: .5rem 1rem; border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle); background: rgba(var(--fg-rgb), .04); color: var(--text-primary);
   font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; text-decoration: none;
 }
@@ -74,7 +74,7 @@ body { background: rgb(var(--bg-rgb)); color: var(--text-primary); }
 .pc-tabs { display: flex; gap: .35rem; overflow-x: auto; padding-block-end: .2rem; border-block-end: 1px solid var(--border-subtle); scrollbar-width: none; }
 .pc-tabs::-webkit-scrollbar { display: none; }
 .pc-tab {
-  flex: 0 0 auto; display: inline-flex; align-items: center; gap: .4rem; padding: .6rem .8rem;
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-inline-size: 44px; min-block-size: 44px; padding: .6rem .8rem;
   border: 0; border-block-end: 2px solid transparent; background: none; color: var(--text-muted);
   font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; white-space: nowrap;
 }
@@ -98,7 +98,7 @@ body { background: rgb(var(--bg-rgb)); color: var(--text-primary); }
 .pc-today__title { font-size: 1rem; margin: 0 0 .35rem; color: rgb(var(--brand-rgb)); }
 .pc-today p { margin: 0; line-height: 1.8; }
 .pc-claims { margin-block-start: 1.2rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
-.pc-claims summary { padding: .8rem 1rem; min-block-size: 44px; cursor: pointer; font-weight: 600; font-size: .92rem; }
+.pc-claims summary { padding: .8rem 1rem; min-block-size: 46px; box-sizing: border-box; cursor: pointer; font-weight: 600; font-size: .92rem; }
 .pc-claims summary:focus-visible { outline: 2px solid rgb(var(--brand2-rgb)); outline-offset: 2px; }
 .pc-claims ul { list-style: none; margin: 0; padding: 0 1rem 1rem; display: grid; gap: .8rem; }
 .pc-claims li { line-height: 1.7; font-size: .92rem; }
@@ -137,12 +137,23 @@ body { background: rgb(var(--bg-rgb)); color: var(--text-primary); }
 @keyframes pc-blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
 .pc-limud .sbx-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+/* ---------- workbook: a place to write under every question ---------- */
+.pc-write {
+  display: block; inline-size: 100%; box-sizing: border-box; min-block-size: 4.6rem; margin-block: .6rem 1rem; padding: .7rem .85rem; resize: none; overflow: hidden;
+  font: inherit; font-size: 16px; line-height: 1.7; color: var(--text-primary); background: rgb(var(--surface-rgb)); border: 1px solid rgba(var(--fg-rgb), .28); border-radius: var(--radius-md);
+}
+.pc-write::placeholder { color: var(--text-muted); }
+.pc-write:placeholder-shown { direction: rtl; }
+.pc-write:focus-visible { outline: 2px solid rgb(var(--brand-rgb)); outline-offset: 1px; }
+.pc-saved { font-size: .88rem; color: var(--text-secondary); }
+.pc-saved.is-bad { color: rgb(var(--brand-rgb)); font-weight: 700; }
+
 /* ---------- quiz ---------- */
 .pc-q { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: .9rem; margin: 0 0 .9rem; display: grid; gap: .45rem; min-inline-size: 0; }
-.pc-q legend { font-weight: 700; line-height: 1.6; padding: 0 .3rem; float: inline-start; inline-size: 100%; margin-block-end: .4rem; }
+.pc-q__t { font-weight: 700; line-height: 1.6; padding: 0 .3rem; margin: 0 0 .4rem; }
 .pc-opt {
   text-align: start; padding: .65rem .8rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);
-  background: rgba(var(--fg-rgb), .03); color: var(--text-primary); font: inherit; font-size: .92rem; line-height: 1.6; cursor: pointer;
+  background: rgba(var(--fg-rgb), .03); color: var(--text-primary); font: inherit; font-size: 1rem; line-height: 1.6; min-block-size: 44px; cursor: pointer;
 }
 .pc-opt:hover:not(:disabled) { border-color: rgba(var(--brand2-rgb), .6); }
 .pc-opt:disabled { cursor: default; }
@@ -202,3 +213,14 @@ body { background: rgb(var(--bg-rgb)); color: var(--text-primary); }
   .pc-lesson__actions .pc-btn { flex: 1 1 auto; padding-inline: .6rem; }
   .pc-tab span { font-size: .85rem; }
 }
+
+/* ---------- a book with its own page (css/books/, js/books/) ---------- */
+.pc-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pc-art { position: relative; }
+.pc-art canvas, .pc-art svg { display: block; inline-size: 100%; }
+.pc-mark { flex: 0 0 auto; display: block; inline-size: 28px; block-size: 28px; }
+.pc-mark > * { display: block; inline-size: 100%; block-size: 100%; }
+.pc-wmark { display: none; }
+
+/* the shared practice emojis fit no book: hidden when the page wears a skin */
+[data-skin] .lmd-ico { display: none; }

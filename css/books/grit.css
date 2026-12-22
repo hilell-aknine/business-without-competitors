@@ -1,0 +1,120 @@
+/* grit: charcoal and chalk on rock. Orange lives only inside the stone, never in a button or in words. */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wdth,wght@62.5,900;85,500;85,700&display=swap");
+:root[data-skin="grit"][data-course][data-theme] {
+  --bg-rgb: 43, 43, 45; --bg2-rgb: 28, 28, 30; --bg3-rgb: 47, 47, 49; --surface-rgb: 47, 47, 49;
+  --fg-rgb: 245, 237, 226; --brand-rgb: 245, 237, 226; --brand-hi-rgb: 255, 255, 255; --brand-deep-rgb: 189, 181, 170; --brand2-rgb: 189, 181, 170; --brand2-hi-rgb: 245, 237, 226;
+  --accent-rgb: 189, 181, 170; --on-brand-rgb: 28, 28, 30; --shadow-rgb: 0, 0, 0;
+  --chalk: #F5EDE2; --dust: #C8C0B5; --rock: #2B2B2D; --pit: #1C1C1E; --in: max(20px, 5cqi); --font-heading: "Noto Sans Hebrew", sans-serif; color-scheme: dark;
+}
+[data-skin="grit"] .pc { container-type: inline-size; max-inline-size: none; padding: 0; font: 500 1.1rem/1.55 "Noto Sans Hebrew", sans-serif; font-stretch: 85%; }
+[data-skin="grit"] .pc :is(button, textarea, input) { font-family: inherit; }
+[data-skin="grit"] .pc :is(.pc-back, .pc-hero__badge, .pc-lesson__crumbs, .pc-btn, .pc-tab, .pc-tab span, .pc-opt, .pc-q__explain, .pc-saved, .pc-les, .pc-stage summary, .pc-stage__count, .pc-mod__title, .pc-tag, .pc-claims summary, .pc-claims li, .sbx-btn, .sbx-msg, .sbx-hint, .sbx-what, .sbx-error, .sbx-inputrow textarea) { font-size: 1rem; }
+[data-skin="grit"] .pc :is(.pc-text, .pc-points, .pc-today p, .pc-q__t) { font-size: 1.1rem; color: rgb(var(--fg-rgb)); }
+[data-skin="grit"] .pc :is(.lmd-n, .lmd-step__body, .lmd-path span, .lmd-hits li) { font-size: 1rem; }
+[data-skin="grit"] .pc-lesson__actions { gap: .6rem; }
+[data-skin="grit"] .pc :is(.pc-btn, .pc-tab, .pc-les, .pc-opt, .sbx-btn, .pc-search) { min-block-size: 46px; }
+[data-skin="grit"] .pc .pc-hero { background: none; border: 0; border-radius: 0; color: rgb(var(--fg-rgb)); overflow: visible; }
+[data-skin="grit"] .pc .pc-hero::before, [data-skin="grit"] .pc .pc-hero::after { content: none; }
+[data-skin="grit"] .pc :is(.pc-progress__bar, .pc-progress__pct) { display: none; }
+[data-skin="grit"] .pc-side { background: none; border: 0; border-radius: 0; padding: 0; }
+[data-skin="grit"] .pc :is(.pc-tab i, .pc-today__title i, .pc-stage__num) { display: none; }
+
+[data-skin="grit"] .pc :is(h1, h2, h3, .pc-btn, .pc-stage__title, .sbx-btn) { font-family: "Noto Sans Hebrew", sans-serif; font-weight: 900; font-stretch: 62.5%; letter-spacing: -.01em; }
+[data-skin="grit"] .pc-back { position: relative; z-index: 2; display: flex; inline-size: fit-content; margin: 0 0 -46px; margin-inline-start: var(--in); color: var(--chalk); }
+[data-skin="grit"] .pc :is(a, button, summary, textarea, input):focus-visible { outline: 3px solid var(--chalk); outline-offset: 5px; }
+
+/* the wall, with no frame around it */
+[data-skin="grit"] .pc .pc-hero { position: relative; margin: 0; padding: 3rem var(--in) 1.8rem; min-block-size: 580px; background: var(--rock); color: var(--chalk); display: flex; flex-direction: column; align-items: flex-start; isolation: isolate; }
+[data-skin="grit"] .pc .pc-hero > :not(.pc-art) { position: relative; z-index: 1; max-inline-size: 44cqi; }
+[data-skin="grit"] .pc .pc-hero__badge { background: none; padding: 0; color: var(--dust); }
+[data-skin="grit"] .pc .pc-hero__title { margin: .4rem 0 0; inline-size: min(40cqi, 39rem); font-size: min(2.95cqi, 2.9rem); line-height: 1; letter-spacing: -.015em; color: var(--chalk); }
+/* only the first word fits at this size, so it stands alone and the rest goes under it */
+[data-skin="grit"] .pc .pc-hero__title::first-line { font-size: min(20.5cqi, 20rem); line-height: .86; }
+[data-skin="grit"] .pc .pc-hero .pc-hero__sub { margin: auto 0 0; max-inline-size: 33cqi; font-size: 1.2rem; line-height: 1.45; color: var(--chalk); }
+[data-skin="grit"] .pc .pc-progress { margin-block-start: .9rem; }
+[data-skin="grit"] .pc .pc-hero .pc-progress__row { margin: 0; font-size: 1.75rem; font-weight: 900; font-stretch: 62.5%; line-height: 1; color: var(--chalk); }
+[data-skin="grit"] .pc-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+[data-skin="grit"] .pc-art canvas { position: absolute; left: 0; top: 0; max-inline-size: none; display: block; }
+[data-skin="grit"] .pc-art .gr-man { transition: left .55s steps(5), top .55s steps(5); }
+
+[data-skin="grit"] .pc-layout { grid-template-columns: minmax(0, 1.62fr) minmax(330px, 1fr); gap: 0; align-items: stretch; background: var(--pit); }
+[data-skin="grit"] .pc-lesson { padding: 2rem var(--in) 4rem; }
+[data-skin="grit"] .pc-lesson > * { max-inline-size: 760px; }
+[data-skin="grit"] .pc-lesson__head { padding: 0; }
+[data-skin="grit"] .pc-lesson__crumbs { color: var(--dust); }
+[data-skin="grit"] .pc-lesson__title { font-size: clamp(2.5rem, 4.6cqi, 4.2rem); line-height: .95; color: var(--chalk); margin: .3rem 0 1.2rem; text-wrap: balance; }
+[data-skin="grit"] .pc-video { border-radius: 0; margin-block-end: 1.8rem; }
+[data-skin="grit"] .pc :is(.pc-btn, .sbx-btn), [data-skin="grit"] .pc :is(.pc-btn, .sbx-btn):hover:not(:disabled) { border: 0; border-block-end: 4px solid var(--chalk); border-radius: 0; background: none; box-shadow: none; transform: none; color: var(--chalk); font-size: 1.5rem; line-height: 1.1; min-block-size: 54px; padding: 0 .3rem; }
+[data-skin="grit"] .pc-lesson__actions { gap: 1.6rem; align-items: center; }
+[data-skin="grit"] .pc .pc-lesson__actions .pc-btn { font-size: 1.5rem; }
+[data-skin="grit"] .pc .pc-btn i { font-size: 1rem; }
+[data-skin="grit"] .pc :is(.pc-btn, .sbx-btn):hover:not(:disabled) { color: #fff; border-color: #fff; }
+[data-skin="grit"] .pc :is(.pc-btn--primary, .sbx-btn--main), [data-skin="grit"] .pc :is(.pc-btn--primary, .sbx-btn--main):hover:not(:disabled) { border: 0; background: var(--chalk); color: var(--pit); padding: 0 1.9rem; clip-path: polygon(2% 9%, 34% 0, 70% 5%, 99% 1%, 100% 62%, 97% 97%, 58% 93%, 21% 100%, 0 90%); }
+[data-skin="grit"] .pc :is(.pc-btn--primary, .sbx-btn--main):hover:not(:disabled) { background: #fff; }
+[data-skin="grit"] .pc :is(.pc-btn--primary, .sbx-btn--main):focus-visible { outline-offset: -9px; outline-color: var(--pit); }
+[data-skin="grit"] .pc .pc-btn--primary.is-done, [data-skin="grit"] .pc .pc-btn--primary.is-done:hover:not(:disabled) { background: #A39B90; }
+[data-skin="grit"] .pc .pc-btn--primary i { display: none; }
+[data-skin="grit"] .pc-tabs { border: 0; border-block-end: 1px solid #57534e; padding: 0; gap: 1.7rem; margin-block: 1.4rem 0; }
+[data-skin="grit"] .pc-tab { border: 0; border-radius: 0; padding: 0; background: none; color: var(--dust); font-weight: 700; }
+[data-skin="grit"] .pc-tab:hover { background: none; color: #fff; }
+[data-skin="grit"] .pc-tab.is-active { background: none; color: var(--chalk); box-shadow: inset 0 -6px var(--chalk); }
+[data-skin="grit"] .pc .pc-tab:focus-visible { outline-offset: -3px; }
+[data-skin="grit"] .pc-panel { padding: 1.7rem 0 0; }
+[data-skin="grit"] .pc-today { background: none; border: 0; border-radius: 0; padding: 0; margin-block-end: 1.8rem; }
+[data-skin="grit"] .pc-today__title, [data-skin="grit"] .pc-h3, [data-skin="grit"] .pc-limud .sbx-card h2 { font-size: 2.2rem; font-weight: 900; font-stretch: 62.5%; line-height: 1; color: var(--chalk); }
+[data-skin="grit"] .pc-h3 { margin-block: 2.4rem 1rem; }
+[data-skin="grit"] .pc-points > li { position: relative; }
+[data-skin="grit"] .pc-write { inline-size: calc(100% - 122px); min-block-size: 104px; border: 0; border-inline-start: 6px solid var(--chalk); border-radius: 0; background: #2F2F31; color: var(--chalk); font: 500 1.1rem/1.5 "Noto Sans Hebrew", sans-serif; margin-block: .7rem 1.6rem; }
+[data-skin="grit"] .pc-write::placeholder { color: var(--dust); opacity: 1; }
+[data-skin="grit"] .pc-wmark { display: block; position: absolute; inset-inline-end: 0; inset-block-end: 1.6rem; inline-size: 108px; block-size: 104px; }
+[data-skin="grit"] :is(.pc-mark, .pc-wmark) canvas { display: block; inline-size: 100%; block-size: 100%; }
+[data-skin="grit"] :is(.pc-q, .pc-claims, .pc-limud .sbx-card) { border: 0; border-radius: 0; background: var(--rock); padding: 1.3rem 1.4rem; }
+[data-skin="grit"] .pc-q__t { font-weight: 700; }
+[data-skin="grit"] .pc-opt { border: 0; border-block-end: 2px solid #57534e; border-radius: 0; background: none; color: var(--chalk); }
+[data-skin="grit"] .pc-opt:hover:not(:disabled) { background: #38383A; }
+[data-skin="grit"] .pc-opt.is-correct { background: var(--chalk); color: var(--pit); font-weight: 700; opacity: 1; }
+[data-skin="grit"] .pc-opt.is-chosen-wrong { border-block-end: 6px double var(--dust); text-decoration: line-through; }
+[data-skin="grit"] .pc-q__explain { border: 0; border-radius: 0; background: none; padding-inline: 0; color: var(--chalk); }
+[data-skin="grit"] .pc :is(.lmd-step, .lmd-path, .lmd-hits li, .sbx-msg, textarea, .lmd-src, .lmd-n, .lmd-bar, .pc-msg, .pc-pending) { border-radius: 0; }
+
+/* the route: words, and beside each one its hold */
+[data-skin="grit"] .pc-side { position: static; max-block-size: none; overflow: visible; background: var(--pit); padding: 2rem 0 3rem; padding-inline-start: 1.4rem; }
+[data-skin="grit"] .pc-search { border: 0; border-block-end: 3px solid var(--dust); border-radius: 0; background: #2F2F31; color: var(--chalk); margin-inline-end: 1.4rem; }
+[data-skin="grit"] .pc-search:focus-within { border-color: #fff; outline: 3px solid var(--chalk); }
+[data-skin="grit"] .pc .pc-search input:focus-visible { outline: 0; }
+[data-skin="grit"] .pc-search input::placeholder { color: var(--dust); opacity: 1; }
+[data-skin="grit"] .pc-stage { border: 0; background: none; }
+[data-skin="grit"] .pc-stage summary { padding: 1.1rem 0 .2rem; padding-inline-end: 1.4rem; }
+[data-skin="grit"] .pc-stage__title { font-size: 1.7rem; line-height: 1; }
+[data-skin="grit"] .pc-stage__count { color: var(--dust); }
+[data-skin="grit"] .pc-les { gap: 1rem; min-block-size: 104px; padding: 0; border-radius: 0; background: none; color: var(--chalk); font-weight: 700; line-height: 1.25; }
+[data-skin="grit"] .pc .pc-les .pc-les__title { font-size: 1.15rem; }
+[data-skin="grit"] .pc-les:hover { background: #262628; }
+[data-skin="grit"] .pc-les.is-active { background: none; color: var(--chalk); }
+[data-skin="grit"] .pc .pc-les.is-active .pc-les__title { font-size: 1.6rem; font-weight: 900; font-stretch: 62.5%; line-height: 1.05; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 7px; }
+[data-skin="grit"] .pc .pc-les:focus-visible { outline-offset: -4px; }
+[data-skin="grit"] .pc-mark { order: 2; inline-size: 150px; block-size: 104px; }
+@media (max-width: 960px) {
+  [data-skin="grit"] .pc-layout { grid-template-columns: minmax(0, 1fr); }
+  [data-skin="grit"] .pc-side { padding-inline-start: var(--in); }
+}
+@media (max-width: 860px) {
+  [data-skin="grit"] .pc .pc-hero { min-block-size: 0; padding: 2.7rem var(--in) 336px; }
+  [data-skin="grit"] .pc .pc-hero > :not(.pc-art) { max-inline-size: none; }
+  [data-skin="grit"] .pc .pc-hero__badge { margin: 0; }
+  [data-skin="grit"] .pc .pc-hero__title { inline-size: 76cqi; font-size: 2.05rem; margin: 0; }
+  [data-skin="grit"] .pc .pc-hero__title::first-line { font-size: 39cqi; line-height: .84; }
+  [data-skin="grit"] .pc .pc-hero .pc-hero__sub { max-inline-size: none; margin: .7rem 0 0; font-size: 1.05rem; line-height: 1.4; }
+  [data-skin="grit"] .pc .pc-progress { margin-block-start: .6rem; }
+  [data-skin="grit"] .pc .pc-hero .pc-progress__row { font-size: 1.5rem; }
+  [data-skin="grit"] .pc-art { inset: auto 0 0; block-size: 350px; }
+  [data-skin="grit"] .pc-lesson { padding-block: 1.4rem 2.6rem; }
+  [data-skin="grit"] .pc-lesson__actions { flex-wrap: nowrap; gap: 1rem; }
+  [data-skin="grit"] .pc .pc-lesson__actions .pc-btn { white-space: nowrap; font-size: 1.35rem; }
+  [data-skin="grit"] .pc-tabs { gap: 1.3rem; }
+  [data-skin="grit"] .pc-write { inline-size: calc(100% - 82px); }
+  [data-skin="grit"] .pc-wmark { inline-size: 76px; block-size: 84px; }
+  [data-skin="grit"] .pc-les { min-block-size: 92px; }
+  [data-skin="grit"] .pc-mark { inline-size: 132px; block-size: 92px; }
+}
+@media (prefers-reduced-motion: reduce) { [data-skin="grit"] .pc-art .gr-man { transition: none; } }

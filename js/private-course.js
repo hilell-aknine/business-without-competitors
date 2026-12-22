@@ -27,7 +27,15 @@
     { id: 'coach', label: 'שאל את השיעור', icon: 'fa-robot' },
   ];
 
+  // Books with their own page: css/books/<id>.css + js/books/<id>.js, loaded only
+  // when that book is open. Without a skin the page looks as it always did.
+  var SKINS = ('atomic-habits limitless deep-work psychology-of-money happy-chemicals next-five-moves mindset-book awaken-the-giant ' +
+    'power-of-now actionable-gamification millionaire-next-door grit seven-habits thinking-fast-slow blue-ocean-strategy think-and-grow-rich ' +
+    'design-for-how-people-learn resultant-intelligence rich-dad-poor-dad strengths-finder positive-intelligence indistractable three-second-rule').split(' ');
+  var SKIN_V = '1';
+
   var state = {
+    skin: null,         // window.bwcBook of the open book
     user: null,
     course: null,
     lessons: [],        // sorted by ord
@@ -148,8 +156,59 @@
     } catch (_) { /* private mode */ }
   }
 
-  /* -------------------------------------------------------------- render */
+  /* ---------------------------------------------------------------- skin
+     A skin is drawing only, never content. js/books/<id>.js sets
+       window.bwcBook = { art(host, s), mark(host, st, i, s), write(host, on) }
+     s = { total, done: [bool], now: index of the first open lesson or -1,
+           current: index on screen, moved: index that just changed or -1 }
+     st = 'no' | 'now' | 'done'. Every function is optional. */
+  function loadSkin(id) {
+    state.skin = null;
+    if (SKINS.indexOf(id) === -1) return Promise.resolve();
+    window.bwcBook = null;
+    var get = function (tag, set) {
+      return new Promise(function (ok) {
+        var el = document.createElement(tag);
+        el.onload = function () { ok(true); }; el.onerror = function () { ok(false); };
+        set(el); document.head.appendChild(el);
+      });
+    };
+    var files = Promise.all([
+      get('link', function (el) { el.rel = 'stylesheet'; el.href = '../css/books/' + id + '.css?v=' + SKIN_V; }),
+      get('script', function (el) { el.src = '../js/books/' + id + '.js?v=' + SKIN_V; }),
+    ]);
+    var late = new Promise(function (ok) { setTimeout(function () { ok([false]); }, 6000); });
+    return Promise.race([files, late]).then(function (r) {
+      if (r.indexOf(false) !== -1 || !window.bwcBook) return; // plain page
+      state.skin = window.bwcBook;
+      document.documentElement.setAttribute('data-skin', id);
+    });
+  }
+  function skinCall(name, args) {
+    if (!state.skin || typeof state.skin[name] !== 'function') return;
+    try { state.skin[name].apply(state.skin, args); } catch (e) { console.warn('[private-course] skin', name, e); }
+  }
+  function skinState(moved) {
+    var done = state.lessons.map(function (l) { return !!state.done[l.ord]; });
+    return { total: done.length, done: done, now: done.indexOf(false), current: state.lessons.indexOf(state.byOrd[state.current]), moved: moved == null ? -1 : moved };
+  }
+  function drawArt(moved) {
+    if (state.skin) { $('pcArt').hidden = false; skinCall('art', [$('pcArt'), skinState(moved)]); }
+  }
+  function drawMarks() {
+    if (!state.skin) return;
+    var s = skinState();
+    document.querySelectorAll('#pcToc .pc-mark').forEach(function (el) { skinCall('mark', [el, el.dataset.state, Number(el.dataset.i), s]); });
+  }
+
   function start() {
+    var c = state.course;
+    var user = state.loadedFor;
+    loadSkin(c.id).then(function () { if (state.loadedFor === user && state.course === c) show(); });
+  }
+
+  /* -------------------------------------------------------------- render */
+  function show() {
     var c = state.course;
     document.documentElement.setAttribute('data-course', c.id);
     document.title = c.title + ' - עסק ללא מתחרים';
@@ -166,17 +225,27 @@
     renderToc('');
     select(first, false);
     renderProgress();
+    if (state.skin && window.ResizeObserver && !state.sized) {
+      state.sized = true;
+      var w = 0;
+      new ResizeObserver(function () {
+        var n = $('pcArt').clientWidth;
+        if (n && n !== w) { if (w) { drawArt(); drawMarks(); } w = n; }
+      }).observe($('pcArt'));
+    }
+    if (state.skin && document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawArt(); });
   }
 
-  function renderProgress() {
+  function renderProgress(moved) {
     var total = state.lessons.length;
     var done = state.lessons.filter(function (l) { return state.done[l.ord]; }).length;
     var pct = total ? Math.round(done / total * 100) : 0;
     var ready = state.lessons.filter(function (l) { return l.content_status === 'ready'; }).length;
-    $('pcCount').textContent = done + '/' + total + ' שיעורים הושלמו · ' + ready + ' עם חומר לימוד מלא';
+    $('pcCount').textContent = state.skin ? done + ' מתוך ' + total + ' שיעורים' : done + '/' + total + ' שיעורים הושלמו · ' + ready + ' עם חומר לימוד מלא';
     $('pcPct').textContent = pct + '%';
     $('pcFill').style.inlineSize = pct + '%';
     $('pcBar').setAttribute('aria-valuenow', String(pct));
+    drawArt(moved);
   }
 
   function stageList() {
@@ -208,12 +277,12 @@
           return !q || l.title.toLowerCase().indexOf(q) !== -1 || String(m.title).toLowerCase().indexOf(q) !== -1 || String(st.title).toLowerCase().indexOf(q) !== -1;
         });
         if (!shown.length) return '';
-        return '<div class="pc-mod"><div class="pc-mod__title">' + esc(m.title) + '</div>' +
+        return '<div class="pc-mod">' + (state.skin && st.modules.length === 1 ? '' : '<div class="pc-mod__title">' + esc(m.title) + '</div>') +
           shown.map(lessonBtn).join('') + '</div>';
       }).join('');
       if (!modsHtml) return '';
       var doneN = stageLessons.filter(function (l) { return state.done[l.ord]; }).length;
-      var open = !!q || (cur && cur.stage_ord === st.ord);
+      var open = !!q || (state.skin && state.lessons.length <= 12) || (cur && cur.stage_ord === st.ord);
       return '<details class="pc-stage"' + (open ? ' open' : '') + ' data-stage="' + st.ord + '">' +
         '<summary><span class="pc-stage__num" aria-hidden="true">' + st.ord + '</span>' +
         '<span class="pc-stage__title">' + esc(st.title) + '</span>' +
@@ -221,6 +290,7 @@
         modsHtml + '</details>';
     }).join('');
     $('pcToc').innerHTML = html || '<p class="pc-empty">לא נמצאו שיעורים תואמים</p>';
+    drawMarks();
   }
 
   function lessonBtn(l) {
@@ -229,16 +299,22 @@
     var icon = done ? 'fa-circle-check' : isPractice(l) ? 'fa-dumbbell' : (l.video_type === 'youtube' || l.video_type === 'vimeo' ? 'fa-circle-play' : 'fa-file-lines');
     return '<button type="button" class="pc-les' + (active ? ' is-active' : '') + (done ? ' is-done' : '') + '" data-ord="' + l.ord + '"' +
       (active ? ' aria-current="true"' : '') + '>' +
-      '<i class="fa-solid ' + icon + '" aria-hidden="true"></i>' +
+      (state.skin ? skinMark(l, done) : '<i class="fa-solid ' + icon + '" aria-hidden="true"></i>') +
       '<span class="pc-les__title">' + esc(l.title) + '</span>' +
+      (done ? '<span class="pc-sr">, הושלם</span>' : '') +
       (l.content_status !== 'ready' ? '<span class="pc-tag">בהכנה</span>' : '') +
       '</button>';
+  }
+
+  function skinMark(l, done) {
+    var i = state.lessons.indexOf(l);
+    return '<span class="pc-mark" aria-hidden="true" data-i="' + i + '" data-state="' + (done ? 'done' : i === skinState().now ? 'now' : 'no') + '"></span>';
   }
 
   function crumbs(l) {
     var st = stageList().find(function (s) { return s.ord === l.stage_ord; });
     var m = st && (st.modules || []).find(function (x) { return x.ord === l.module_ord; });
-    return [st && st.title, m && m.title].filter(Boolean).map(esc).join(' <span aria-hidden="true">›</span> ');
+    return (state.skin && st && st.modules.length === 1 ? [st.title] : [st && st.title, m && m.title]).filter(Boolean).map(esc).join(' <span aria-hidden="true">›</span> ');
   }
 
   function isPractice(l) {
@@ -383,22 +459,68 @@
       if (!w) { p.innerHTML = pendingNote(); return; }
       p.innerHTML = todayHtml(w) +
         (w.intro ? '<p class="pc-text">' + esc(w.intro) + '</p>' : '') +
-        (Array.isArray(w.exercises) && w.exercises.length ? '<h3 class="pc-h3">תרגילים</h3><ol class="pc-points">' + w.exercises.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') +
-        (Array.isArray(w.reflection) && w.reflection.length ? '<h3 class="pc-h3">שאלות לרפלקציה</h3><ul class="pc-points pc-points--q">' + w.reflection.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '');
+        workHtml(l, 'תרגילים', w.exercises, 'e', 'ol', '') +
+        workHtml(l, 'שאלות לרפלקציה', w.reflection, 'r', 'ul', ' pc-points--q');
+      bindWork(p, l);
     } else if (state.tab === 'coach') {
       renderCoach(p, l);
     }
+  }
+
+  /* ----------------------------------------------------------- workbook
+     What the learner writes stays on this device, under this account. The
+     prompt is kept beside the answer, so an answer never moves to another
+     question when a lesson is edited. */
+  function workKey(l) { return 'bwc_pc_work_v1:' + state.user.id + ':' + state.course.id + ':' + l.ord; }
+  function readWork(l) {
+    try { return JSON.parse(localStorage.getItem(workKey(l)) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function workHtml(l, title, list, kind, tag, cls) {
+    if (!Array.isArray(list) || !list.length) return '';
+    var saved = readWork(l);
+    return '<h3 class="pc-h3">' + title + '</h3><' + tag + ' class="pc-points' + cls + '">' + list.map(function (x, i) {
+      var v = saved[x] || '';
+      return '<li><span id="pcW' + kind + i + '">' + esc(x) + '</span><textarea class="pc-write" rows="2" dir="auto" data-w="' + kind + i +
+        '" aria-labelledby="pcW' + kind + i + '" placeholder="לכתוב כאן">' + esc(v) + '</textarea>' +
+        (state.skin ? '<span class="pc-wmark" aria-hidden="true" data-on="' + (v ? 1 : 0) + '"></span>' : '') + '</li>';
+    }).join('') + '</' + tag + '>';
+  }
+  function grow(ta) { ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 2) + 'px'; }
+  function bindWork(p, l) {
+    var boxes = p.querySelectorAll('.pc-write');
+    if (!boxes.length) return;
+    var note = document.createElement('p');
+    note.className = 'pc-saved'; note.setAttribute('role', 'status');
+    note.textContent = 'מה שכותבים נשמר לבד במכשיר הזה.';
+    p.appendChild(note);
+    boxes.forEach(function (ta) {
+      var q = $('pcW' + ta.dataset.w).textContent;
+      var mark = ta.nextElementSibling;
+      var paint = function (on) { if (mark) { mark.dataset.on = on ? 1 : 0; skinCall('write', [mark, on]); } };
+      grow(ta);
+      paint(!!ta.value.trim());
+      ta.addEventListener('input', function () {
+        grow(ta);
+        var all = readWork(l); // Read again: another tab may have written meanwhile.
+        if (ta.value.trim()) all[q] = ta.value; else delete all[q];
+        try {
+          if (Object.keys(all).length) localStorage.setItem(workKey(l), JSON.stringify(all)); else localStorage.removeItem(workKey(l));
+          note.textContent = 'נשמר במכשיר הזה.'; note.classList.remove('is-bad');
+          paint(!!ta.value.trim());
+        } catch (_) { paint(false); note.textContent = 'לא הצלחנו לשמור במכשיר. כדאי להעתיק את הטקסט למקום אחר.'; note.classList.add('is-bad'); }
+      });
+    });
   }
 
   function renderQuiz(p, l) {
     var qs = Array.isArray(l.practice_questions) ? l.practice_questions : [];
     if (!qs.length) { p.innerHTML = pendingNote(); return; }
     p.innerHTML = qs.map(function (q, qi) {
-      return '<fieldset class="pc-q" data-q="' + qi + '"><legend>' + (qi + 1) + '. ' + esc(q.q) + '</legend>' +
+      return '<div class="pc-q" role="group" aria-labelledby="pcQ' + qi + '" data-q="' + qi + '"><p class="pc-q__t" id="pcQ' + qi + '">' + (qi + 1) + '. ' + esc(q.q) + '</p>' +
         (q.options || []).map(function (o, oi) {
           return '<button type="button" class="pc-opt" data-q="' + qi + '" data-o="' + oi + '">' + esc(o) + '</button>';
         }).join('') +
-        '<div class="pc-q__explain" hidden></div></fieldset>';
+        '<div class="pc-q__explain" hidden></div></div>';
     }).join('') + '<div class="pc-q__score" id="pcScore" role="status"></div>';
   }
 
@@ -500,7 +622,10 @@
     var was = !!state.done[ord];
     if (was) delete state.done[ord]; else state.done[ord] = true;
     writeLocalDone();
-    renderDone(); renderProgress(); renderToc($('pcSearch').value);
+    renderDone(); renderProgress(state.lessons.indexOf(state.byOrd[ord])); renderToc($('pcSearch').value);
+    /* a screen reader hears the result, since the drawing and the bar change silently */
+    var say = $('pcSay'), n = state.lessons.filter(function (l) { return state.done[l.ord]; }).length;
+    if (say) say.textContent = (was ? 'הסימון הוסר. ' : 'השיעור הושלם. ') + n + ' מתוך ' + state.lessons.length + ' שיעורים הושלמו.';
     var op = was
       ? sb.from('private_course_progress').delete().eq('course_id', state.course.id).eq('ord', ord)
       : sb.from('private_course_progress').upsert({ user_id: state.user.id, course_id: state.course.id, ord: ord }, { onConflict: 'user_id,course_id,ord', ignoreDuplicates: true });

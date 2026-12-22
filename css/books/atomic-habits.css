@@ -1,0 +1,52 @@
+/* atomic-habits: one gold bead is one time you did it. Gold means done and nothing else. */
+@import url("https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Suez+One&display=swap");
+:root[data-skin="atomic-habits"][data-course][data-theme] {
+  --bg-rgb: 245, 238, 222; --bg2-rgb: 251, 247, 236; --bg3-rgb: 226, 215, 191; --surface-rgb: 251, 247, 236;
+  --fg-rgb: 42, 38, 32; --brand-rgb: 42, 38, 32; --brand-hi-rgb: 74, 66, 54; --brand-deep-rgb: 27, 22, 11; --brand2-rgb: 101, 91, 74; --brand2-hi-rgb: 125, 114, 93;
+  --accent-rgb: 101, 91, 74; --on-brand-rgb: 251, 247, 236; --shadow-rgb: 70, 50, 15;
+  --ring: #a89c83; --font-heading: 'Suez One', serif; color-scheme: light;
+}
+[data-skin="atomic-habits"] .pc { font-family: 'Assistant', Heebo, sans-serif; font-size: 1.06rem; }
+[data-skin="atomic-habits"] .pc :is(button, textarea, input) { font-family: inherit; }
+[data-skin="atomic-habits"] .pc .pc-hero { padding: 1rem 0 1.6rem; margin-block-end: 1.6rem; background: none; border: 0; border-block-end: 1px solid var(--ring); border-radius: 0; color: rgb(var(--fg-rgb)); }
+[data-skin="atomic-habits"] .pc .pc-hero::before, [data-skin="atomic-habits"] .pc .pc-hero::after { content: none; }
+[data-skin="atomic-habits"] .pc .pc-hero__title { font: 400 clamp(2.5rem, 7vw, 4.6rem)/1.02 'Suez One', serif; margin: .4rem 0 .5rem; }
+[data-skin="atomic-habits"] .pc .pc-hero__title::after { content: ''; display: inline-block; inline-size: .24em; block-size: .24em; margin-inline-start: .1em; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff6d2, #f0c44a 26%, #cf9414 64%, #7e5206); }
+[data-skin="atomic-habits"] .pc .pc-hero__sub { font-size: 1.2rem; color: rgb(var(--brand2-rgb)); }
+[data-skin="atomic-habits"] .pc-art { block-size: clamp(150px, 27vw, 320px); }
+[data-skin="atomic-habits"] .pc-art canvas { block-size: 100%; }
+[data-skin="atomic-habits"] .pc .pc-progress__bar, [data-skin="atomic-habits"] .pc .pc-progress__pct { display: none; }
+[data-skin="atomic-habits"] .pc .pc-progress__row { font-size: 1.05rem; color: rgb(var(--fg-rgb)); margin-block-start: .8rem; }
+
+[data-skin="atomic-habits"] .pc-layout { grid-template-columns: minmax(0, 1fr) 330px; gap: 3.4rem; }
+[data-skin="atomic-habits"] .pc-lesson__title { font: 400 clamp(1.6rem, 3.6vw, 2.3rem)/1.2 'Suez One', serif; }
+[data-skin="atomic-habits"] .pc-btn { border-radius: 999px; border-color: var(--ring); background: none; }
+[data-skin="atomic-habits"] .pc-btn--primary { background: rgb(var(--fg-rgb)); border-color: rgb(var(--fg-rgb)); }
+[data-skin="atomic-habits"] .pc-btn--primary.is-done { background: none; color: rgb(var(--fg-rgb)); }
+[data-skin="atomic-habits"] .pc-btn--primary.is-done i { font-size: 0; inline-size: 17px; block-size: 17px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff6d2, #f0c44a 26%, #cf9414 64%, #7e5206); }
+[data-skin="atomic-habits"] .pc-tabs { border-block-end-color: var(--ring); }
+[data-skin="atomic-habits"] .pc-tab i, [data-skin="atomic-habits"] .pc-today__title i { display: none; }
+[data-skin="atomic-habits"] .pc-tab { font-size: 1rem; }
+[data-skin="atomic-habits"] :is(.pc-text, .pc-points, .pc-today p) { font-size: 1.08rem; max-inline-size: 68ch; color: rgb(var(--fg-rgb)); }
+[data-skin="atomic-habits"] .pc-today { padding: 0 0 1.2rem; background: none; border: 0; border-block-end: 1px solid var(--ring); border-radius: 0; }
+[data-skin="atomic-habits"] .pc-today__title { font: 400 1.35rem/1.3 'Suez One', serif; }
+[data-skin="atomic-habits"] .pc-h3 { font: 400 1.3rem/1.3 'Suez One', serif; }
+
+/* the lesson list: beads on a string */
+[data-skin="atomic-habits"] .pc-side { background: none; border: 0; padding: 0; }
+[data-skin="atomic-habits"] .pc-stage__num { display: none; }
+[data-skin="atomic-habits"] .pc-mod__title { padding-inline: 0; }
+[data-skin="atomic-habits"] .pc-les { position: relative; gap: .8rem; padding: .6rem 0; font-size: 1rem; border-radius: 0; color: rgb(var(--fg-rgb)); background: none; min-block-size: 44px; }
+[data-skin="atomic-habits"] .pc-les:hover .pc-les__title { text-decoration: underline; text-underline-offset: 4px; }
+[data-skin="atomic-habits"] .pc-les.is-active { font-weight: 700; }
+[data-skin="atomic-habits"] .pc-les::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 13.5px; inline-size: 1px; background: var(--ring); }
+[data-skin="atomic-habits"] .pc-mod .pc-les:first-of-type::before { inset-block-start: 50%; }
+[data-skin="atomic-habits"] .pc-mod .pc-les:last-of-type::before { inset-block-end: 50%; }
+[data-skin="atomic-habits"] .pc-mark { position: relative; }
+
+/* workbook: a line to write on, and a bead that fills once it is saved */
+[data-skin="atomic-habits"] .pc-write { border: 0; border-block-end: 1.5px solid rgb(var(--brand2-rgb)); border-radius: 0; background: none; padding-inline: 38px 0; font-size: 1.08rem; }
+[data-skin="atomic-habits"] .pc-points > li { position: relative; }
+[data-skin="atomic-habits"] .pc-wmark { display: block; position: absolute; inset-inline-start: 0; inset-block-end: 2rem; inline-size: 28px; block-size: 28px; }
+[data-skin="atomic-habits"] .pc-wmark canvas { display: block; }
+@media (max-width: 960px) { [data-skin="atomic-habits"] .pc-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }

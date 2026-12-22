@@ -1,0 +1,117 @@
+/* actionable-gamification: the toy's box. Moulded plastic, cut corners, yellow only for what is locked. */
+@import url("https://fonts.googleapis.com/css2?family=Rubik+Doodle+Shadow&family=Rubik:wght@400;500;800&display=swap");
+:root[data-skin="actionable-gamification"][data-course][data-theme] {
+  --bg-rgb: 27, 20, 100; --bg2-rgb: 20, 14, 78; --bg3-rgb: 43, 34, 144; --surface-rgb: 43, 34, 144;
+  --fg-rgb: 255, 255, 255; --brand-rgb: 255, 255, 255; --brand-hi-rgb: 226, 222, 250; --brand-deep-rgb: 169, 163, 238; --brand2-rgb: 79, 180, 242; --brand2-hi-rgb: 130, 204, 247;
+  --accent-rgb: 79, 180, 242; --on-brand-rgb: 27, 20, 100; --shadow-rgb: 7, 4, 34;
+  --box: #1B1464; --tray: #2B2290; --lift: #3A30A6; --sky: #4FB4F2; --in: max(18px, 5.4cqi); --font-heading: Rubik, sans-serif; color-scheme: dark;
+}
+[data-skin="actionable-gamification"] .pc { container-type: inline-size; max-inline-size: none; padding: 0; font: 400 1.0625rem/1.6 Rubik, sans-serif;
+  --cut: 14px; --oct: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+[data-skin="actionable-gamification"] .pc :is(button, textarea, input) { font-family: inherit; }
+[data-skin="actionable-gamification"] .pc :is(.pc-back, .pc-hero__badge, .pc-lesson__crumbs, .pc-btn, .pc-tab, .pc-tab span, .pc-opt, .pc-q__explain, .pc-saved, .pc-les, .pc-stage summary, .pc-stage__count, .pc-mod__title, .pc-tag, .pc-claims summary, .pc-claims li, .sbx-btn, .sbx-msg, .sbx-hint, .sbx-what, .sbx-error, .sbx-inputrow textarea) { font-size: 1rem; }
+[data-skin="actionable-gamification"] .pc :is(.pc-text, .pc-points, .pc-today p, .pc-q__t) { font-size: 1.1rem; color: rgb(var(--fg-rgb)); }
+[data-skin="actionable-gamification"] .pc :is(.lmd-n, .lmd-step__body, .lmd-path span, .lmd-hits li) { font-size: 1rem; }
+[data-skin="actionable-gamification"] .pc-lesson__actions { gap: .6rem; }
+[data-skin="actionable-gamification"] .pc :is(.pc-btn, .pc-tab, .pc-les, .pc-opt, .sbx-btn, .pc-search) { min-block-size: 46px; }
+[data-skin="actionable-gamification"] .pc .pc-hero { background: none; border: 0; border-radius: 0; color: rgb(var(--fg-rgb)); overflow: visible; }
+[data-skin="actionable-gamification"] .pc .pc-hero::before, [data-skin="actionable-gamification"] .pc .pc-hero::after { content: none; }
+[data-skin="actionable-gamification"] .pc :is(.pc-progress__bar, .pc-progress__pct) { display: none; }
+[data-skin="actionable-gamification"] .pc-side { background: none; border: 0; border-radius: 0; padding: 0; }
+[data-skin="actionable-gamification"] .pc :is(.pc-tab i, .pc-today__title i, .pc-stage__num) { display: none; }
+
+[data-skin="actionable-gamification"] .pc :is(h1, h2, h3, .pc-btn, .pc-tab, .pc-stage__title, .sbx-btn) { font-family: Rubik, sans-serif; }
+[data-skin="actionable-gamification"] .pc-back { position: relative; z-index: 2; display: flex; inline-size: fit-content; margin: 0 0 -46px; margin-inline-start: calc(var(--in) - 6px); padding-inline: 6px; color: #fff; }
+[data-skin="actionable-gamification"] .pc :is(a, button, summary, textarea, input):focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
+
+/* the toy on its tray */
+[data-skin="actionable-gamification"] .pc .pc-hero { position: relative; margin: 0; padding: 3.2rem var(--in) 2rem; min-block-size: 470px; background: var(--tray); color: #fff; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; isolation: isolate; }
+[data-skin="actionable-gamification"] .pc .pc-hero > :not(.pc-art) { position: relative; z-index: 1; max-inline-size: 46cqi; }
+[data-skin="actionable-gamification"] .pc .pc-hero__badge { background: none; padding: 0; color: #D9D5FA; }
+[data-skin="actionable-gamification"] .pc .pc-hero__title { margin: .5rem 0 1.1rem; font: 400 clamp(3.6rem, 7.4cqi, 7.4rem)/.94 "Rubik Doodle Shadow", Rubik, sans-serif; -webkit-text-stroke: .018em currentColor; color: #fff; text-wrap: balance; }
+[data-skin="actionable-gamification"] .pc .pc-hero .pc-hero__sub { margin: 0; max-inline-size: 37cqi; font-size: 1.1rem; line-height: 1.5; color: #fff; }
+[data-skin="actionable-gamification"] .pc .pc-progress { margin-block-start: .9rem; }
+[data-skin="actionable-gamification"] .pc .pc-hero .pc-progress__row { margin: 0; font-size: 1.25rem; font-weight: 800; color: #fff; }
+[data-skin="actionable-gamification"] .pc-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+[data-skin="actionable-gamification"] .pc-art canvas { inline-size: 100%; block-size: 100%; display: block; }
+
+[data-skin="actionable-gamification"] .pc-layout { grid-template-columns: minmax(0, 1fr) minmax(290px, 27cqi); gap: 3.2cqi; align-items: start; padding: 1.6rem var(--in) 4rem; background: var(--box); }
+[data-skin="actionable-gamification"] .pc-lesson { padding: 0; }
+[data-skin="actionable-gamification"] .pc-lesson__head { padding: 0; }
+[data-skin="actionable-gamification"] .pc-lesson__title { font-size: clamp(1.9rem, 3.6cqi, 3.1rem); font-weight: 800; line-height: 1.05; color: #fff; margin: .3rem 0 1.1rem; text-wrap: balance; }
+[data-skin="actionable-gamification"] .pc-lesson__crumbs { color: #D9D5FA; }
+[data-skin="actionable-gamification"] .pc-video { border-radius: 0; margin-block-end: 1.6rem; }
+
+/* a moulded button has a side, and it goes down when pressed */
+[data-skin="actionable-gamification"] .pc :is(.pc-btn, .sbx-btn), [data-skin="actionable-gamification"] .pc :is(.pc-btn, .sbx-btn):hover:not(:disabled) { position: relative; isolation: isolate; border: 0; border-radius: 0; clip-path: var(--oct); background: #0B0738; box-shadow: none; color: #fff; font-weight: 800; min-block-size: 58px; padding: 0 28px 8px; transform: none; }
+[data-skin="actionable-gamification"] .pc :is(.pc-btn, .sbx-btn)::after { content: ""; position: absolute; z-index: -1; inset: 0 0 8px; clip-path: var(--oct); background: linear-gradient(#4A3FBD, #33299C); }
+[data-skin="actionable-gamification"] .pc :is(.pc-btn, .sbx-btn):hover:not(:disabled) { padding-block: 3px 5px; }
+[data-skin="actionable-gamification"] .pc :is(.pc-btn, .sbx-btn):hover:not(:disabled)::after { inset-block: 3px 5px; }
+[data-skin="actionable-gamification"] .pc :is(.pc-btn, .sbx-btn):active:not(:disabled)::after { inset-block: 8px 0; }
+[data-skin="actionable-gamification"] .pc :is(.pc-btn, .sbx-btn):focus-visible { outline: 0; }
+[data-skin="actionable-gamification"] .pc :is(.pc-btn, .sbx-btn):focus-visible::after { box-shadow: inset 0 0 0 4px var(--sky); }
+[data-skin="actionable-gamification"] .pc :is(.pc-btn--primary, .sbx-btn--main), [data-skin="actionable-gamification"] .pc :is(.pc-btn--primary, .sbx-btn--main):hover:not(:disabled) { background: #8F89C9; color: var(--box); }
+[data-skin="actionable-gamification"] .pc :is(.pc-btn--primary, .sbx-btn--main)::after { background: linear-gradient(#fff, #E6E4F7); }
+[data-skin="actionable-gamification"] .pc .pc-btn--primary.is-done, [data-skin="actionable-gamification"] .pc .pc-btn--primary.is-done:hover:not(:disabled) { background: #CF9E20; padding-block: 5px 3px; }
+[data-skin="actionable-gamification"] .pc .pc-btn--primary.is-done::after { background: linear-gradient(#FFE585, #FFD23F); inset-block: 5px 3px; }
+[data-skin="actionable-gamification"] .pc .pc-btn--primary i { display: none; }
+
+[data-skin="actionable-gamification"] .pc-tabs { border: 0; padding: 0; gap: 6px; margin-block: 1.1rem 0; }
+[data-skin="actionable-gamification"] .pc-tab { border: 0; border-radius: 0; clip-path: var(--oct); justify-content: center; min-block-size: 48px; padding: 0 1.35rem; background: var(--lift); color: #fff; font-weight: 500; }
+[data-skin="actionable-gamification"] .pc-tab:hover { background: #4A3FBD; }
+[data-skin="actionable-gamification"] .pc-tab.is-active { background: #fff; color: var(--box); font-weight: 800; }
+[data-skin="actionable-gamification"] .pc .pc-tab:focus-visible { outline: 0; box-shadow: inset 0 0 0 4px var(--sky); }
+[data-skin="actionable-gamification"] .pc-panel { padding: 1.7rem 0 0; }
+[data-skin="actionable-gamification"] .pc-today { background: none; border: 0; border-radius: 0; padding: 0; margin-block-end: 1.8rem; }
+[data-skin="actionable-gamification"] .pc-today__title, [data-skin="actionable-gamification"] .pc-h3, [data-skin="actionable-gamification"] .pc-limud .sbx-card h2 { font-size: 1.7rem; font-weight: 800; line-height: 1.2; color: #fff; }
+[data-skin="actionable-gamification"] .pc-h3 { margin-block: 2.2rem .9rem; }
+[data-skin="actionable-gamification"] .pc-points > li { position: relative; }
+[data-skin="actionable-gamification"] .pc-write { inline-size: calc(100% - 78px); min-block-size: 112px; border: 0; border-radius: 0; clip-path: var(--oct); background: #fff; color: var(--box); font-size: 1.0625rem; padding: 14px 18px; margin-block: .6rem 1.4rem; }
+[data-skin="actionable-gamification"] .pc .pc-write:focus { outline: 0; background: #FFF7DC; box-shadow: inset 0 0 0 4px var(--sky); }
+[data-skin="actionable-gamification"] .pc-write::placeholder { color: #5F5A92; opacity: 1; }
+[data-skin="actionable-gamification"] .pc-wmark { display: block; position: absolute; inset-inline-end: 0; inset-block-end: 1.6rem; inline-size: 58px; block-size: 63px; }
+[data-skin="actionable-gamification"] :is(.pc-mark, .pc-wmark) svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+[data-skin="actionable-gamification"] :is(.pc-q, .pc-claims, .pc-limud .sbx-card) { border: 0; border-radius: 0; --cut: 22px; clip-path: var(--oct); background: var(--tray); padding: 1.4rem 1.6rem 1.6rem; }
+[data-skin="actionable-gamification"] .pc :is(.pc-q, .pc-claims, .sbx-card) > * { --cut: 12px; }
+[data-skin="actionable-gamification"] .pc-q__t { font-weight: 800; }
+[data-skin="actionable-gamification"] .pc-opt { border: 0; border-radius: 0; --cut: 12px; clip-path: var(--oct); background: var(--box); color: #fff; padding-inline: 1.2rem; }
+[data-skin="actionable-gamification"] .pc-opt:hover:not(:disabled) { background: #120C48; }
+[data-skin="actionable-gamification"] .pc .pc-opt:focus-visible { outline: 0; box-shadow: inset 0 0 0 4px var(--sky); }
+[data-skin="actionable-gamification"] .pc-opt.is-correct { background: #FFD23F; color: var(--box); font-weight: 800; opacity: 1; }
+[data-skin="actionable-gamification"] .pc-opt.is-chosen-wrong { background: #0D0A2E; text-decoration: line-through; }
+[data-skin="actionable-gamification"] .pc-q__explain { border: 0; border-radius: 0; background: none; padding-inline: 0; color: #fff; }
+[data-skin="actionable-gamification"] .pc :is(.lmd-step, .lmd-path, .lmd-hits li, .sbx-msg, textarea, .lmd-src, .lmd-n, .lmd-bar, .pc-msg, .pc-pending) { border-radius: 0; }
+
+/* the list: sockets and bricks */
+[data-skin="actionable-gamification"] .pc-side { position: static; max-block-size: none; overflow: visible; }
+[data-skin="actionable-gamification"] .pc-search { border: 0; border-radius: 0; clip-path: var(--oct); background: #fff; color: var(--box); }
+[data-skin="actionable-gamification"] .pc-search:focus-within { box-shadow: inset 0 0 0 4px var(--sky); }
+[data-skin="actionable-gamification"] .pc .pc-search input:focus-visible { outline: 0; }
+[data-skin="actionable-gamification"] .pc-search input { color: var(--box); }
+[data-skin="actionable-gamification"] .pc-search input::placeholder { color: #5F5A92; opacity: 1; }
+[data-skin="actionable-gamification"] .pc-stage { border: 0; background: none; }
+[data-skin="actionable-gamification"] .pc-stage summary { padding: 1rem 0 .3rem; }
+[data-skin="actionable-gamification"] .pc-stage__title { font-size: 1.3rem; font-weight: 800; }
+[data-skin="actionable-gamification"] .pc-stage__count { color: #D9D5FA; }
+[data-skin="actionable-gamification"] .pc-les { gap: .8rem; min-block-size: 64px; padding: 5px 12px; margin-inline: -12px; inline-size: calc(100% + 24px); border-radius: 0; background: none; color: #fff; line-height: 1.25; }
+[data-skin="actionable-gamification"] .pc-les:hover { background: #241B7C; clip-path: var(--oct); }
+[data-skin="actionable-gamification"] .pc-les.is-active { background: var(--lift); clip-path: var(--oct); color: #fff; font-weight: 800; }
+[data-skin="actionable-gamification"] .pc .pc-les:focus-visible { outline: 0; clip-path: var(--oct); box-shadow: inset 0 0 0 4px var(--sky); }
+[data-skin="actionable-gamification"] .pc-mark { inline-size: 46px; block-size: 50px; }
+@media (max-width: 960px) { [data-skin="actionable-gamification"] .pc-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  [data-skin="actionable-gamification"] .pc .pc-hero { min-block-size: 0; padding: 224px var(--in) 1.1rem; align-items: center; text-align: center; }
+  [data-skin="actionable-gamification"] .pc .pc-hero > :not(.pc-art) { max-inline-size: none; }
+  [data-skin="actionable-gamification"] .pc .pc-hero > .pc-hero__badge:not(.pc-art) { position: absolute; inset-block-start: 12px; inset-inline-end: var(--in); }
+  [data-skin="actionable-gamification"] .pc .pc-hero__title { font-size: 14.2cqi; line-height: .92; margin: 0 0 .6rem; }
+  [data-skin="actionable-gamification"] .pc .pc-hero .pc-hero__sub { max-inline-size: none; font-size: 1rem; line-height: 1.45; }
+  [data-skin="actionable-gamification"] .pc .pc-progress { margin-block-start: .4rem; }
+  [data-skin="actionable-gamification"] .pc-art { inset: 22px 0 auto; block-size: 208px; }
+  [data-skin="actionable-gamification"] .pc-layout { padding-block-start: 1.1rem; }
+  [data-skin="actionable-gamification"] .pc-lesson__actions { flex-wrap: nowrap; gap: .4rem; }
+  [data-skin="actionable-gamification"] .pc .pc-lesson__actions .pc-btn { padding-inline: .5rem; white-space: nowrap; }
+  [data-skin="actionable-gamification"] .pc-tab { padding-inline: .95rem; }
+  [data-skin="actionable-gamification"] .pc-write { inline-size: calc(100% - 58px); }
+  [data-skin="actionable-gamification"] .pc-wmark { inline-size: 48px; block-size: 52px; }
+  [data-skin="actionable-gamification"] :is(.pc-q, .pc-claims, .pc-limud .sbx-card) { padding-inline: 1.1rem; }
+}

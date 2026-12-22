@@ -110,7 +110,9 @@
     var list = rows.slice().sort(function (a, b) { return (a.sort_order || 0) - (b.sort_order || 0); }).map(rowItem);
     list.unshift(mainItem());
     // Our own stand in the middle of the shelf, with books on both sides.
-    var more = (window.MINDSET_BOOKS || []).map(mindsetItem), half = Math.floor(more.length / 2);
+    // A book that is already a full course here is not shown again as a link.
+    var own = {}; list.forEach(function (it) { own[it.id] = true; });
+    var more = (window.MINDSET_BOOKS || []).filter(function (b) { return !own[b.id]; }).map(mindsetItem), half = Math.floor(more.length / 2);
     list = more.slice(0, half).concat(list, more.slice(half));
     list.forEach(function (it, i) {
       it.tone = i % 4;

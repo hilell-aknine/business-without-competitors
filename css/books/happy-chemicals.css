@@ -1,0 +1,138 @@
+/* happy-chemicals: see-through candy, one jar, syrup running from part to part. Buttons and signs of state stay grape; the candy colours belong to the four. */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap");
+:root[data-skin="happy-chemicals"][data-course][data-theme] {
+  --bg-rgb: 255, 246, 249; --bg2-rgb: 255, 255, 255; --bg3-rgb: 255, 217, 228; --surface-rgb: 255, 255, 255;
+  --fg-rgb: 75, 29, 94; --brand-rgb: 75, 29, 94; --brand-hi-rgb: 97, 45, 119; --brand-deep-rgb: 44, 13, 58; --brand2-rgb: 104, 60, 122; --brand2-hi-rgb: 85, 41, 104;
+  --accent-rgb: 75, 29, 94; --on-brand-rgb: 255, 255, 255; --shadow-rgb: 75, 29, 94; --glass-rgb: 255, 255, 255; --glass-k: 9; --well-rgb: 255, 255, 255; --ink-k: 1.4;
+  --deep: #2c0d3a; --font-heading: Fredoka, sans-serif; color-scheme: light;
+}
+[data-skin="happy-chemicals"] body { background: #FFF6F9; overflow-x: clip; }
+[data-skin="happy-chemicals"] .pc { isolation: isolate; font: 500 1.125rem/1.55 Fredoka, sans-serif; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc :is(button, input, textarea) { font-family: inherit; }
+[data-skin="happy-chemicals"] .pc :focus-visible { outline: 4px solid rgb(var(--fg-rgb)); outline-offset: 3px; }
+[data-skin="happy-chemicals"] .pc-back { color: rgb(var(--fg-rgb)); font-weight: 600; }
+
+/* the pink top, with syrup running down from it */
+[data-skin="happy-chemicals"] .pc .pc-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-rows: 1fr auto auto auto 1fr; gap: 0 2rem; margin: 0 0 6.6rem; padding: 0; background: none; border: 0; border-radius: 0; overflow: visible; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc .pc-hero::before, [data-skin="happy-chemicals"] .pc .pc-hero::after { content: ''; position: absolute; z-index: -1; inset-inline: calc(50% - 50vw); inset-block: -14rem 0; inline-size: auto; block-size: auto; background: #FFD9E4; opacity: 1; border: 0; border-radius: 0; transform: none; mask: none; filter: none; }
+[data-skin="happy-chemicals"] .pc .pc-hero::after { inset-block: calc(100% - 1px) auto; block-size: 90px; background: 50% 0 / 1366px 100px repeat-x url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1366 100'%3E%3Cpath d='M0 0H1366V24C1362 33 1363 47 1310.5 47S1259 33 1255 24Q1235.5 10 1216 24C1212 38 1213 54 1182 54S1152 38 1148 24Q1133 10 1118 24C1114 43 1115 61 1060.5 61S1007 43 1003 24Q972.5 10 942 24C938 48 939 68 906 68S874 48 870 24Q844 10 818 24C814 52 815 75 758.5 75S703 52 699 24Q677.5 10 656 24C652 57 653 82 618 82S584 57 580 24Q563 10 546 24C542 62 543 89 484.5 89S427 62 423 24Q390.5 10 358 24C354 22 355 32 318 32S282 22 278 24Q250 10 222 24C218 27 219 39 126 39S34 27 30 24Q15 10 0 24Z' fill='%23FFD9E4'/%3E%3C/svg%3E"); }
+[data-skin="happy-chemicals"] .pc .pc-hero__badge { grid-area: 1 / 1; place-self: start; padding: 0; background: none; font-size: 1rem; font-weight: 500; color: rgb(var(--brand2-rgb)); }
+[data-skin="happy-chemicals"] .pc .pc-hero__title { grid-area: 2 / 1; margin: 0; font: 700 clamp(3.4rem, 6.4vw, 5.6rem)/.9 Fredoka, sans-serif; letter-spacing: 0; text-wrap: balance; transform: rotate(-2deg); transform-origin: 100% 100%; }
+[data-skin="happy-chemicals"] .pc .pc-hero__sub { grid-area: 3 / 1; margin: 1.1rem 0 0; max-inline-size: 30em; font-size: 1.2rem; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-progress { grid-area: 4 / 1; margin: .8rem 0 0; }
+[data-skin="happy-chemicals"] .pc .pc-progress__bar, [data-skin="happy-chemicals"] .pc .pc-progress__pct { display: none; }
+[data-skin="happy-chemicals"] .pc .pc-progress__row { margin: 0; justify-content: flex-start; font-size: 1.2rem; font-weight: 600; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-art { grid-area: 1 / 2 / -1 / 3; block-size: clamp(300px, 28vw, 370px); margin: -2.2rem 0 -10px; }
+[data-skin="happy-chemicals"] .pc-art canvas { inline-size: 100%; block-size: 100%; }
+
+[data-skin="happy-chemicals"] .pc-layout { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 3.4rem; }
+[data-skin="happy-chemicals"] .pc-lesson { max-inline-size: none; }
+[data-skin="happy-chemicals"] .pc-lesson__head { padding: 0; }
+[data-skin="happy-chemicals"] .pc-lesson__crumbs { font-size: 1rem; color: rgb(var(--brand2-rgb)); }
+[data-skin="happy-chemicals"] .pc-lesson__title { margin: .1rem 0 1.1rem; font: 700 clamp(1.9rem, 3.4vw, 2.7rem)/1.05 Fredoka, sans-serif; letter-spacing: 0; text-wrap: balance; transform: rotate(-1deg); transform-origin: 100% 100%; }
+[data-skin="happy-chemicals"] .pc-lesson__actions { gap: .7rem; }
+[data-skin="happy-chemicals"] .pc-btn { min-block-size: 50px; padding: .5rem 1.4rem .45rem; border: 3px solid rgb(var(--fg-rgb)); border-radius: 40px; background: none; font-size: 1.1rem; font-weight: 600; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-btn:hover:not(:disabled) { border-color: rgb(var(--fg-rgb)); background: #FFD9E4; }
+[data-skin="happy-chemicals"] .pc-btn--primary, [data-skin="happy-chemicals"] .pc-limud .sbx-btn--main { position: relative; border: 0; background: rgb(var(--fg-rgb)); color: #fff; box-shadow: 0 6px 0 var(--deep); }
+[data-skin="happy-chemicals"] .pc-btn--primary:hover:not(:disabled) { background: #5d2873; }
+[data-skin="happy-chemicals"] .pc-btn--primary:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 var(--deep); }
+[data-skin="happy-chemicals"] .pc-btn--primary::before, [data-skin="happy-chemicals"] .pc-limud .sbx-btn--main::before { content: ''; position: absolute; inset-block-start: 5px; inset-inline-start: 20px; inline-size: 38%; block-size: 6px; border-radius: 9px; background: linear-gradient(90deg, #ffffff00, #ffffff70); }
+[data-skin="happy-chemicals"] .pc-btn--primary.is-done, [data-skin="happy-chemicals"] .pc-btn--primary.is-done:hover:not(:disabled) { background: #fff; color: rgb(var(--fg-rgb)); box-shadow: inset 0 0 0 3px rgb(var(--fg-rgb)), 0 6px 0 rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-btn--primary.is-done::before { content: none; }
+[data-skin="happy-chemicals"] #pcDone i { display: none; }
+[data-skin="happy-chemicals"] #pcDone.is-done i { display: block; font-size: 0; inline-size: 16px; block-size: 24px; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 48'%3E%3Cpath d='M16 1C20 12 30 22 30 32A14 14 0 0 1 2 32C2 22 12 12 16 1Z' fill='%234B1D5E'/%3E%3Cpath d='M9 30C9 25 12 21 14 17' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"); }
+
+[data-skin="happy-chemicals"] .pc-tabs { gap: 6px; margin-block: 1.7rem 0; padding: 0; border: 0; }
+[data-skin="happy-chemicals"] .pc-tab { min-block-size: 46px; padding: .3rem 1.05rem .4rem; border: 0; border-radius: 24px; font-size: 1.1rem; font-weight: 600; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc .pc-tab span { font-size: 1em; }
+[data-skin="happy-chemicals"] .pc-tab i, [data-skin="happy-chemicals"] .pc-today__title i { display: none; }
+[data-skin="happy-chemicals"] .pc-tab:hover { background: #FFD9E4; }
+[data-skin="happy-chemicals"] .pc-tab.is-active { background: rgb(var(--fg-rgb)); color: #fff; }
+[data-skin="happy-chemicals"] .pc-tab:focus-visible { outline-offset: -5px; outline-color: #C5F4E8; box-shadow: inset 0 0 0 9px rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-panel { padding: 1.6rem 0 0; }
+[data-skin="happy-chemicals"] :is(.pc-text, .pc-points, .pc-claims) { max-inline-size: 38em; font-size: 1.18rem; line-height: 1.6; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-h3 { margin: 2.2rem 0 1rem; font: 700 1.8rem/1.1 Fredoka, sans-serif; transform: rotate(-1deg); transform-origin: 100% 100%; }
+[data-skin="happy-chemicals"] .pc-today { margin: 0 0 1.7rem; padding: 1.2rem 1.6rem 1.4rem; border: 0; border-radius: 38px 30px 44px 28px; background: #FFEFA6; }
+[data-skin="happy-chemicals"] .pc-today__title { margin: 0 0 .2rem; font: 700 1.4rem/1.2 Fredoka, sans-serif; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-today p { font-size: 1.16rem; line-height: 1.5; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-claims { border: 0; border-radius: 28px 34px 26px 38px; background: #C5F4E8; padding: .3rem 1.5rem; }
+[data-skin="happy-chemicals"] .pc-claims summary { min-block-size: 48px; padding-inline: 0; font-size: 1.1rem; font-weight: 600; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-claims ul { padding-inline: 0; }
+[data-skin="happy-chemicals"] .pc-claims li { font-size: 1.05rem; }
+
+/* the list: a wrapped candy, a drop in the air, a taste that is in */
+[data-skin="happy-chemicals"] .pc-side { padding: 0; background: none; border: 0; }
+[data-skin="happy-chemicals"] .pc-search { margin: 0 0 1.2rem; min-block-size: 50px; border: 3px solid rgb(var(--fg-rgb)); border-radius: 22px 26px 20px 30px; background: #fff; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-search input::placeholder { color: rgb(var(--brand2-rgb)); opacity: 1; }
+[data-skin="happy-chemicals"] .pc-search:focus-within { outline: 4px solid rgb(var(--fg-rgb)); outline-offset: 3px; }
+[data-skin="happy-chemicals"] .pc-search input:focus-visible { outline: 0; }
+[data-skin="happy-chemicals"] .pc-stage { border: 0; }
+[data-skin="happy-chemicals"] .pc-stage__num { display: none; }
+[data-skin="happy-chemicals"] .pc-stage summary { min-block-size: 44px; padding: 0; font-size: 1.05rem; font-weight: 500; color: rgb(var(--brand2-rgb)); }
+[data-skin="happy-chemicals"] .pc-stage__count { font-size: 1.05rem; color: inherit; }
+[data-skin="happy-chemicals"] .pc-mod { padding: 0; }
+[data-skin="happy-chemicals"] .pc-mod__title { font-size: 1rem; }
+[data-skin="happy-chemicals"] .pc-les { gap: .8rem; min-block-size: 68px; padding: .3rem .7rem; border-radius: 30px 24px 34px 26px; font-size: 1.14rem; font-weight: 600; line-height: 1.2; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-les:hover { background: rgba(255, 217, 228, .55); }
+[data-skin="happy-chemicals"] .pc-les.is-active { background: #FFD9E4; font-weight: 700; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-mark { inline-size: 56px; block-size: 56px; }
+[data-skin="happy-chemicals"] .pc-mark canvas, [data-skin="happy-chemicals"] .pc-wmark canvas { display: block; inline-size: 100%; block-size: 100%; }
+
+[data-skin="happy-chemicals"] .pc-points:has(.pc-write) { max-inline-size: none; gap: 1.8rem; padding: 0; list-style-position: inside; counter-reset: q; }
+[data-skin="happy-chemicals"] .pc-points:has(.pc-write) > li { position: relative; list-style: none; }
+[data-skin="happy-chemicals"] .pc-points > li:has(.pc-write) > span:first-child::before { counter-increment: q; content: counter(q) '. ' / ''; font-weight: 700; }
+[data-skin="happy-chemicals"] .pc-points--q > li:has(.pc-write) > span:first-child::before { content: none; }
+[data-skin="happy-chemicals"] .pc-write { margin: .8rem 0 0; min-block-size: 7rem; padding: .8rem 1.1rem; padding-inline-end: 84px; border: 4px solid rgb(var(--fg-rgb)); border-radius: 22px 26px 20px 30px; background: #fff; font: 500 1.12rem/1.5 Fredoka, sans-serif; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-points > li:nth-child(even) .pc-write { border-radius: 30px 20px 28px 22px; }
+[data-skin="happy-chemicals"] .pc-write::placeholder { color: #7c5a8a; opacity: 1; }
+[data-skin="happy-chemicals"] .pc-wmark { display: block; position: absolute; inset-inline-end: 1.1rem; inset-block-end: 1.1rem; inline-size: 58px; block-size: 58px; pointer-events: none; }
+[data-skin="happy-chemicals"] .pc-saved { margin-block-start: 1.2rem; font-size: 1.05rem; color: rgb(var(--brand2-rgb)); }
+
+/* quiz: speech bubbles */
+[data-skin="happy-chemicals"] .pc-q { max-inline-size: 46rem; margin: 0 0 2.2rem; padding: 1.5rem 1.6rem 1.7rem; gap: .7rem; border: 0; border-radius: 38px 30px 44px 28px; background: #E5D5FF; }
+[data-skin="happy-chemicals"] .pc-q:nth-of-type(even) { background: #C5F4E8; border-radius: 28px 46px 30px 40px; }
+[data-skin="happy-chemicals"] .pc-q__t { padding: 0; font: 700 1.35rem/1.25 Fredoka, sans-serif; }
+[data-skin="happy-chemicals"] .pc-opt { position: relative; min-block-size: 54px; padding: .7rem 1.2rem .75rem; padding-inline-end: 3rem; border: 3px solid transparent; border-radius: 26px 26px 26px 6px; background: #fff; color: rgb(var(--fg-rgb)); font-size: 1.1rem; font-weight: 500; line-height: 1.35; }
+[data-skin="happy-chemicals"] .pc-opt:hover:not(:disabled) { border-color: rgb(var(--fg-rgb)); background: #fff; }
+[data-skin="happy-chemicals"] .pc-opt:is(.is-correct, .is-chosen-wrong)::after { position: absolute; inset-inline-end: 1.1rem; inset-block-start: .7rem; font-weight: 700; }
+[data-skin="happy-chemicals"] .pc-opt.is-correct { background: rgb(var(--fg-rgb)); color: #fff; font-weight: 600; }
+[data-skin="happy-chemicals"] .pc-opt.is-correct::after { content: '✓' / ''; }
+[data-skin="happy-chemicals"] .pc-opt.is-chosen-wrong { background: none; border: 3px dashed rgb(var(--fg-rgb)); color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-opt.is-chosen-wrong::after { content: '✕' / ''; }
+[data-skin="happy-chemicals"] .pc-q__explain { padding: .5rem .3rem 0; background: none; border: 0; font-size: 1.1rem; line-height: 1.5; color: rgb(var(--fg-rgb)); }
+[data-skin="happy-chemicals"] .pc-q__score { font-size: 1.3rem; font-weight: 700; }
+
+[data-skin="happy-chemicals"] .pc-limud { display: grid; gap: 1.6rem; margin-block-start: 1.8rem; }
+[data-skin="happy-chemicals"] .pc-limud .sbx-card { margin: 0; padding: 1.5rem 1.7rem 1.8rem; border: 0; border-radius: 38px 30px 44px 28px; background: #E5D5FF; box-shadow: none; }
+[data-skin="happy-chemicals"] .pc-limud .sbx-card:nth-of-type(3n+2) { background: #C5F4E8; border-radius: 28px 46px 30px 40px; }
+[data-skin="happy-chemicals"] .pc-limud .sbx-card:nth-of-type(3n) { background: #FFEFA6; }
+[data-skin="happy-chemicals"] .pc-limud .sbx-card h2 { font: 700 1.8rem/1.1 Fredoka, sans-serif; letter-spacing: 0; }
+[data-skin="happy-chemicals"] .pc-limud :is(.lmd-sum, .lmd-step__body, .lmd-check, .sbx-hint, .sbx-what, .sbx-msg, .lmd-path span, .sbx-btn) { font-size: 1.12rem; color: inherit; }
+[data-skin="happy-chemicals"] .pc-limud .lmd-hits li { font-size: 1rem; }
+[data-skin="happy-chemicals"] .pc-limud .lmd-step { margin: 0 0 .5rem; border: 0; border-radius: 24px 28px 22px 30px; background: #ffffffb8; }
+[data-skin="happy-chemicals"] .pc-limud .lmd-step summary { min-block-size: 52px; }
+[data-skin="happy-chemicals"] .pc-limud .lmd-n { border: 0; border-radius: 50%; background: rgb(var(--fg-rgb)); color: #fff; font: 700 1.05rem/1 Fredoka, sans-serif; }
+[data-skin="happy-chemicals"] .pc-limud .lmd-path { border: 0; border-radius: 26px 22px 30px 24px; background: #ffffffb8; }
+[data-skin="happy-chemicals"] .pc-limud .lmd-src { border-radius: 20px; background: #ffffffb8; }
+[data-skin="happy-chemicals"] .pc-limud .lmd-src a { color: rgb(var(--fg-rgb)); text-decoration: underline; }
+[data-skin="happy-chemicals"] .pc-limud .lmd-bar { border-radius: 9px; background: #ffffffb8; }
+[data-skin="happy-chemicals"] .pc-limud .sbx-btn { min-block-size: 50px; border: 3px solid rgb(var(--fg-rgb)); border-radius: 40px; font-weight: 600; }
+[data-skin="happy-chemicals"] .pc-limud .sbx-btn--main { border: 0; color: #fff; }
+[data-skin="happy-chemicals"] :is(.pc-msg, .pc-limud .sbx-msg) { border-radius: 26px 26px 26px 6px; }
+[data-skin="happy-chemicals"] :is(.pc-chat__form, .sbx-inputrow) textarea { border: 4px solid rgb(var(--fg-rgb)); border-radius: 22px 26px 20px 30px; background: #fff; font-family: inherit; }
+[data-skin="happy-chemicals"] .pc-chat__hint { color: rgb(var(--brand2-rgb)); }
+@media (max-width: 960px) {
+  [data-skin="happy-chemicals"] .pc .pc-hero { grid-template: auto / minmax(0, 1fr) auto; gap: 0 1rem; margin-block-end: 4.4rem; }
+  [data-skin="happy-chemicals"] .pc .pc-hero__title { grid-area: 1 / 1 / auto / span 2; font-size: clamp(2.7rem, 12vw, 4rem); text-align: center; transform-origin: 50% 100%; }
+  [data-skin="happy-chemicals"] .pc .pc-hero__sub { grid-area: 2 / 1 / auto / span 2; margin: .7rem auto 0; font-size: 1.08rem; line-height: 1.4; text-align: center; text-wrap: balance; }
+  [data-skin="happy-chemicals"] .pc-progress { grid-area: 3 / 1; margin-block-start: .5rem; }
+  [data-skin="happy-chemicals"] .pc .pc-progress__row { font-size: 1.08rem; }
+  [data-skin="happy-chemicals"] .pc .pc-hero__badge { grid-area: 3 / 2; align-self: end; }
+  [data-skin="happy-chemicals"] .pc-art { grid-area: 4 / 1 / auto / span 2; block-size: clamp(230px, 34vw, 300px); margin: .2rem 0 -6px; }
+  [data-skin="happy-chemicals"] .pc .pc-hero::after { block-size: 58px; background-size: 860px 63px; }
+  [data-skin="happy-chemicals"] .pc-layout { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; }
+  [data-skin="happy-chemicals"] .pc-lesson__actions .pc-btn { flex: 1 1 auto; padding-inline: .7rem; }
+  [data-skin="happy-chemicals"] .pc-tabs { gap: 0; }
+  [data-skin="happy-chemicals"] .pc-tab { padding-inline: .6rem; font-size: 1.06rem; }
+  [data-skin="happy-chemicals"] .pc-limud .sbx-card, [data-skin="happy-chemicals"] .pc-q { padding-inline: 1.2rem; }
+}

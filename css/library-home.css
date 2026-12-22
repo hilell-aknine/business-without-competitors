@@ -117,7 +117,7 @@ button, input, select { font: inherit; }
 }
 .shelf-spine::before { content: ''; position: absolute; inset: 16px 5px; border-block: 3px double currentColor; opacity: .45; }
 .shelf-spine.lib-cover--2:not(.lib-cloth) { border: 1px solid var(--border-default); }
-.shelf-spine__title { flex: none; width: calc(var(--h) - 60px); transform: rotate(-90deg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: .92rem; font-weight: 700; line-height: 1.5; }
+.shelf-spine__title { font-family: var(--c-title, inherit); flex: none; width: calc(var(--h) - 60px); transform: rotate(-90deg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: .92rem; font-weight: 700; line-height: 1.5; }
 .shelf-fill { position: absolute; inset-inline: 0; inset-block-end: 0; background: rgba(var(--glass-rgb), .2); }
 .shelf-hit { position: absolute; inset-block: 0; left: 0; width: var(--w); border-radius: 4px; -webkit-tap-highlight-color: transparent; }
 .is-before .shelf-hit { transform: translateX(var(--push)); }

@@ -1,0 +1,129 @@
+/* rich-dad-poor-dad: two cloths on both sides of a slanted seam. A closed pocket means a lesson that was done and nothing else. */
+@import url("https://fonts.googleapis.com/css2?family=Secular+One&family=Varela+Round&display=swap");
+:root[data-skin="rich-dad-poor-dad"][data-course][data-theme] {
+  --bg-rgb: 255, 247, 223; --bg2-rgb: 255, 253, 244; --bg3-rgb: 243, 227, 184; --surface-rgb: 255, 253, 244;
+  --fg-rgb: 75, 42, 115; --brand-rgb: 75, 42, 115; --brand-hi-rgb: 94, 58, 138; --brand-deep-rgb: 44, 23, 71; --brand2-rgb: 75, 42, 115; --brand2-hi-rgb: 94, 58, 138;
+  --accent-rgb: 185, 74, 54; --on-brand-rgb: 255, 247, 223; --shadow-rgb: 44, 23, 71;
+  --font-heading: 'Secular One', sans-serif; color-scheme: light;
+}
+[data-skin="rich-dad-poor-dad"] body { overflow-x: clip; background: rgb(var(--bg-rgb)) var(--cloth-linen, none) 0 0 / 192px; }
+[data-skin="rich-dad-poor-dad"] .pc { position: relative; max-inline-size: none; padding: 0; font: 400 1.08rem/1.65 'Varela Round', Arial, sans-serif; color: rgb(var(--fg-rgb)); }
+[data-skin="rich-dad-poor-dad"] .pc :is(button, textarea, input) { font-family: inherit; }
+[data-skin="rich-dad-poor-dad"] .pc :focus-visible { outline: 3px solid #B94A36; outline-offset: 4px; }
+[data-skin="rich-dad-poor-dad"] .pc-back { position: absolute; z-index: 3; inset-inline-start: 5vw; inset-block-start: 6px; margin: 0; color: #FFF7DF; font-weight: 400; }
+[data-skin="rich-dad-poor-dad"] .pc :is(.pc-back, .pc-side *):focus-visible { outline-color: #F5C542; }
+[data-skin="rich-dad-poor-dad"] .rd-half { position: absolute; inset: 0; background: #4B2A73 var(--cloth-felt, none) 0 0 / 192px; }
+[data-skin="rich-dad-poor-dad"] .rd-sew { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; }
+
+/* the opening: one voice on each cloth, and the pockets lie across the seam */
+[data-skin="rich-dad-poor-dad"] .pc .pc-hero { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 14vw; padding: 48px 0 40px; margin: 0; border: 0; border-radius: 0; color: inherit; background: rgb(var(--bg-rgb)) var(--cloth-linen, none) 0 0 / 192px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), 0 100%); }
+[data-skin="rich-dad-poor-dad"] .pc .pc-hero::before, [data-skin="rich-dad-poor-dad"] .pc .pc-hero::after { content: none; }
+[data-skin="rich-dad-poor-dad"] .pc .pc-hero > :not(.rd-half, .rd-sew) { z-index: 1; }
+[data-skin="rich-dad-poor-dad"] .pc .pc-hero__badge { position: absolute; inset-inline-end: 5vw; inset-block-start: 6px; min-block-size: 44px; padding: 0; background: none; font-size: 1rem; font-weight: 400; color: rgb(var(--fg-rgb)); }
+[data-skin="rich-dad-poor-dad"] .pc .pc-hero__title { position: relative; grid-column: 1 / -1; margin: 0; padding-inline: 5vw; columns: 2; column-gap: 12vw; orphans: 1; widows: 1; font: 400 clamp(3.2rem, 7.6vw, 8.4rem)/1.08 'Secular One', sans-serif;
+  color: transparent; background: linear-gradient(97deg, #4B2A73 calc(51.2% - 1px), #FFF7DF 51.2%); -webkit-background-clip: text; background-clip: text; }
+[data-skin="rich-dad-poor-dad"] .pc .pc-hero__sub { position: relative; grid-column: 1; margin: 0; padding-inline-start: 5vw; font-size: 1.15rem; line-height: 1.45; color: #FFF7DF; }
+[data-skin="rich-dad-poor-dad"] .pc .pc-progress { position: relative; grid-column: 2; }
+[data-skin="rich-dad-poor-dad"] .pc .pc-progress__row { margin: 0; font: 400 1.3rem/1.35 'Secular One', sans-serif; color: rgb(var(--fg-rgb)); }
+[data-skin="rich-dad-poor-dad"] .pc :is(.pc-progress__bar, .pc-progress__pct) { display: none; }
+[data-skin="rich-dad-poor-dad"] .pc .pc-art { grid-column: 1 / -1; grid-row: 3; block-size: clamp(240px, 19.4vw, 350px); margin-block-start: 12px; }
+[data-skin="rich-dad-poor-dad"] .pc-art canvas { block-size: 100%; }
+
+/* below: the list on the felt, the lesson on the linen */
+[data-skin="rich-dad-poor-dad"] .pc-layout { position: relative; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 116px; margin-block-start: -34px; padding: 74px 5vw 70px; }
+[data-skin="rich-dad-poor-dad"] .pc-side { grid-area: 1 / 1; z-index: 1; background: none; border: 0; border-radius: 0; padding: 4px; color: #FFF7DF; }
+[data-skin="rich-dad-poor-dad"] .pc-lesson { grid-area: 1 / 2; z-index: 1; }
+[data-skin="rich-dad-poor-dad"] .pc-lesson__head { padding: 0 0 1.1rem; }
+[data-skin="rich-dad-poor-dad"] .pc-lesson__crumbs { font-size: 1rem; color: inherit; }
+[data-skin="rich-dad-poor-dad"] .pc-lesson__title { margin: .1rem 0 1rem; font: 400 clamp(1.8rem, 3.4vw, 2.9rem)/1.15 'Secular One', sans-serif; }
+[data-skin="rich-dad-poor-dad"] .pc-lesson__actions { gap: .8rem; }
+[data-skin="rich-dad-poor-dad"] .pc-btn { min-block-size: 50px; padding: 8px 20px; font-family: 'Secular One', sans-serif; font-size: 1.05rem; font-weight: 400; background: none; border: 2px dashed #7A5CA3; border-radius: 5px; color: rgb(var(--fg-rgb)); }
+[data-skin="rich-dad-poor-dad"] .pc-btn:disabled { opacity: .7; }
+/* the main button is a sewn tab */
+[data-skin="rich-dad-poor-dad"] .pc :is(.pc-btn--primary, .sbx-btn--main) { padding-inline: 28px; color: #4B2A73; background: #F5C542; border: 0; border-radius: 5px; outline: 2px dashed #4B2A73; outline-offset: -7px; box-shadow: 0 3px 0 #b98d1c; }
+[data-skin="rich-dad-poor-dad"] .pc :is(.pc-btn--primary, .sbx-btn--main):focus-visible { outline: 3px solid #B94A36; outline-offset: 3px; }
+[data-skin="rich-dad-poor-dad"] .pc :is(.pc-btn--primary, .sbx-btn--main):active { transform: translateY(2px); box-shadow: 0 1px 0 #b98d1c; }
+[data-skin="rich-dad-poor-dad"] .pc .pc-btn--primary.is-done { color: #FFF7DF; background: #4B2A73; outline-color: #F5C542; box-shadow: 0 3px 0 #2C1747; }
+[data-skin="rich-dad-poor-dad"] #pcDone i { display: none; }
+[data-skin="rich-dad-poor-dad"] .pc-tabs { gap: 8px; border: 0; padding: 2px 0 4px; }
+[data-skin="rich-dad-poor-dad"] .pc-tab { min-block-size: 46px; padding: 6px 15px; font-family: 'Secular One', sans-serif; font-size: 1.02rem; font-weight: 400; color: rgb(var(--fg-rgb)); border: 2px dashed #8a6fae; border-radius: 4px; }
+[data-skin="rich-dad-poor-dad"] .pc-tab.is-active { color: #FFF7DF; background: #4B2A73; border: 2px solid #4B2A73; }
+[data-skin="rich-dad-poor-dad"] :is(.pc-tab i, .pc-today__title i) { display: none; }
+[data-skin="rich-dad-poor-dad"] .pc-panel { padding: 1.4rem 0 0; }
+[data-skin="rich-dad-poor-dad"] :is(.pc-text, .pc-points, .pc-today p, .pc-claims li, .pc-claims li span) { font-size: 1.1rem; line-height: 1.75; color: rgb(var(--fg-rgb)); max-inline-size: 62ch; }
+[data-skin="rich-dad-poor-dad"] .pc-h3 { font: 400 1.45rem/1.25 'Secular One', sans-serif; margin-block: 1.7rem .6rem; }
+/* a care label sewn on at both ends */
+[data-skin="rich-dad-poor-dad"] .pc-today { max-inline-size: 66ch; margin-block-end: 1.5rem; padding: 18px 26px 20px; background: #fffdf6; border: 0; border-inline: 3px dashed #B94A36; border-radius: 0; box-shadow: 1px 4px 0 rgba(44, 23, 71, .2); transform: rotate(-.35deg); }
+[data-skin="rich-dad-poor-dad"] .pc-today__title { font: 400 1.35rem/1.3 'Secular One', sans-serif; }
+[data-skin="rich-dad-poor-dad"] .pc-points > li { position: relative; }
+[data-skin="rich-dad-poor-dad"] .pc-points > li::marker { font-family: 'Secular One', sans-serif; }
+[data-skin="rich-dad-poor-dad"] .pc-write { min-block-size: 112px; padding: 10px 14px; padding-inline-end: 66px; font-size: 1.08rem; color: rgb(var(--fg-rgb)); background: #fffdf4; border: 2px dashed #4B2A73; border-radius: 4px; }
+[data-skin="rich-dad-poor-dad"] .pc-write::placeholder { color: #6f5a8c; opacity: 1; }
+[data-skin="rich-dad-poor-dad"] .pc-wmark { display: block; position: absolute; inset-inline-end: 10px; inset-block-end: 1.7rem; inline-size: 46px; block-size: 36px; pointer-events: none; }
+[data-skin="rich-dad-poor-dad"] .pc-wmark canvas { display: block; inline-size: 46px; block-size: 36px; }
+[data-skin="rich-dad-poor-dad"] .pc-saved { font-size: 1rem; color: inherit; }
+[data-skin="rich-dad-poor-dad"] .pc-claims { border: 2px dashed #8a6fae; border-radius: 4px; }
+[data-skin="rich-dad-poor-dad"] .pc-claims summary { font-family: 'Secular One', sans-serif; font-weight: 400; font-size: 1.08rem; }
+
+/* quiz, coach, practice */
+[data-skin="rich-dad-poor-dad"] .pc-q { padding: 0 0 1.6rem; border: 0; border-block-end: 3px dashed #B94A36; border-radius: 0; gap: .6rem; }
+[data-skin="rich-dad-poor-dad"] .pc-q__t { padding: 0; font: 400 1.25rem/1.45 'Secular One', sans-serif; }
+[data-skin="rich-dad-poor-dad"] .pc-opt { min-block-size: 50px; font-size: 1.06rem; background: #fffdf4; border: 2px dashed #8a6fae; border-radius: 4px; }
+[data-skin="rich-dad-poor-dad"] .pc-opt.is-correct { background: #D9C8EA; border: 3px solid #4B2A73; }
+[data-skin="rich-dad-poor-dad"] .pc-opt.is-chosen-wrong { background: none; border: 2px dashed #B94A36; text-decoration: line-through 1.5px #B94A36; }
+[data-skin="rich-dad-poor-dad"] .pc-q__explain { font-size: 1.06rem; color: inherit; background: none; border-radius: 0; padding: 0; padding-inline-start: 14px; border-inline-start: 4px solid #B94A36; }
+[data-skin="rich-dad-poor-dad"] .pc :is(.sbx-card, .pc-msg, .sbx-msg, .pc-chat__form textarea, .sbx-inputrow textarea, .pc-pending) { background: #fffdf4; border: 2px dashed #4B2A73; border-radius: 4px; color: rgb(var(--fg-rgb)); }
+[data-skin="rich-dad-poor-dad"] .pc :is(.pc-msg--user, .sbx-msg--me) { background: #D9C8EA; }
+[data-skin="rich-dad-poor-dad"] .pc .sbx-card h2 { font: 400 1.5rem/1.3 'Secular One', sans-serif; }
+[data-skin="rich-dad-poor-dad"] .pc :is(.sbx-hint, .sbx-what, .sbx-msg, .sbx-btn, .sbx-error, .lmd-step__body, .lmd-path span) { font-size: 1.05rem; color: inherit; }
+[data-skin="rich-dad-poor-dad"] .pc .sbx-btn:not(.sbx-btn--main) { min-block-size: 50px; border: 2px dashed #7A5CA3; border-radius: 5px; }
+[data-skin="rich-dad-poor-dad"] .lmd-step { background: none; border: 0; border-block-start: 2px dashed #8a6fae; border-radius: 0; margin: 0; }
+[data-skin="rich-dad-poor-dad"] .lmd-step summary { min-block-size: 56px; padding-inline: 2px; font-family: 'Secular One', sans-serif; font-weight: 400; font-size: 1.1rem; }
+[data-skin="rich-dad-poor-dad"] .lmd-n { border: 0; border-radius: 3px 3px 12px 12px; background: #D9C8EA; font-size: 1rem; }
+[data-skin="rich-dad-poor-dad"] .lmd-path { background: #D9C8EA var(--cloth-plaid, none) 0 0 / 192px; border: 0; border-radius: 4px; outline: 2px dashed #4B2A73; outline-offset: -7px; padding: 1.2rem; }
+[data-skin="rich-dad-poor-dad"] .lmd-path b { font-family: 'Secular One', sans-serif; font-weight: 400; font-size: 1.12rem; }
+[data-skin="rich-dad-poor-dad"] .lmd-hits li { font-size: 1rem; border: 1.5px dashed #8a6fae; border-radius: 4px; }
+[data-skin="rich-dad-poor-dad"] .lmd-bar { block-size: 12px; border-radius: 3px; background: none; border: 2px dashed #4B2A73; }
+[data-skin="rich-dad-poor-dad"] .lmd-bar i { background: #B94A36; }
+
+/* the list */
+[data-skin="rich-dad-poor-dad"] .pc-search { min-block-size: 48px; border: 2px dashed #C3AEDF; border-radius: 4px; color: #FFF7DF; }
+[data-skin="rich-dad-poor-dad"] .pc-search input { color: #FFF7DF; }
+[data-skin="rich-dad-poor-dad"] .pc-search input::placeholder { color: #E4D8F0; opacity: 1; }
+[data-skin="rich-dad-poor-dad"] .pc-stage { border: 0; }
+[data-skin="rich-dad-poor-dad"] .pc-stage summary { min-block-size: 46px; padding-inline: 0; font: 400 1.15rem/1.3 'Secular One', sans-serif; }
+[data-skin="rich-dad-poor-dad"] .pc-stage__num { display: none; }
+[data-skin="rich-dad-poor-dad"] .pc-stage__count { font-size: 1.05rem; color: inherit; }
+[data-skin="rich-dad-poor-dad"] .pc-mod__title { padding-inline: 0; font-size: 1rem; color: inherit; }
+[data-skin="rich-dad-poor-dad"] .pc-les { min-block-size: 70px; padding: 4px 0; gap: 12px; background: none; border-radius: 0; font-size: 1.06rem; line-height: 1.3; color: #FFF7DF; }
+[data-skin="rich-dad-poor-dad"] .pc-les:hover { background: none; }
+[data-skin="rich-dad-poor-dad"] .pc-les:hover .pc-les__title { text-decoration: underline dashed; text-underline-offset: 6px; }
+[data-skin="rich-dad-poor-dad"] .pc-les.is-active { background: none; color: #F5C542; font-family: 'Secular One', sans-serif; font-weight: 400; }
+[data-skin="rich-dad-poor-dad"] .pc-les.is-active .pc-les__title { text-decoration: underline 2px dashed; text-underline-offset: 7px; }
+[data-skin="rich-dad-poor-dad"] .pc-mark { inline-size: 56px; block-size: 60px; }
+[data-skin="rich-dad-poor-dad"] .pc-tag { font-size: .95rem; background: none; border: 1.5px dashed; border-radius: 4px; color: inherit; }
+[data-skin="rich-dad-poor-dad"] .pc-empty { color: inherit; }
+
+@media (max-width: 1100px) { [data-skin="rich-dad-poor-dad"] .pc-layout { grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: 96px; padding-inline: 30px; } }
+@media (max-width: 960px) {
+  [data-skin="rich-dad-poor-dad"] .pc-layout { grid-template-columns: minmax(0, 1fr); gap: 96px; padding: 62px 20px 46px; }
+  [data-skin="rich-dad-poor-dad"] .pc-lesson { grid-area: 1 / 1; }
+  [data-skin="rich-dad-poor-dad"] .pc-side { grid-area: 2 / 1; }
+}
+/* narrow: the seam crosses the pockets instead of the title */
+@media (max-width: 699px) {
+  [data-skin="rich-dad-poor-dad"] .pc-back { inset-inline-start: 20px; }
+  [data-skin="rich-dad-poor-dad"] .pc .pc-hero { display: flex; flex-direction: column; padding: 46px 0 40px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 0 100%); }
+  [data-skin="rich-dad-poor-dad"] .pc .pc-hero__badge { inset-inline-end: 20px; color: #FFF7DF; }
+  [data-skin="rich-dad-poor-dad"] .pc .pc-hero__title { columns: auto; padding-inline: 20px; font-size: clamp(2.3rem, 11.4vw, 4rem); line-height: 1.05; color: #FFF7DF; background: none; }
+  [data-skin="rich-dad-poor-dad"] .pc .pc-progress { order: 1; padding-inline: 20px; }
+  [data-skin="rich-dad-poor-dad"] .pc .pc-progress__row { font-size: 1.1rem; color: #FFF7DF; }
+  [data-skin="rich-dad-poor-dad"] .pc .pc-art { order: 2; block-size: 280px; margin-block-start: 8px; }
+  [data-skin="rich-dad-poor-dad"] .pc .pc-hero__sub { order: 3; padding: 6px 20px 0; font-size: 1.06rem; color: rgb(var(--fg-rgb)); }
+  [data-skin="rich-dad-poor-dad"] .pc-layout { margin-block-start: -18px; padding-block-start: 40px; }
+  [data-skin="rich-dad-poor-dad"] .pc-lesson__actions { gap: .6rem; }
+  [data-skin="rich-dad-poor-dad"] .pc-lesson__actions .pc-btn { padding-inline: 12px; }
+  [data-skin="rich-dad-poor-dad"] .pc-tab { padding-inline: 11px; }
+  [data-skin="rich-dad-poor-dad"] .pc-tab span { font-size: 1rem; }
+  [data-skin="rich-dad-poor-dad"] .pc-today { padding: 14px 18px 16px; }
+}
