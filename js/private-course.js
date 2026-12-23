@@ -31,7 +31,7 @@
   // when that book is open. Without a skin the page looks as it always did.
   var SKINS = ('atomic-habits limitless deep-work psychology-of-money happy-chemicals next-five-moves mindset-book awaken-the-giant ' +
     'power-of-now actionable-gamification millionaire-next-door grit seven-habits thinking-fast-slow blue-ocean-strategy think-and-grow-rich ' +
-    'design-for-how-people-learn resultant-intelligence rich-dad-poor-dad strengths-finder positive-intelligence indistractable three-second-rule').split(' ');
+    'design-for-how-people-learn resultant-intelligence rich-dad-poor-dad strengths-finder positive-intelligence indistractable three-second-rule frogs-into-princes using-your-brain').split(' ');
   var SKIN_V = '1';
 
   var state = {

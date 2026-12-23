@@ -1,0 +1,166 @@
+/* frogs-into-princes: a printed green table, and on it ivory cards with one black line. Prince up means done and nothing else. */
+@import url("https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap");
+:root[data-skin="frogs-into-princes"][data-course][data-theme] {
+  --bg-rgb: 251, 244, 223; --bg2-rgb: 255, 251, 238; --bg3-rgb: 236, 226, 196; --surface-rgb: 255, 255, 255;
+  --fg-rgb: 20, 33, 43; --brand-rgb: 39, 71, 176; --brand-hi-rgb: 39, 71, 176; --brand-deep-rgb: 26, 50, 130; --brand2-rgb: 20, 33, 43; --brand2-hi-rgb: 45, 62, 76;
+  --accent-rgb: 39, 71, 176; --on-brand-rgb: 251, 244, 223; --shadow-rgb: 8, 36, 26; --glass-rgb: 255, 255, 255; --glass-k: 9; --well-rgb: 255, 255, 255; --ink-k: 1.4;
+  --text-primary: #14212B; --text-secondary: #14212B; --text-muted: #44505A; --bg-card: #FBF4DF; --border-subtle: #14212B;
+  --fp-tb: #186B4B; --fp-iv: #FBF4DF; --fp-ink: #14212B; --fp-ye: #F5C02C; --fp-bl: #2747B0; --fp-gr: #3FA556;
+  --fp-drop: 4px 5px 0 rgba(8, 36, 26, .5);
+  --font-heading: Arimo, Heebo, sans-serif; color-scheme: light;
+}
+[data-skin="frogs-into-princes"] body { background: #186B4B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 0 26 13 13 26 0 13Z' fill='none' stroke='%23135C40' stroke-width='1.3'/%3E%3Ccircle cx='13' cy='13' r='1.5' fill='%23135C40'/%3E%3C/svg%3E") 0 0 / 26px 26px; }
+[data-skin="frogs-into-princes"] .pc { max-inline-size: 1240px; font: 400 1.06rem/1.7 Arimo, Heebo, sans-serif; color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc :is(button, textarea, input) { font-family: inherit; }
+[data-skin="frogs-into-princes"] .pc :focus-visible { outline: 3px solid var(--fp-bl); outline-offset: 3px; }
+[data-skin="frogs-into-princes"] .pc-back { color: var(--fp-iv); font-weight: 700; }
+[data-skin="frogs-into-princes"] .pc-back:focus-visible, [data-skin="frogs-into-princes"] .pc-hero :focus-visible { outline-color: var(--fp-iv); }
+
+/* the top of the page lies straight on the table: the name, the count, and all the cards */
+[data-skin="frogs-into-princes"] .pc .pc-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 450px); column-gap: 1.6rem; align-items: center; padding: .4rem .4rem 1.6rem; margin: 0; background: none; border: 0; border-radius: 0; color: var(--fp-iv); overflow: visible; }
+[data-skin="frogs-into-princes"] .pc .pc-hero::before, [data-skin="frogs-into-princes"] .pc .pc-hero::after { content: none; }
+[data-skin="frogs-into-princes"] .pc .pc-hero > * { grid-column: 1; }
+[data-skin="frogs-into-princes"] .pc .pc-hero__badge { justify-self: start; align-self: end; padding: .2rem .7rem; border: 1.5px solid var(--fp-iv); border-radius: 6px; background: none; color: var(--fp-iv); font-size: 1rem; font-weight: 400; }
+[data-skin="frogs-into-princes"] .pc .pc-hero__title { margin: .5rem 0 .3rem; font: 700 clamp(2rem, 4.5vw, 3.5rem)/1.5 Arimo, Heebo, sans-serif; color: var(--fp-iv); }
+[data-skin="frogs-into-princes"] .fp-w { display: inline-block; }
+[data-skin="frogs-into-princes"] .fp-wd { display: inline-block; block-size: 1.44em; vertical-align: -.345em; overflow: visible; }
+[data-skin="frogs-into-princes"] .fp-in { stroke: var(--fp-tb); }
+[data-skin="frogs-into-princes"] .pc .pc-hero__sub { margin: 0 0 .6rem; max-inline-size: 46ch; font-size: 1.12rem; line-height: 1.6; color: var(--fp-iv); }
+[data-skin="frogs-into-princes"] .pc .pc-hero .pc-art { grid-column: 2; grid-row: 1 / span 4; align-self: center; aspect-ratio: 1 / .8; }
+[data-skin="frogs-into-princes"] .pc-art canvas { block-size: 100%; }
+[data-skin="frogs-into-princes"] .pc .pc-progress { align-self: start; }
+[data-skin="frogs-into-princes"] .pc .pc-progress__bar, [data-skin="frogs-into-princes"] .pc .pc-progress__pct { display: none; }
+[data-skin="frogs-into-princes"] .pc .pc-progress__row { margin: 0; font-size: 1.12rem; font-weight: 700; color: var(--fp-iv); }
+
+/* the lesson is one big card lying on the table */
+[data-skin="frogs-into-princes"] .pc-layout { grid-template-columns: minmax(0, 1fr) 340px; gap: 0 2rem; padding: 1.6rem 1.7rem 2rem; background: var(--fp-iv); border: 2.5px solid var(--fp-ink); border-radius: 16px; box-shadow: inset 0 0 0 6px var(--fp-iv), inset 0 0 0 7.5px var(--fp-ink), 9px 12px 0 rgba(8, 36, 26, .45); }
+[data-skin="frogs-into-princes"] #pcVideo.pc-video--soon { border: 2px dashed var(--fp-ink); border-radius: 9px; }
+[data-skin="frogs-into-princes"] .pc-video__soon { font-size: 1.02rem; }
+[data-skin="frogs-into-princes"] .pc-lesson__head { padding: .9rem 0 .2rem; }
+[data-skin="frogs-into-princes"] .pc-lesson__crumbs { font-size: 1rem; color: var(--text-muted); }
+[data-skin="frogs-into-princes"] .pc-lesson__title { margin: .2rem 0 1rem; font: 700 clamp(1.5rem, 2.9vw, 2.05rem)/1.3 Arimo, Heebo, sans-serif; color: var(--fp-ink); text-wrap: balance; }
+[data-skin="frogs-into-princes"] .pc-lesson__actions { gap: .7rem; }
+[data-skin="frogs-into-princes"] .pc-btn { min-block-size: 48px; padding: .45rem 1.15rem; border: 2px solid var(--fp-ink); border-radius: 9px; background: var(--fp-iv); color: var(--fp-ink); font-size: 1.02rem; font-weight: 700; }
+[data-skin="frogs-into-princes"] .pc-btn:hover:not(:disabled) { border-color: var(--fp-ink); background: #fff; }
+[data-skin="frogs-into-princes"] .pc-btn:disabled { opacity: 1; border-style: dashed; color: #55606A; }
+[data-skin="frogs-into-princes"] .pc-btn--primary, [data-skin="frogs-into-princes"] .pc-btn--primary:hover:not(:disabled) { background: var(--fp-ye); color: var(--fp-ink); box-shadow: var(--fp-drop); }
+[data-skin="frogs-into-princes"] .pc-btn--primary:hover:not(:disabled) { background: #FFD75A; }
+[data-skin="frogs-into-princes"] .pc-btn--primary.is-done, [data-skin="frogs-into-princes"] .pc-btn--primary.is-done:hover:not(:disabled) { background: var(--fp-iv); box-shadow: none; }
+/* the button wears the small card: lying on its side while the lesson is open, prince up once it is done */
+[data-skin="frogs-into-princes"] .pc-btn--primary i { flex: 0 0 auto; inline-size: 20px; block-size: 28px; font-size: 0; transform: rotate(90deg); transition: transform .6s cubic-bezier(.5, 0, .2, 1); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 42'%3E%3Cpath d='M1.6 21V5a3.4 3.4 0 0 1 3.4-3.4H25a3.4 3.4 0 0 1 3.4 3.4V21Z' fill='%232747B0'/%3E%3Cpath d='M1.6 21V37a3.4 3.4 0 0 0 3.4 3.4H25a3.4 3.4 0 0 0 3.4-3.4V21Z' fill='%233FA556'/%3E%3Cpath d='M7.6 16.4V7.2l4.2 3.6L15 5l3.2 5.8 4.2-3.6v9.2Z' fill='%23F5C02C' stroke='%2314212B' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cg transform='rotate(180 15 21)' stroke='%2314212B'%3E%3Ccircle cx='10.2' cy='10.4' r='3.9' fill='%23F5C02C' stroke-width='1.1'/%3E%3Ccircle cx='19.8' cy='10.4' r='3.9' fill='%23F5C02C' stroke-width='1.1'/%3E%3Cpath d='M8.4 10.4h3.6M18 10.4h3.6' stroke-width='1.8'/%3E%3C/g%3E%3Cpath d='M1.6 21H28.4' stroke='%2314212B' stroke-width='1.5'/%3E%3Crect x='1.2' y='1.2' width='27.6' height='39.6' rx='3.6' fill='none' stroke='%2314212B' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat; }
+[data-skin="frogs-into-princes"] .pc-btn--primary i::before { content: none; }
+[data-skin="frogs-into-princes"] .pc-btn--primary.is-done i { transform: none; }
+
+/* tabs: one strip cut into cells, the open one printed in ink */
+[data-skin="frogs-into-princes"] .pc-tabs { gap: 0; margin-block: 1.5rem 0; padding: 0; border: 2.5px solid var(--fp-ink); border-radius: 9px; overflow: hidden; }
+[data-skin="frogs-into-princes"] .pc .pc-tab { flex: 1 1 0; min-block-size: 48px; padding: .4rem .5rem; border: 0; border-inline-end: 2px solid var(--fp-ink); background: var(--fp-iv); color: var(--fp-ink); font-size: 1rem; font-weight: 400; }
+[data-skin="frogs-into-princes"] .pc .pc-tab:last-child { border-inline-end: 0; }
+[data-skin="frogs-into-princes"] .pc .pc-tab span { font-size: 1em; }
+[data-skin="frogs-into-princes"] .pc-tab i, [data-skin="frogs-into-princes"] .pc-today__title i { display: none; }
+[data-skin="frogs-into-princes"] .pc .pc-tab:hover { background: #fff; }
+[data-skin="frogs-into-princes"] .pc .pc-tab.is-active { background: var(--fp-ink); color: var(--fp-iv); font-weight: 700; }
+[data-skin="frogs-into-princes"] .pc .pc-tab:focus-visible { outline-offset: -5px; }
+[data-skin="frogs-into-princes"] .pc .pc-tab.is-active:focus-visible { outline-color: var(--fp-ye); }
+[data-skin="frogs-into-princes"] .pc-panel { padding: 1.5rem 0 0; }
+[data-skin="frogs-into-princes"] :is(.pc-text, .pc-points, .pc-today p) { max-inline-size: 64ch; font-size: 1.08rem; line-height: 1.75; color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-h3 { margin: 1.8rem 0 .6rem; font: 700 1.22rem/1.35 Arimo, Heebo, sans-serif; }
+[data-skin="frogs-into-princes"] .pc-pending { background: none; border: 2px dashed var(--fp-ink); border-radius: 9px; color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-pending i { color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-today { margin: 0 0 1.4rem; padding: 0 0 1.2rem; background: none; border: 0; border-block-end: 2px dashed var(--fp-ink); border-radius: 0; }
+[data-skin="frogs-into-princes"] .pc-today__title { margin: 0 0 .2rem; font: 700 1.22rem/1.35 Arimo, Heebo, sans-serif; color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-claims { border: 2px solid var(--fp-ink); border-radius: 9px; }
+[data-skin="frogs-into-princes"] .pc-claims summary, [data-skin="frogs-into-princes"] .pc-claims li { font-size: 1.02rem; }
+
+/* workbook: the small card beside an answer finishes its turn when the answer is saved */
+[data-skin="frogs-into-princes"] .pc-points > li { position: relative; }
+[data-skin="frogs-into-princes"] .pc-points > li > span:first-child { font-weight: 700; }
+[data-skin="frogs-into-princes"] .pc-write { inline-size: calc(100% - 56px); min-block-size: 96px; padding: 10px 14px; border: 2px solid var(--fp-ink); border-radius: 9px; background: #fff; color: var(--fp-ink); font-size: 1.05rem; line-height: 1.6; }
+[data-skin="frogs-into-princes"] .pc-write::placeholder { color: #5B6570; opacity: 1; }
+[data-skin="frogs-into-princes"] .pc-write:focus-visible { outline: 3px solid var(--fp-bl); outline-offset: 2px; }
+[data-skin="frogs-into-princes"] .pc-wmark { display: grid; place-items: center; position: absolute; inset-inline-end: 0; inset-block-end: 1rem; inline-size: 46px; block-size: 46px; }
+[data-skin="frogs-into-princes"] .pc-saved { font-size: 1rem; color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-saved.is-bad { color: var(--fp-ink); text-decoration: underline; }
+[data-skin="frogs-into-princes"] .pc-print-btn { margin-block-start: 1.6rem; }
+[data-skin="frogs-into-princes"] .fp-mc { display: block; inline-size: 26px; block-size: 36.4px; transition: transform .7s cubic-bezier(.5, 0, .2, 1); }
+[data-skin="frogs-into-princes"] .pc-wmark .fp-mc { inline-size: 32px; block-size: 44.8px; }
+[data-skin="frogs-into-princes"] .fp-mc.fp-no { transform: rotate(180deg); }
+[data-skin="frogs-into-princes"] .fp-mc.fp-now { transform: rotate(90deg); }
+
+/* quiz: a right answer is printed yellow with a tick, a wrong one is struck through. No red in this deck */
+[data-skin="frogs-into-princes"] .pc-q { margin: 0 0 1.6rem; padding: 0 0 1.6rem; gap: .55rem; border: 0; border-block-end: 2px dashed var(--fp-ink); border-radius: 0; }
+[data-skin="frogs-into-princes"] .pc-q__t { padding: 0; font-size: 1.12rem; line-height: 1.5; }
+[data-skin="frogs-into-princes"] .pc-opt { position: relative; min-block-size: 50px; padding: .6rem .9rem; padding-inline-end: 2.6rem; border: 2px solid var(--fp-ink); border-radius: 9px; background: #fff; color: var(--fp-ink); font-size: 1.04rem; }
+[data-skin="frogs-into-princes"] .pc-opt:hover:not(:disabled) { border-color: var(--fp-ink); background: var(--fp-iv); box-shadow: 3px 4px 0 rgba(8, 36, 26, .5); }
+[data-skin="frogs-into-princes"] .pc-opt:is(.is-correct, .is-chosen-wrong)::after { position: absolute; inset-inline-end: .9rem; inset-block-start: 50%; translate: 0 -50%; font-weight: 700; font-size: 1.2rem; }
+[data-skin="frogs-into-princes"] .pc-opt.is-correct { border-color: var(--fp-ink); background: var(--fp-ye); font-weight: 700; }
+[data-skin="frogs-into-princes"] .pc-opt.is-correct::after { content: '✓' / ''; }
+[data-skin="frogs-into-princes"] .pc-opt.is-chosen-wrong { border: 2px dashed var(--fp-ink); background: var(--fp-iv); text-decoration: line-through; }
+[data-skin="frogs-into-princes"] .pc-opt.is-chosen-wrong::after { content: '✕' / ''; }
+[data-skin="frogs-into-princes"] .pc-q__explain { padding: .7rem 0 0; background: none; border-radius: 0; font-size: 1.04rem; color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-q__score { color: var(--fp-ink); font-size: 1.12rem; }
+
+/* the list: a small card beside every lesson, and the sign of the suit above every four */
+[data-skin="frogs-into-princes"] .pc-side { padding: 0; padding-inline-start: 1.6rem; background: none; border: 0; border-inline-start: 2px dashed var(--fp-ink); border-radius: 0; inset-block-start: 76px; max-block-size: calc(100vh - 92px); scrollbar-width: thin; scrollbar-color: var(--fp-ink) transparent; }
+[data-skin="frogs-into-princes"] .pc-search { min-block-size: 48px; margin: 3px 3px .6rem; padding: .3rem .8rem; border: 2px solid var(--fp-ink); border-radius: 9px; background: #fff; color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-search:focus-within { outline: 3px solid var(--fp-bl); outline-offset: 0; }
+[data-skin="frogs-into-princes"] .pc-search input:focus-visible { outline: none; }
+[data-skin="frogs-into-princes"] .pc-search input::placeholder { color: #5B6570; opacity: 1; }
+[data-skin="frogs-into-princes"] .pc-stage { border: 0; }
+[data-skin="frogs-into-princes"] .pc-stage summary { min-block-size: 44px; padding: .4rem .2rem; font-size: 1.06rem; color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-stage__num { display: none; }
+[data-skin="frogs-into-princes"] .pc-stage__count { font-size: 1rem; font-weight: 400; color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-mod { padding: 0 0 .4rem; }
+[data-skin="frogs-into-princes"] .pc-mod__title { padding: .3rem .2rem; font-size: 1rem; color: var(--text-muted); }
+[data-skin="frogs-into-princes"] .pc-les { position: relative; gap: .7rem; min-block-size: 54px; padding: .3rem .3rem; border-radius: 9px; font-size: 1rem; line-height: 1.35; color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-les:hover { background: #fff; }
+[data-skin="frogs-into-princes"] .pc-les.is-active { background: none; color: var(--fp-ink); font-weight: 700; box-shadow: inset 0 0 0 2px var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-les:focus-visible { outline-offset: -3px; }
+[data-skin="frogs-into-princes"] .pc-mark { display: grid; place-items: center; inline-size: 44px; block-size: 44px; }
+[data-skin="frogs-into-princes"] .pc-mark > * { inline-size: 26px; block-size: 36.4px; }
+[data-skin="frogs-into-princes"] .pc-les[data-suit] { margin-block-start: 2.5rem; }
+[data-skin="frogs-into-princes"] .pc-les[data-suit]::before { content: ''; position: absolute; inset-block-start: -2.15rem; inset-inline-start: .55rem; inline-size: 30px; block-size: 30px; background: center / contain no-repeat; }
+[data-skin="frogs-into-princes"] .pc-les[data-suit="eye"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13 -13 26 26'%3E%3Cpath d='M-11 0Q0-10 11 0Q0 10-11 0Z' fill='%23FBF4DF' stroke='%2314212B' stroke-width='2'/%3E%3Ccircle r='4.3' fill='%232747B0'/%3E%3Ccircle r='1.9' fill='%2314212B'/%3E%3C/svg%3E"); }
+[data-skin="frogs-into-princes"] .pc-les[data-suit="touch"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13 -13 26 26'%3E%3Cpath d='M0-11C5-11 8-6 8 1C8 7 5 11 0 11C-5 11-8 7-8 1C-8-6-5-11 0-11Z' fill='%23F5C02C' stroke='%2314212B' stroke-width='2'/%3E%3Cpath d='M-4.6 3.5Q0-3 4.6 3.5M-4.8-1.5Q0-8.5 4.8-1.5M-3 7.2Q0 3.6 3 7.2' fill='none' stroke='%2314212B' stroke-width='1.3'/%3E%3C/svg%3E"); }
+[data-skin="frogs-into-princes"] .pc-les[data-suit="frame"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13 -13 26 26'%3E%3Cpath d='M0-11 11 0 0 11-11 0Z' fill='%233FA556' stroke='%2314212B' stroke-width='2'/%3E%3Cpath d='M0-5 5 0 0 5-5 0Z' fill='%23FBF4DF' stroke='%2314212B' stroke-width='1.6'/%3E%3C/svg%3E"); }
+[data-skin="frogs-into-princes"] .pc-les[data-suit="crown"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13 -13 26 26'%3E%3Cpath d='M-9 8V-5L-4-1 0-8 4-1 9-5V8Z' fill='%23F5C02C' stroke='%2314212B' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+[data-skin="frogs-into-princes"] .pc-stage .pc-mod:first-of-type .pc-les[data-suit]:first-of-type { margin-block-start: 2.3rem; }
+[data-skin="frogs-into-princes"] .pc-tag { font-size: 1rem; background: none; border: 1.5px dashed var(--fp-ink); border-radius: 6px; color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-empty { color: var(--fp-ink); }
+
+/* practice lesson and coach */
+[data-skin="frogs-into-princes"] .pc-limud .sbx-card { padding: 1.2rem 1.2rem; background: #fff; border: 2px solid var(--fp-ink); border-radius: 12px; box-shadow: var(--fp-drop); }
+[data-skin="frogs-into-princes"] .pc-limud .sbx-card h2 { font: 700 1.3rem/1.35 Arimo, Heebo, sans-serif; }
+[data-skin="frogs-into-princes"] .pc-limud :is(.lmd-sum, .lmd-step__body, .lmd-check, .sbx-hint, .sbx-what, .sbx-msg, .lmd-path span, .sbx-btn, .sbx-error) { font-size: 1.04rem; color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-limud .lmd-hits li { font-size: 1rem; border: 1.5px solid var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-limud .lmd-step { background: var(--fp-iv); border: 2px solid var(--fp-ink); border-radius: 9px; }
+[data-skin="frogs-into-princes"] .pc-limud .lmd-n { border: 2px solid var(--fp-ink); font-size: 1rem; }
+[data-skin="frogs-into-princes"] .pc-limud .lmd-path { background: var(--fp-iv); border: 2px solid var(--fp-ink); border-radius: 9px; }
+[data-skin="frogs-into-princes"] .pc-limud .lmd-src { background: var(--fp-iv); border: 1.5px dashed var(--fp-ink); border-radius: 9px; }
+[data-skin="frogs-into-princes"] .pc-limud .lmd-bar { background: var(--fp-iv); border: 1.5px solid var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-limud .sbx-btn { min-block-size: 48px; border: 2px solid var(--fp-ink); border-radius: 9px; font-weight: 700; }
+[data-skin="frogs-into-princes"] .pc-limud .sbx-btn--main { background: var(--fp-ye); color: var(--fp-ink); box-shadow: var(--fp-drop); }
+[data-skin="frogs-into-princes"] .pc-limud .sbx-msg--me { background: var(--fp-iv); border: 2px solid var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-limud .sbx-msg--ai { background: #fff; border: 2px dashed var(--fp-ink); }
+[data-skin="frogs-into-princes"] :is(.pc-chat__form, .sbx-inputrow) textarea { background: #fff; border: 2px solid var(--fp-ink); border-radius: 9px; color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-chat__hint { color: var(--fp-ink); font-size: 1.04rem; }
+[data-skin="frogs-into-princes"] .pc-msg { font-size: 1.04rem; color: var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-msg--user { background: var(--fp-iv); border: 2px solid var(--fp-ink); }
+[data-skin="frogs-into-princes"] .pc-msg--ai { background: #fff; border: 2px dashed var(--fp-ink); }
+
+@media (max-width: 960px) {
+  [data-skin="frogs-into-princes"] .pc { padding-inline: 10px; }
+  [data-skin="frogs-into-princes"] .pc .pc-hero { display: block; padding: 0 .3rem 1.1rem; text-align: center; }
+  [data-skin="frogs-into-princes"] .pc .pc-hero__badge { display: none; }
+  [data-skin="frogs-into-princes"] .pc .pc-hero__badge:not([hidden]) { display: inline-flex; }
+  [data-skin="frogs-into-princes"] .pc .pc-hero__title { margin: .1rem 0 .2rem; font-size: clamp(1.9rem, 8.4vw, 3rem); }
+  [data-skin="frogs-into-princes"] .pc .pc-hero__sub { margin-inline: auto; font-size: 1.02rem; line-height: 1.5; }
+  [data-skin="frogs-into-princes"] .pc .pc-hero .pc-art { max-inline-size: min(100%, 330px); margin: .2rem auto .3rem; }
+  [data-skin="frogs-into-princes"] .pc .pc-progress__row { justify-content: center; }
+  [data-skin="frogs-into-princes"] .pc-layout { grid-template-columns: minmax(0, 1fr); padding: 1rem .9rem 1.4rem; border-radius: 14px; box-shadow: inset 0 0 0 4px var(--fp-iv), inset 0 0 0 5.5px var(--fp-ink), 5px 7px 0 rgba(8, 36, 26, .45); }
+  [data-skin="frogs-into-princes"] .pc-lesson__actions .pc-btn { flex: 1 1 auto; padding-inline: .6rem; }
+  [data-skin="frogs-into-princes"] .pc-tabs { flex-wrap: wrap; overflow: hidden; }
+  [data-skin="frogs-into-princes"] .pc .pc-tab { flex: 1 1 33%; box-shadow: 0 -2px 0 var(--fp-ink); }
+  [data-skin="frogs-into-princes"] .pc-side { margin-block-start: 1.6rem; padding: 1.4rem 0 0; border: 0; border-block-start: 2px dashed var(--fp-ink); }
+  [data-skin="frogs-into-princes"] .pc-points { padding-inline-start: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { [data-skin="frogs-into-princes"] .fp-mc, [data-skin="frogs-into-princes"] .pc-btn--primary i { transition: none; } }

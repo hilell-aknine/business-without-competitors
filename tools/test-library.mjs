@@ -98,7 +98,7 @@ async function looks(A) {
     ok(await count(p, '.shelf-book[data-book^="ms-"]') === 22 && await count(p, '.shelf-book.is-active') === 1, `${L}: MindSet's books are there, one book is open`);
     ok(await off(p) <= 1 && !/^ms-/.test(await active(p)), `${L}: opens on one of ours, in the middle`);
     const ms = await p.getAttribute('[data-book="ms-grit"] .shelf-hit', 'href');
-    ok(ms === `https://mindset-omega.vercel.app/${role === 'admin' ? 'book' : 'preview'}/grit`, `${L}: MindSet address ${ms}`);
+    ok(ms === (role === 'guest' ? '#login' : `https://mindset-omega.vercel.app/${role === 'admin' ? 'book' : 'preview'}/grit`), `${L}: MindSet address ${ms}`);   // a guest is sent to sign in, not out
     await shot(p, `${role}-${width}-${theme}`);
     if (theme === 'light') {
       const all = await panels(p);

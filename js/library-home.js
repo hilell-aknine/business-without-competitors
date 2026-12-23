@@ -100,8 +100,9 @@
   function mindsetItem(b) {
     return {
       id: 'ms-' + b.id, title: b.title, author: b.author, kind: 'book', topic: b.topic, about: b.about, cloth: b.cloth,
-      open: true, outside: true, // Without an account there, /book sends to the home page; /preview opens a first lesson.
-      href: 'https://mindset-omega.vercel.app/' + (admin ? 'book/' : 'preview/') + encodeURIComponent(b.id),
+      // A visitor who is not signed in is sent to sign in or register here, not out to MindSet.
+      open: true, outside: !!user, login: !user, // Without an account there, /book sends to the home page; /preview opens a first lesson.
+      href: user ? 'https://mindset-omega.vercel.app/' + (admin ? 'book/' : 'preview/') + encodeURIComponent(b.id) : '#login',
       lessons: [], done: {}, count: b.lessons, at: 0,
     };
   }
@@ -183,7 +184,7 @@
       (go ? '<p class="shelf-info__at">ממשיכים משיעור ' + at + ' מתוך ' + it.total + '</p>' : '') +
       (pct ? '<span class="lib-bar" aria-hidden="true"><span style="inline-size:' + pct.toFixed(1) + '%"></span></span>' : '') + '</div>' +
       '<div class="shelf-info__do"><a class="lib-btn" href="' + esc(href) + '"' + (it.outside ? ' target="_blank" rel="noopener"' : '') + '>' +
-        (it.outside ? 'לפתוח במיינדסט' : go || it.doneN ? 'להמשיך ללמוד' : 'לפתוח') + '</a>' +
+        (it.login ? 'להתחבר כדי ללמוד' : it.outside ? 'לפתוח במיינדסט' : go || it.doneN ? 'להמשיך ללמוד' : 'לפתוח') + '</a>' +
       (canSwitch[it.id] ? '<button type="button" class="lib-btn lib-btn--quiet" data-switch="' + esc(it.id) + '">' + (it.open ? 'להחזיר לפרטי' : 'לפתוח לכולם') + '</button>' : '') + '</div>';
   }
 
@@ -251,7 +252,7 @@
     var i = same ? activeIndex() : -1;
     if (i < 0) {      // the last one studied, else the first of ours, else the middle
       var recent = list.filter(function (x) { return x.at; }).sort(function (a, b) { return b.at - a.at; })[0];
-      i = recent ? list.indexOf(recent) : list.findIndex(function (x) { return !x.outside; });
+      i = recent ? list.indexOf(recent) : list.findIndex(function (x) { return !x.outside && !x.login; });
       if (i < 0) i = Math.floor(list.length / 2);
     }
     setActive(i);
@@ -444,6 +445,12 @@
     $('libSearch').addEventListener('input', render);
     wireShelf();
     $('libLogin').addEventListener('click', function () { if (window.bwcAuthModal) window.bwcAuthModal.open('login'); });
+    document.addEventListener('click', function (e) {
+      var l = e.target.closest && e.target.closest('a[href="#login"]');
+      if (!l || e.defaultPrevented) return;   // a drag or a tap on a side book only moves the shelf
+      e.preventDefault();
+      if (window.bwcAuthModal) window.bwcAuthModal.open('login');
+    });
     document.addEventListener('click', function (e) {
       var sw = e.target.closest('[data-switch]');
       if (sw) askSwitch(sw.getAttribute('data-switch'));
