@@ -114,6 +114,7 @@
           .select('ord,stage_ord,module_ord,title,video_type,video_id,video_hash,content_status,summary,key_points,practice_questions,workbook')
           .eq('course_id', course.id).order('ord'),
         sb.from('private_course_progress').select('ord').eq('course_id', course.id),
+        sb.from('private_course_last').select('course_id,ord,at').eq('course_id', course.id).then(function (x) { return x; }, function () { return null; }),
       ]).then(function (r) {
         if (state.loadedFor !== user.id) return;
         var lessons = r[0] && !r[0].error ? (r[0].data || []) : [];
@@ -126,6 +127,7 @@
           r[1].data.forEach(function (p) { state.done[p.ord] = true; });
           writeLocalDone();
         }
+        if (r[2] && !r[2].error && Array.isArray(r[2].data)) mergeLast(r[2].data);
         start();
       });
     }).catch(function (e) {
@@ -152,6 +154,23 @@
       var key = 'bwc_pc_last_v1:' + state.user.id;
       var all = JSON.parse(localStorage.getItem(key) || '{}') || {};
       all[state.course.id] = { ord: ord, at: new Date().toISOString() };
+      localStorage.setItem(key, JSON.stringify(all));
+    } catch (_) { /* private mode */ }
+    // and in the account, so another device continues from the same lesson (migration 020)
+    try {
+      window.bwcSupabase.from('private_course_last')
+        .upsert({ user_id: state.user.id, course_id: state.course.id, ord: ord, at: new Date().toISOString() }, { onConflict: 'user_id,course_id' })
+        .then(function () {}, function () {});
+    } catch (_) { /* offline or before the migration: the device copy still works */ }
+  }
+  // The account's copy wins over this device's when it is newer.
+  function mergeLast(rows) {
+    try {
+      var key = 'bwc_pc_last_v1:' + state.user.id, all = JSON.parse(localStorage.getItem(key) || '{}') || {};
+      (rows || []).forEach(function (r) {
+        var mine = all[r.course_id];
+        if (!mine || new Date(r.at) > new Date(mine.at)) all[r.course_id] = { ord: r.ord, at: r.at };
+      });
       localStorage.setItem(key, JSON.stringify(all));
     } catch (_) { /* private mode */ }
   }

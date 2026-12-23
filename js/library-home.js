@@ -388,8 +388,17 @@
       ask(sb.from('private_course_access').select('course_id').eq('user_id', id)),
       ask(sb.rpc('is_admin', { uid: id })),
       ask(sb.from('course_progress').select('completed_at').eq('user_id', id).order('completed_at', { ascending: false }).limit(1)),
+      ask(sb.from('private_course_last').select('course_id,ord,at').eq('user_id', id)),
     ]).then(function (r) {
       if (loadedFor !== id) return;
+      // the account's "last lesson" wins over this device's copy when it is newer (migration 020)
+      try {
+        var lk = 'bwc_pc_last_v1:' + id, all = JSON.parse(localStorage.getItem(lk) || '{}') || {};
+        (r[5].data || []).forEach(function (x) {
+          if (!all[x.course_id] || time(x.at) > time(all[x.course_id].at)) all[x.course_id] = { ord: x.ord, at: x.at };
+        });
+        localStorage.setItem(lk, JSON.stringify(all));
+      } catch (_) { /* private mode */ }
       rows = r[0].data || [];
       (r[1].data || []).forEach(function (p) {
         var c = progress[p.course_id] || (progress[p.course_id] = { done: {}, at: '' });
