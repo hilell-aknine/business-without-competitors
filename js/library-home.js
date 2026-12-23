@@ -173,13 +173,17 @@
 
   function panel(it, i, n) {
     var pct = it.total ? it.doneN / it.total * 100 : 0;
+    // every book keeps its own place: the button goes straight to the lesson to continue from
+    var go = !it.outside && it.id && (it.last || it.doneN) ? nextLesson(it) : null, href = it.href + (go ? '#l=' + go.key : '');
+    var at = go ? it.lessons.indexOf(go) + 1 : 0;
     return '<div class="shelf-info__text"><h2>' + esc(it.title) + '</h2>' +
       '<p class="lib-meta">' + (it.open ? '' : '<i class="fa-solid fa-lock" aria-hidden="true"></i> פרטי · ') +
         esc((it.author ? it.author + ' · ' : '') + progressText(it)) + '</p>' +
       (it.about ? '<p class="shelf-info__about">' + esc(it.about) + '</p>' : '') +
+      (go ? '<p class="shelf-info__at">ממשיכים משיעור ' + at + ' מתוך ' + it.total + '</p>' : '') +
       (pct ? '<span class="lib-bar" aria-hidden="true"><span style="inline-size:' + pct.toFixed(1) + '%"></span></span>' : '') + '</div>' +
-      '<div class="shelf-info__do"><a class="lib-btn" href="' + esc(it.href) + '"' + (it.outside ? ' target="_blank" rel="noopener"' : '') + '>' +
-        (it.outside ? 'לפתוח במיינדסט' : it.doneN ? 'להמשיך ללמוד' : 'לפתוח') + '</a>' +
+      '<div class="shelf-info__do"><a class="lib-btn" href="' + esc(href) + '"' + (it.outside ? ' target="_blank" rel="noopener"' : '') + '>' +
+        (it.outside ? 'לפתוח במיינדסט' : go || it.doneN ? 'להמשיך ללמוד' : 'לפתוח') + '</a>' +
       (canSwitch[it.id] ? '<button type="button" class="lib-btn lib-btn--quiet" data-switch="' + esc(it.id) + '">' + (it.open ? 'להחזיר לפרטי' : 'לפתוח לכולם') + '</button>' : '') + '</div>';
   }
 

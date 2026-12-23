@@ -219,7 +219,15 @@
     $('pcCourse').hidden = false;
     var first = ordFromHash();
     if (!first || !state.byOrd[first]) {
-      var next = state.lessons.find(function (l) { return !state.done[l.ord]; });
+      // the book's own place: the last lesson opened on this device if it is not done,
+      // else the first one not done after it, else the first one not done at all
+      var from = -1;
+      try {
+        var was = (JSON.parse(localStorage.getItem('bwc_pc_last_v1:' + state.user.id) || '{}') || {})[c.id];
+        if (was) from = state.lessons.findIndex(function (l) { return l.ord === was.ord; });
+      } catch (_) { /* private mode */ }
+      var next = state.lessons.find(function (l, i) { return i >= from && !state.done[l.ord]; }) ||
+        state.lessons.find(function (l) { return !state.done[l.ord]; });
       first = (next || state.lessons[0]).ord;
     }
     renderToc('');
