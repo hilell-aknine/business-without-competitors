@@ -88,6 +88,13 @@
             '<input class="bwc-auth-input" id="bwcAuthPw" type="password" autocomplete="current-password" minlength="6" required placeholder="לפחות 6 תווים">' +
           '</div>' +
           '<button type="submit" class="bwc-auth-submit">התחבר</button>' +
+          '<div class="bwc-auth-google" hidden>' +
+            '<p class="bwc-auth-or"><span>או</span></p>' +
+            '<button type="button" class="bwc-auth-google-btn">' +
+              '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.500 5.400 2.600 13.200l7.900 6.100C12.400 13.600 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.100 24.500c0-1.600-.100-3.100-.400-4.500H24v9h12.400c-.500 2.900-2.200 5.300-4.600 7l7.200 5.600c4.200-3.900 7.100-9.700 7.100-17.100z"/><path fill="#FBBC05" d="M10.500 28.700c-.500-1.500-.800-3-.800-4.700s.300-3.200.800-4.700l-7.900-6.100C.900 16.500 0 20.100 0 24s.900 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.300 0 11.700-2.100 15.600-5.700l-7.200-5.600c-2.100 1.400-4.900 2.300-8.400 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>' +
+              '<span>המשך עם Google</span>' +
+            '</button>' +
+          '</div>' +
           '<div class="bwc-auth-status" role="status" aria-live="polite"></div>' +
           '<p class="bwc-auth-forgot"><button type="button" class="bwc-auth-forgot-btn">שכחתי סיסמה</button></p>' +
           '<p class="bwc-auth-hint">אין לך עדיין חשבון? ' +
@@ -133,7 +140,38 @@
       forgotPassword();
     });
 
+    /* Google: the button shows only when the provider is switched on in the
+       project, so it can never lead to an error page. */
+    var gBox = root.querySelector('.bwc-auth-google');
+    gBox.querySelector('.bwc-auth-google-btn').addEventListener('click', googleSignIn);
+    googleOn().then(function (on) { gBox.hidden = !on; });
+
     mounted = true;
+  }
+
+  function googleOn() {
+    try {
+      var sb = window.bwcSupabase, cfg = window.bwcSupabaseConfig;
+      if (!sb || !cfg || !sb.supabaseKey) return Promise.resolve(false);
+      return fetch(cfg.url + '/auth/v1/settings', { headers: { apikey: sb.supabaseKey } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { return !!(j && j.external && j.external.google); })
+        .catch(function () { return false; });
+    } catch (_) { return Promise.resolve(false); }
+  }
+
+  async function googleSignIn() {
+    if (busy) return;
+    busy = true;
+    setStatus('עובר ל-Google…', true);
+    try {
+      // Back to this same page, without a leftover #login.
+      var back = window.location.origin + window.location.pathname + window.location.search;
+      var res = await window.bwcSupabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back } });
+      if (res && res.error) setStatus('ההתחברות עם Google לא הצליחה. אפשר לנסות שוב או להתחבר במייל.');
+    } catch (_) {
+      setStatus('ההתחברות עם Google לא הצליחה. אפשר לנסות שוב או להתחבר במייל.');
+    } finally { busy = false; }
   }
 
   function setStatus(msg, success) {
