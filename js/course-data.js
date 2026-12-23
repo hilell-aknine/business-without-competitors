@@ -76,7 +76,7 @@ const SEMINARS = [
         icon: 'fa-star',
         parts: [
             { title: 'חלק א׳', videoId: 'Jw5KBoV1MJw', origVideoId: '1eADT_6_iSc' },
-            { title: 'חלק ב׳', videoId: 'nOHpGUXPhk4' },
+            { title: 'חלק ב׳', videoId: 'zMv0dpceDqk', origVideoId: 'nOHpGUXPhk4' },
             { title: 'חלק ג׳', videoId: 'lVJvwdHevyM' }
         ]
     }
