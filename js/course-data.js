@@ -65,7 +65,7 @@ const SEMINARS = [
         icon: 'fa-flag',
         parts: [
             { title: 'חלק א׳', videoId: 'BhNx_uIK5Pk', origVideoId: '_bZtgSCxOPo' },
-            { title: 'חלק ב׳', videoId: 'yPeOpn09dY8' }
+            { title: 'חלק ב׳', videoId: 'pTpSAv8Xaj0', origVideoId: 'yPeOpn09dY8' }
         ],
         presentationUrl: 'https://docs.google.com/presentation/d/13refExLNPw-ut3GQKIjVtzb4Gcc3FSvA/edit?usp=sharing&ouid=105866972918707903553&rtpof=true&sd=true'
     },
