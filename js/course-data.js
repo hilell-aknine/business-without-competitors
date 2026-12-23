@@ -75,7 +75,7 @@ const SEMINARS = [
         description: 'סמינר הסיום של התוכנית — חיבור כל החלקים יחד, חיזוק האמונה ביכולת שלכם, ומתן הכלים האחרונים לצאת לדרך כאוטוריטה אמיתית בתחומכם.',
         icon: 'fa-star',
         parts: [
-            { title: 'חלק א׳', videoId: '1eADT_6_iSc' },
+            { title: 'חלק א׳', videoId: 'Jw5KBoV1MJw', origVideoId: '1eADT_6_iSc' },
             { title: 'חלק ב׳', videoId: 'nOHpGUXPhk4' },
             { title: 'חלק ג׳', videoId: 'lVJvwdHevyM' }
         ]
