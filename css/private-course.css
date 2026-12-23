@@ -227,3 +227,34 @@ body { background: rgb(var(--bg-rgb)); color: var(--text-primary); }
 
 /* the shared practice emojis fit no book: hidden when the page wears a skin */
 [data-skin] .lmd-ico { display: none; }
+
+/* ---------------------------------------------------------- printed workbook */
+.pc-print-btn { margin-block-start: 1.4rem; }
+#pcPrint { display: none; }
+@media print {
+  html.pc-printing, html.pc-printing body { background: #fff !important; color: #111 !important; color-scheme: light !important; }
+  html.pc-printing body > *:not(#pcPrint) { display: none !important; }
+  html.pc-printing #pcPrint { display: block; font-family: 'Heebo', 'Arial', sans-serif; font-size: 12pt; line-height: 1.6; color: #111; }
+  #pcPrint * { color: #111 !important; background: none !important; box-shadow: none !important; text-shadow: none !important; font-family: 'Heebo', 'Arial', sans-serif !important; letter-spacing: 0; }
+  html.pc-printing::before, html.pc-printing::after, html.pc-printing body::before, html.pc-printing body::after { content: none !important; display: none !important; }
+  #pcPrint .pp-cover { min-block-size: 92vh; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+  #pcPrint .pp-kicker { font-size: 14pt; letter-spacing: .12em !important; margin: 0 0 .6rem; }
+  #pcPrint h1 { font-size: 34pt; line-height: 1.2; margin: 0 0 .8rem; font-weight: 800; }
+  #pcPrint .pp-author { font-size: 15pt; margin: 0 0 1.2rem; }
+  #pcPrint .pp-sub { font-size: 13pt; max-inline-size: 30em; margin: 0 auto 2rem; }
+  #pcPrint .pp-count { margin: 0 0 3rem; }
+  #pcPrint .pp-name { max-inline-size: 18em; margin: 0 auto; display: flex; gap: .6rem; align-items: flex-end; }
+  #pcPrint .pp-name .pp-line { flex: 1; margin: 0; }
+  #pcPrint .pp-lesson { break-before: page; }
+  #pcPrint .pp-n { margin: 0; font-size: 11pt; letter-spacing: .08em; }
+  #pcPrint h2 { font-size: 20pt; line-height: 1.25; margin: 0 0 .8rem; padding-block-end: .4rem; border-block-end: 2px solid #111; }
+  #pcPrint h3 { font-size: 13pt; margin: 1.3rem 0 .4rem; break-after: avoid; }
+  #pcPrint .pp-today { border: 1.5px solid #111; border-radius: 6px; padding: .5rem .8rem; margin: 0 0 .8rem; break-inside: avoid; }
+  #pcPrint .pp-intro { margin: 0 0 .4rem; }
+  #pcPrint ol { margin: 0; padding-inline-start: 1.4rem; }
+  #pcPrint li { margin: 0 0 1rem; break-inside: avoid; }
+  #pcPrint li p { margin: 0 0 .2rem; font-weight: 500; }
+  #pcPrint .pp-line { display: block; block-size: 1.9em; border-block-end: 1px solid #999; }
+  #pcPrint .pp-ans { white-space: pre-wrap; border-inline-start: 3px solid #111; padding: .2rem .7rem; margin-block-start: .3rem; }
+  @page { margin: 16mm 15mm; }
+}

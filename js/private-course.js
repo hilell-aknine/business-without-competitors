@@ -499,6 +499,11 @@
         workHtml(l, 'תרגילים', w.exercises, 'e', 'ol', '') +
         workHtml(l, 'שאלות לרפלקציה', w.reflection, 'r', 'ul', ' pc-points--q');
       bindWork(p, l);
+      var pb = document.createElement('button');
+      pb.type = 'button'; pb.className = 'pc-btn pc-print-btn';
+      pb.innerHTML = '<i class="fa-solid fa-print" aria-hidden="true"></i> להדפיס את חוברת העבודה של כל הספר';
+      pb.addEventListener('click', printWorkbook);
+      p.appendChild(pb);
     } else if (state.tab === 'coach') {
       renderCoach(p, l);
     }
@@ -522,6 +527,43 @@
         (state.skin ? '<span class="pc-wmark" aria-hidden="true" data-on="' + (v ? 1 : 0) + '"></span>' : '') + '</li>';
     }).join('') + '</' + tag + '>';
   }
+  /* The whole book's workbook as one printable document (the browser's print
+     dialog also saves it as a PDF). Built here from the lessons already loaded,
+     so no book text sits in a file. What the learner wrote on this device is
+     printed in place; an empty answer gets ruled lines to write on. */
+  function printWorkbook() {
+    var old = $('pcPrint'); if (old) old.remove();
+    var lines = function (n) { var h = ''; while (n--) h += '<span class="pp-line"></span>'; return h; };
+    var part = function (title, list, saved, n) {
+      if (!Array.isArray(list) || !list.length) return '';
+      return '<h3>' + title + '</h3><ol>' + list.map(function (x) {
+        var v = (saved[x] || '').trim();
+        return '<li><p>' + esc(x) + '</p>' + (v ? '<div class="pp-ans" dir="auto">' + esc(v) + '</div>' : lines(n)) + '</li>';
+      }).join('') + '</ol>';
+    };
+    var n = 0, body = state.lessons.map(function (l) {
+      var w = l.workbook;
+      if (!w || isPractice(l) || !(w.today || (w.exercises || []).length || (w.reflection || []).length)) return '';
+      var saved = readWork(l); n++;
+      return '<section class="pp-lesson"><p class="pp-n">שיעור ' + n + '</p><h2>' + esc(l.title) + '</h2>' +
+        (w.today ? '<p class="pp-today"><b>הצעד להיום:</b> ' + esc(w.today) + '</p>' : '') +
+        (w.intro ? '<p class="pp-intro">' + esc(w.intro) + '</p>' : '') +
+        part('תרגילים', w.exercises, saved, 5) + part('שאלות לרפלקציה', w.reflection, saved, 3) + '</section>';
+    }).join('');
+    if (!body) return;
+    var d = document.createElement('div');
+    d.id = 'pcPrint'; d.setAttribute('dir', 'rtl'); d.setAttribute('lang', 'he');
+    d.innerHTML = '<section class="pp-cover"><p class="pp-kicker">חוברת עבודה</p><h1>' + esc(state.course.title) + '</h1>' +
+      (state.course.author ? '<p class="pp-author">' + esc(state.course.author) + '</p>' : '') +
+      (state.course.subtitle ? '<p class="pp-sub">' + esc(state.course.subtitle) + '</p>' : '') +
+      '<p class="pp-count">' + n + ' שיעורים</p><p class="pp-name">שם: <span class="pp-line"></span></p></section>' + body;
+    document.body.appendChild(d);
+    document.documentElement.classList.add('pc-printing');
+    var done = function () { document.documentElement.classList.remove('pc-printing'); d.remove(); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    setTimeout(function () { window.print(); }, 60);
+  }
+  window.bwcPrintWorkbook = printWorkbook;
   function grow(ta) { ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 2) + 'px'; }
   function bindWork(p, l) {
     var boxes = p.querySelectorAll('.pc-write');
