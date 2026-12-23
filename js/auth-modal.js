@@ -161,13 +161,28 @@
     } catch (_) { return Promise.resolve(false); }
   }
 
-  async function googleSignIn() {
+  /* The same Google button for another page (the sign-up page): put into `el`,
+     first the button and then the "or" line, and only when the provider is on. */
+  function googleInto(el, back) {
+    if (!el) return;
+    ensureCss();
+    googleOn().then(function (on) {
+      if (!on) return;
+      el.innerHTML = '<div class="bwc-auth-google bwc-auth-google--top"></div>';
+      var box = el.firstChild, tmp = buildHTML().querySelector('.bwc-auth-google');
+      var btn = tmp.querySelector('.bwc-auth-google-btn'), note = tmp.querySelector('.bwc-auth-privacy'), or = tmp.querySelector('.bwc-auth-or');
+      box.appendChild(btn); box.appendChild(note); box.appendChild(or);
+      btn.addEventListener('click', function () { googleSignIn(back); });
+    });
+  }
+
+  async function googleSignIn(to) {
     if (busy) return;
     busy = true;
     setStatus('עובר ל-Google…', true);
     try {
       // Back to this same page, without a leftover #login.
-      var back = window.location.origin + window.location.pathname + window.location.search;
+      var back = typeof to === 'string' ? to : window.location.origin + window.location.pathname + window.location.search;
       var res = await window.bwcSupabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back } });
       if (res && res.error) setStatus('ההתחברות עם Google לא הצליחה. אפשר לנסות שוב או להתחבר במייל.');
     } catch (_) {
@@ -297,7 +312,8 @@
   window.bwcAuthModal = Object.freeze({
     open: open,
     close: close,
-    signupHref: signupHref
+    signupHref: signupHref,
+    googleInto: googleInto
   });
 
   /* Global alias. pages/admin-stats.html already calls

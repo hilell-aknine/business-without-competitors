@@ -192,6 +192,7 @@
 
         <!-- Signup form -->
         <section id="suForm" class="g su-card">
+            <div id="suGoogle"></div>
             <form id="signupForm" novalidate>
                 <div class="su-field" data-field="name">
                     <label class="su-label" for="suName">שם מלא<span class="req">*</span></label>
@@ -275,6 +276,14 @@
     <script src="../js/auth-modal.js" defer></script>
     <script src="../js/global-nav.js?v=8" defer></script>
     <script src="../js/signup.js" defer></script>
+    <script>
+      // Google sign-up, when it is switched on; afterwards the learner lands in the library.
+      document.addEventListener('DOMContentLoaded', function () {
+        if (window.bwcAuthModal && window.bwcAuthModal.googleInto) {
+          window.bwcAuthModal.googleInto(document.getElementById('suGoogle'), new URL('../index.html', location.href).href);
+        }
+      });
+    </script>
     <script src="../js/credit-stamp.js" defer></script>
 </body>
 </html>

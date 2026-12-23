@@ -307,3 +307,4 @@
 .bwc-auth-google-btn:focus-visible { outline: 3px solid #4285F4; outline-offset: 2px; }
 .bwc-auth-privacy { margin: .6rem 0 0; font-size: .9rem; text-align: center; opacity: .85; }
 .bwc-auth-privacy a { color: inherit; text-underline-offset: 3px; }
+.bwc-auth-google--top .bwc-auth-or { margin: 1.1rem 0 1rem; }
