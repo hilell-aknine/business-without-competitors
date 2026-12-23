@@ -327,6 +327,11 @@
     return l.video_type === 'none' && !!(l.summary || some(l.key_points) || some(l.practice_questions) || isPractice(l));
   }
 
+  // A book chapter whose film is not made yet says so in one quiet line instead of an empty box.
+  function videoSoon(l) {
+    return hideVideo(l) && !isPractice(l) && !!state.course && state.course.kind === 'book';
+  }
+
   function videoHtml(l) {
     if (l.video_type === 'youtube' && l.video_id) {
       return '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(l.video_id) + '?rel=0&modestbranding=1" title="' + esc(l.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
@@ -347,10 +352,15 @@
     state.current = ord;
     try { history.replaceState(null, '', location.pathname + location.search + '#l=' + ord); } catch (_) { /* file:// */ }
     noteOpened(ord);
-    $('pcVideo').hidden = hideVideo(l);
-    $('pcVideo').innerHTML = $('pcVideo').hidden ? '' : videoHtml(l);
+    var soon = videoSoon(l);
+    $('pcVideo').hidden = hideVideo(l) && !soon;
+    $('pcVideo').classList.toggle('pc-video--soon', soon);
+    $('pcVideo').innerHTML = soon ? '<p class="pc-video__soon"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i><span>הסרטון של השיעור יעלה בקרוב</span></p>'
+      : $('pcVideo').hidden ? '' : videoHtml(l);
     $('pcCrumbs').innerHTML = crumbs(l);
     $('pcLessonTitle').textContent = l.title;
+    // the line borrows the lesson title's ink, so it reads on any book's background
+    if (soon) { try { $('pcVideo').style.color = getComputedStyle($('pcLessonTitle')).color; } catch (_) { /* keep the default */ } } else $('pcVideo').style.color = '';
     var idx = state.lessons.indexOf(l);
     $('pcPrev').disabled = idx <= 0;
     $('pcNext').disabled = idx >= state.lessons.length - 1;
