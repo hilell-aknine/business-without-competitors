@@ -1,0 +1,82 @@
+/* influence: the title stops, someone thinks in the gap, and only then comes the last word. Red is that word and the lesson that is next. */
+@import url("https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap");
+:root[data-skin="influence"][data-course][data-theme] {
+  --bg-rgb: 234, 225, 206; --bg2-rgb: 241, 234, 219; --bg3-rgb: 216, 206, 184; --surface-rgb: 241, 234, 219;
+  --fg-rgb: 23, 35, 58; --brand-rgb: 23, 35, 58; --brand-hi-rgb: 47, 62, 92; --brand-deep-rgb: 12, 20, 36; --brand2-rgb: 72, 82, 107; --brand2-hi-rgb: 92, 103, 130;
+  --accent-rgb: 160, 50, 28; --on-brand-rgb: 241, 234, 219; --shadow-rgb: 23, 35, 58;
+  --line: rgba(23, 35, 58, .2); --font-heading: 'Frank Ruhl Libre', serif; color-scheme: light;
+}
+[data-skin="influence"] body { background: rgb(var(--bg-rgb)) url("../../assets/books/influence/paper.webp") center top / 1800px; }
+[data-skin="influence"] .pc { font-family: 'Assistant', Heebo, sans-serif; font-size: 1.06rem; }
+[data-skin="influence"] .pc :is(button, textarea, input) { font-family: inherit; }
+
+/* the pause */
+[data-skin="influence"] .pc .pc-hero { position: relative; box-sizing: border-box; block-size: 600px; padding: 1.4rem 0 0; margin-block-end: 3rem; background: none; border: 0; border-block-end: 1px solid rgb(var(--fg-rgb)); border-radius: 0; overflow: hidden; color: rgb(var(--fg-rgb)); }
+[data-skin="influence"] .pc .pc-hero::before, [data-skin="influence"] .pc .pc-hero::after { content: none; }
+[data-skin="influence"] .pc .pc-hero__badge { background: rgba(var(--fg-rgb), .09); color: rgb(var(--fg-rgb)); }
+[data-skin="influence"] .pc .pc-hero__title { font: 500 clamp(3.4rem, 7.6vw, 6.6rem)/1.06 'Frank Ruhl Libre', serif; max-inline-size: 3.6em; margin: 1.2rem 0 1.4rem; }
+[data-skin="influence"] .inf-last { position: absolute; left: 0; inset-block-end: 1.4rem; font: 700 clamp(7.5rem, 19vw, 16.5rem)/.8 'Frank Ruhl Libre', serif; color: #c4472f; }
+[data-skin="influence"] .inf-last.is-pause { animation: inf-pause 1.4s ease both; }
+@keyframes inf-pause { 0% { opacity: 1; } 18%, 62% { opacity: 0; } 100% { opacity: 1; } }
+[data-skin="influence"] .pc .pc-hero__sub { inline-size: min(400px, 34%); margin: 0; font-size: 1.16rem; line-height: 1.6; color: rgb(var(--fg-rgb)); }
+[data-skin="influence"] .pc-art { position: absolute; left: 41%; inset-block-end: 0; block-size: 490px; }
+[data-skin="influence"] .pc-art img { display: block; block-size: 100%; inline-size: auto; }
+[data-skin="influence"] .pc .pc-progress { position: absolute; right: 0; inset-block-end: 1.4rem; inline-size: min(400px, 34%); }
+[data-skin="influence"] .pc .pc-progress__row { font-size: 1rem; color: rgb(var(--fg-rgb)); }
+[data-skin="influence"] .pc .pc-progress__pct { color: inherit; }
+[data-skin="influence"] .pc .pc-progress__bar { block-size: 3px; border-radius: 0; background: var(--line); }
+[data-skin="influence"] .pc .pc-progress__fill { border-radius: 0; background: #c4472f; }
+
+[data-skin="influence"] .pc-layout { grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 3.4rem; }
+[data-skin="influence"] .pc-video { border: 1px solid rgb(var(--fg-rgb)); border-radius: 0; }
+[data-skin="influence"] .pc-lesson__crumbs { font-size: 1rem; color: rgb(var(--brand2-rgb)); }
+[data-skin="influence"] .pc-lesson__title { font: 500 clamp(1.9rem, 3.6vw, 2.7rem)/1.14 'Frank Ruhl Libre', serif; text-wrap: balance; margin-block: .4rem 1.1rem; }
+[data-skin="influence"] .pc-btn { border-radius: 0; border-color: rgb(var(--fg-rgb)); background: none; font-size: 1rem; }
+[data-skin="influence"] .pc-btn--primary { background: rgb(var(--fg-rgb)); color: rgb(var(--on-brand-rgb)); }
+[data-skin="influence"] .pc-btn--primary.is-done { background: none; color: rgb(var(--fg-rgb)); }
+[data-skin="influence"] .pc-tabs { border-block-end-color: rgb(var(--fg-rgb)); }
+[data-skin="influence"] .pc-tab { font-size: 1rem; color: rgb(var(--brand2-rgb)); }
+[data-skin="influence"] .pc-tab.is-active { color: rgb(var(--fg-rgb)); border-block-end: 3px solid #c4472f; }
+[data-skin="influence"] :is(.pc-tab i, .pc-today__title i) { display: none; }
+[data-skin="influence"] :is(.pc-text, .pc-points, .pc-today p) { font-size: 1.12rem; max-inline-size: 64ch; color: rgb(var(--fg-rgb)); }
+[data-skin="influence"] .pc-today { padding: .9rem 0 1.4rem; background: none; border: 0; border-block-start: 3px solid #c4472f; border-radius: 0; }
+[data-skin="influence"] .pc-today__title { font: 700 1.35rem/1.3 'Frank Ruhl Libre', serif; color: rgb(var(--accent-rgb)); }
+[data-skin="influence"] .pc-h3 { font: 500 1.6rem/1.25 'Frank Ruhl Libre', serif; }
+[data-skin="influence"] :is(.pc-q, .pc-opt, .pc-claims, .pc-q__explain, .pc-pending, .pc-msg, .pc-chat__form textarea) { border-radius: 0; }
+[data-skin="influence"] .pc-q { padding: 1.2rem 0; border: 0; border-block-end: 1px solid var(--line); }
+[data-skin="influence"] .pc-q__t { padding: 0; font-size: 1.1rem; }
+[data-skin="influence"] .pc-opt { border-color: var(--line); background: none; }
+[data-skin="influence"] .pc-opt.is-correct { border-color: #1d6b40; background: rgba(29, 107, 64, .12); }
+[data-skin="influence"] .pc-opt.is-chosen-wrong { border-color: #a0321c; background: rgba(160, 50, 28, .1); }
+[data-skin="influence"] :is(.pc-q__explain, .pc-claims summary, .pc-claims li) { font-size: 1rem; color: rgb(var(--fg-rgb)); }
+[data-skin="influence"] .pc-write { border: 0; border-block-end: 1px solid rgb(var(--fg-rgb)); border-radius: 0; background: none; padding-inline: 0; font-size: 1.08rem; }
+
+/* the contents page of a magazine */
+[data-skin="influence"] .pc-side { background: none; border: 0; border-radius: 0; padding: 0; }
+[data-skin="influence"] .pc-search { border: 0; border-block-end: 1px solid var(--line); border-radius: 0; padding-inline: 0; color: rgb(var(--brand2-rgb)); }
+[data-skin="influence"] .pc-stage { border: 0; }
+[data-skin="influence"] .pc-stage__num { display: none; }
+[data-skin="influence"] .pc-stage summary { padding: .8rem 0; border-block-end: 1px solid rgb(var(--fg-rgb)); font: 500 1.55rem/1.2 'Frank Ruhl Libre', serif; }
+[data-skin="influence"] .pc-stage__count { font: 400 1rem 'Assistant', sans-serif; color: rgb(var(--brand2-rgb)); }
+[data-skin="influence"] .pc-mod__title { padding: .7rem 0 0; font-size: 1rem; color: rgb(var(--brand2-rgb)); }
+[data-skin="influence"] .pc-les { gap: .9rem; min-block-size: 56px; padding: .8rem 0; font-size: 1.1rem; line-height: 1.35; border-radius: 0; border-block-end: 1px solid var(--line); background: none; color: rgb(var(--fg-rgb)); }
+[data-skin="influence"] .pc-les:hover .pc-les__title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+[data-skin="influence"] .pc-les.is-active { font-weight: 700; }
+[data-skin="influence"] .pc-mark { inline-size: 32px; block-size: 28px; }
+[data-skin="influence"] .pc-mark span { font: 500 1.65rem/28px 'Frank Ruhl Libre', serif; color: rgb(var(--brand2-rgb)); }
+[data-skin="influence"] .pc-mark[data-state="now"] span { color: #a0321c; font-weight: 700; }
+[data-skin="influence"] .pc-mark svg { inline-size: 22px; fill: none; stroke: rgb(var(--fg-rgb)); stroke-width: 2.2; }
+
+@media (max-width: 960px) {
+  [data-skin="influence"] .pc-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}
+@media (max-width: 760px) {
+  [data-skin="influence"] .pc .pc-hero { block-size: auto; padding-block-start: .6rem; margin-block-end: 1.6rem; }
+  [data-skin="influence"] .pc .pc-hero__title { margin-block: .7rem .8rem; }
+  [data-skin="influence"] .pc .pc-hero__sub { inline-size: auto; font-size: 1.08rem; }
+  [data-skin="influence"] .pc .pc-progress { position: static; inline-size: auto; margin-block-start: 1rem; }
+  [data-skin="influence"] .pc-hero { display: flex; flex-direction: column; align-items: flex-start; }
+  [data-skin="influence"] .pc .pc-progress { order: 1; align-self: stretch; }
+  [data-skin="influence"] .pc-art { order: 2; position: static; block-size: 290px; margin-block-start: 1.2rem; margin-inline-start: 6%; }
+}
+@media (prefers-reduced-motion: reduce) { [data-skin="influence"] .inf-last.is-pause { animation: none; } }
