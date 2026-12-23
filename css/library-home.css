@@ -178,3 +178,6 @@ button, input, select { font: inherit; }
 
 .lib-foot { padding: 1.5rem 1rem 2rem; text-align: center; font-size: .95rem; }
 .lib-foot a { display: inline-block; min-block-size: 44px; line-height: 44px; padding-inline: .8rem; color: var(--text-secondary); text-underline-offset: 3px; }
+
+/* The cover picture of a book far from the open one is not fetched yet (27 pictures at once was most of the page's weight). */
+.shelf-book:not(.is-near) .shelf-face.lib-cover { --c-art: none !important; }

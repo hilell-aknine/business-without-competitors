@@ -213,6 +213,8 @@
       el.classList.toggle('is-before', n < i);
       el.classList.toggle('is-after', n > i);
       el.querySelector('.shelf-hit').tabIndex = n === i ? 0 : -1;   // one Tab stop, arrows move
+      // A closed book shows only its spine, so its cover picture is fetched when it comes within two places.
+      if (Math.abs(n - i) <= 2) el.classList.add('is-near');
     });
     put('shelfInfo', panel(it, i, onShelf.length));
   }
