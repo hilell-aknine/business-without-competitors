@@ -175,3 +175,6 @@ button, input, select { font: inherit; }
   .lib-cover__title.is-long { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) { .shelf-push, .shelf-box > * { transition: none; } }
+
+.lib-foot { padding: 1.5rem 1rem 2rem; text-align: center; font-size: .95rem; }
+.lib-foot a { display: inline-block; min-block-size: 44px; line-height: 44px; padding-inline: .8rem; color: var(--text-secondary); text-underline-offset: 3px; }

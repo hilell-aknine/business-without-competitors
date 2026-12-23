@@ -41,7 +41,9 @@
     'aria-label="הלל אקנין — צרו קשר בוואטסאפ">הלל אקנין</a>' +
     '<span class="hcs-sep">·</span>' +
     '<a class="hcs-cta" href="' + WA + '" target="_blank" rel="noopener">' +
-    'רוצים מערכת כזו לעסק שלכם?</a>';
+    'רוצים מערכת כזו לעסק שלכם?</a>' +
+    '<span class="hcs-sep">·</span>' +
+    '<a class="hcs-cta" href="' + (/\/pages\//.test(location.pathname) ? '' : 'pages/') + 'privacy.html">מדיניות פרטיות</a>';
 
   document.body.appendChild(footer);
 })();
