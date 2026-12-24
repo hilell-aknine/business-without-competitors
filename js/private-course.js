@@ -7,6 +7,11 @@
    grant the queries return zero rows and the page says "not found", the same
    answer it gives for a course id that does not exist.
 
+   A visitor who is not signed in gets the FIRST lesson of an open course, from
+   the database function guest_first_lesson (the tables stay closed to guests):
+   no progress, no saved writing, no teacher, and a call to sign up. Anything
+   else (private course, no function yet) is the sign-in screen.
+
    URL: ?c=<course id>#l=<lesson number>
    Progress: table private_course_progress (own rows) + a per-user local cache.
 
@@ -46,6 +51,8 @@
     chat: {},           // ord -> [{role, content}]
     practice: {},       // ord -> the mounted element of a practice lesson
     loadedFor: null,
+    guest: false,       // reading the one open lesson without an account
+    total: 0,           // guest only: how many lessons the book has
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -91,12 +98,57 @@
     );
   }
 
+  /* --------------------------------------------------------------- guest */
+  var GUEST = 'guest';  // state.loadedFor of a visitor, never a user id
+  function setGuest(on) {
+    state.guest = on;
+    var actions = document.querySelector('.pc-lesson__actions');
+    var search = document.querySelector('.pc-search');
+    [actions, search, $('pcPct'), $('pcBar')].forEach(function (el) { if (el) el.hidden = on; });
+  }
+  function loadGuest() {
+    if (state.loadedFor === GUEST) return;
+    state.loadedFor = GUEST;
+    state.course = null; state.lessons = []; state.byOrd = {}; state.done = {}; state.chat = {}; state.practice = {};
+    state.current = null; state.tab = 'summary';
+    var wanted = courseIdFromUrl();
+    if (!wanted) { showLogin(); return; }
+    showState('<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span>טוען…</span>');
+    var fail = function () { if (state.loadedFor === GUEST) showLogin(); };
+    window.bwcSupabase.rpc('guest_first_lesson', { p_course_id: wanted }).then(function (res) {
+      if (state.loadedFor !== GUEST) return;
+      var d = res && !res.error && res.data;
+      if (!d || !d.course || !d.lesson) { showLogin(); return; }
+      var l = d.lesson;
+      state.course = d.course;
+      state.course.structure = [{ ord: l.stage_ord, title: l.stage_title || 'שלב ' + l.stage_ord,
+        modules: [{ ord: l.module_ord, title: l.module_title || 'יחידה ' + l.module_ord, lessons: [l.ord] }] }];
+      state.lessons = [l];
+      state.byOrd[l.ord] = l;
+      state.total = d.course.lesson_count || 1;
+      setGuest(true);
+      start();
+    }).catch(fail);
+  }
+  function lessonsLeft() { return Math.max(0, state.total - 1); }
+  function moreText() { var n = lessonsLeft(); return n === 1 ? 'עוד שיעור אחד' : 'עוד ' + n + ' שיעורים'; }
+  function joinHtml() {
+    if (!lessonsLeft()) return '';
+    return '<aside class="pc-join" aria-labelledby="pcJoinTitle">' +
+      '<h3 class="pc-join__title" id="pcJoinTitle">זה היה השיעור הראשון. ממשיכים?</h3>' +
+      '<p>בספר הזה מחכים ' + moreText() + '. ההרשמה בחינם, ואחריה אפשר להמשיך לקרוא, לסמן התקדמות ולכתוב בחוברת העבודה.</p>' +
+      '<div class="pc-join__row"><button type="button" class="pc-join__go" data-join="signup">להרשמה בחינם</button>' +
+      '<button type="button" class="pc-join__in" data-join="login">יש לי כבר חשבון</button></div></aside>';
+  }
+  function join(mode) { if (window.bwcAuthModal) window.bwcAuthModal.open(mode); }
+
   /* --------------------------------------------------------------- load */
   function load(user) {
     state.user = user || null;
-    if (!user) { state.loadedFor = null; showLogin(); return; }
+    if (!user) { loadGuest(); return; }
     if (state.loadedFor === user.id) return;
     state.loadedFor = user.id;
+    if (state.guest) { setGuest(false); state.current = null; }
     state.practice = {};
     showState('<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span>טוען…</span>');
 
@@ -150,6 +202,7 @@
 
   // For "ממשיכים מכאן" in the library (js/library-home.js).
   function noteOpened(ord) {
+    if (state.guest) return; // nothing is kept for a visitor
     try {
       var key = 'bwc_pc_last_v1:' + state.user.id;
       var all = JSON.parse(localStorage.getItem(key) || '{}') || {};
@@ -208,6 +261,10 @@
     try { state.skin[name].apply(state.skin, args); } catch (e) { console.warn('[private-course] skin', name, e); }
   }
   function skinState(moved) {
+    if (state.guest) { // the whole book, nothing done yet
+      var none = []; for (var i = 0; i < state.total; i++) none.push(false);
+      return { total: state.total, done: none, now: 0, current: 0, moved: -1 };
+    }
     var done = state.lessons.map(function (l) { return !!state.done[l.ord]; });
     return { total: done.length, done: done, now: done.indexOf(false), current: state.lessons.indexOf(state.byOrd[state.current]), moved: moved == null ? -1 : moved };
   }
@@ -236,7 +293,7 @@
     $('pcSub').textContent = c.subtitle || '';
     $('pcState').hidden = true;
     $('pcCourse').hidden = false;
-    var first = ordFromHash();
+    var first = state.guest ? state.lessons[0].ord : ordFromHash();
     if (!first || !state.byOrd[first]) {
       // the book's own place: the last lesson opened on this device if it is not done,
       // else the first one not done after it, else the first one not done at all
@@ -264,6 +321,11 @@
   }
 
   function renderProgress(moved) {
+    if (state.guest) {
+      $('pcCount').textContent = 'שיעור 1 מתוך ' + state.total + ', פתוח בלי הרשמה';
+      drawArt(moved);
+      return;
+    }
     var total = state.lessons.length;
     var done = state.lessons.filter(function (l) { return state.done[l.ord]; }).length;
     var pct = total ? Math.round(done / total * 100) : 0;
@@ -313,7 +375,7 @@
       return '<details class="pc-stage"' + (open ? ' open' : '') + ' data-stage="' + st.ord + '">' +
         '<summary><span class="pc-stage__num" aria-hidden="true">' + st.ord + '</span>' +
         '<span class="pc-stage__title">' + esc(st.title) + '</span>' +
-        '<span class="pc-stage__count">' + doneN + '/' + stageLessons.length + '</span></summary>' +
+        (state.guest ? '' : '<span class="pc-stage__count">' + doneN + '/' + stageLessons.length + '</span>') + '</summary>' +
         modsHtml + '</details>';
     }).join('');
     $('pcToc').innerHTML = html || '<p class="pc-empty">לא נמצאו שיעורים תואמים</p>';
@@ -377,7 +439,8 @@
     var l = state.byOrd[ord];
     if (!l) return;
     state.current = ord;
-    try { history.replaceState(null, '', location.pathname + location.search + '#l=' + ord); } catch (_) { /* file:// */ }
+    // a visitor's address is left alone, so signing in opens the account's own place
+    if (!state.guest) { try { history.replaceState(null, '', location.pathname + location.search + '#l=' + ord); } catch (_) { /* file:// */ } }
     noteOpened(ord);
     var soon = videoSoon(l);
     $('pcVideo').hidden = hideVideo(l) && !soon;
@@ -413,7 +476,8 @@
     $('pcPanel').setAttribute('role', practice ? 'region' : 'tabpanel');
     if (practice) { $('pcPanel').setAttribute('aria-label', 'תרגול'); renderPractice(); return; }
     $('pcPanel').removeAttribute('aria-label');
-    $('pcTabs').innerHTML = TABS.map(function (t) {
+    var tabs = state.guest ? TABS.filter(function (t) { return t.id !== 'coach'; }) : TABS; // the teacher needs an account
+    $('pcTabs').innerHTML = tabs.map(function (t) {
       var sel = t.id === state.tab;
       return '<button type="button" role="tab" class="pc-tab' + (sel ? ' is-active' : '') + '" data-tab="' + t.id + '" aria-selected="' + sel + '">' +
         '<i class="fa-solid ' + t.icon + '" aria-hidden="true"></i><span>' + t.label + '</span></button>';
@@ -481,6 +545,10 @@
   }
 
   function renderPanel() {
+    renderTab();
+    if (state.guest) $('pcPanel').insertAdjacentHTML('beforeend', joinHtml());
+  }
+  function renderTab() {
     var l = state.byOrd[state.current];
     var p = $('pcPanel');
     var ready = l.content_status === 'ready';
@@ -494,6 +562,15 @@
     } else if (state.tab === 'workbook') {
       var w = l.workbook;
       if (!w) { p.innerHTML = pendingNote(); return; }
+      if (state.guest) { // the questions to read; writing and printing come with an account
+        var list = function (title, items, tag, cls) {
+          return Array.isArray(items) && items.length ? '<h3 class="pc-h3">' + title + '</h3><' + tag + ' class="pc-points' + cls + '">' +
+            items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</' + tag + '>' : '';
+        };
+        p.innerHTML = todayHtml(w) + (w.intro ? '<p class="pc-text">' + esc(w.intro) + '</p>' : '') +
+          list('תרגילים', w.exercises, 'ol', '') + list('שאלות לרפלקציה', w.reflection, 'ul', ' pc-points--q');
+        return;
+      }
       p.innerHTML = todayHtml(w) +
         (w.intro ? '<p class="pc-text">' + esc(w.intro) + '</p>' : '') +
         workHtml(l, 'תרגילים', w.exercises, 'e', 'ol', '') +
@@ -724,6 +801,8 @@
       renderTabs();
     });
     $('pcPanel').addEventListener('click', function (e) {
+      var j = e.target.closest('[data-join]');
+      if (j) { join(j.getAttribute('data-join')); return; }
       var b = e.target.closest('.pc-opt');
       if (b) answer(Number(b.getAttribute('data-q')), Number(b.getAttribute('data-o')));
       var link = e.target.closest('.lmd-src a'); // from a practice step to its chapter, at the top

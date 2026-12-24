@@ -10,6 +10,10 @@
    Works before migration 018 too: a missing column reads as undefined, so the
    item is private, sits on the last shelf and has no private/open switch.
 
+   A visitor who is not signed in also sees the open courses (database function
+   guest_open_shelf); each opens on its first lesson. Without the function the
+   shelf is as before.
+
    Progress: the built-in course from BwcProgress + bwcResume (kept in sync by
    sync-localstorage.js and resume.js), the others from private_course_progress.
    ========================================================================== */
@@ -93,6 +97,8 @@
       topic: row.topic || OTHER, cover: row.cover, open: row.visibility === 'open',
       href: 'pages/private-course.html?c=' + encodeURIComponent(row.id),
       lessons: lessonOrds(row).map(function (n) { return { key: n }; }), done: p.done,
+      // a visitor's row has no structure, only the number of lessons and the line of the first one
+      count: user ? 0 : row.lesson_count, guest: !user, hook: user ? '' : row.hook,
       last: last && { key: last.ord }, at: Math.max(time(last && last.at), time(p.at)),
     };
   }
@@ -176,7 +182,7 @@
     var pct = it.total ? it.doneN / it.total * 100 : 0;
     // every book keeps its own place: the button goes straight to the lesson to continue from
     var go = !it.outside && (it.last || it.doneN) ? nextLesson(it) : null, href = go ? resumeHref(it, go) : it.href;
-    var t = teaser(it, go || nextLesson(it)) || {};
+    var t = (it.guest ? { hook: it.hook, cta: 'לקרוא את השיעור הראשון' } : teaser(it, go || nextLesson(it))) || {};
     return '<a class="shelf-go" href="' + esc(href) + '"' + (it.outside ? ' target="_blank" rel="noopener"' : '') + '>' +
         esc(t.cta || (it.login ? 'להתחבר כדי ללמוד' : it.outside ? 'לפתוח במיינדסט' : go || it.doneN ? 'להמשיך ללמוד' : 'לפתוח')) + '</a>' +
       '<div class="shelf-info__text"><h2' + (t.hook ? ' class="lib-sr"' : '') + '>' + esc(it.title) + '</h2>' +
@@ -280,7 +286,7 @@
     onShelf = list;
     if (!list.length) return;
     put('shelfTrack', list.map(book).join(''));
-    var i = same ? activeIndex() : -1;
+    var i = same || !user ? activeIndex() : -1;   // a visitor keeps the book in hand when the open courses arrive
     if (i < 0) {      // the last one studied, else the first of ours, else the middle
       var recent = list.filter(function (x) { return x.at && nextLesson(x); }).sort(function (a, b) { return b.at - a.at; })[0];
       i = recent ? list.indexOf(recent) : list.findIndex(function (x) { return !x.outside && !x.login; });
@@ -382,7 +388,7 @@
     user = u || null;
     rows = []; progress = {}; canSwitch = {}; admin = false; courseAt = ''; teasers = {};
     note('');
-    if (!user) { render(); return; }
+    if (!user) { render(); loadOpen(); return; }
 
     var sb = window.bwcSupabase;
     var ask = function (q) { return q.then(function (r) { return r || { error: true }; }, function () { return { error: true }; }); };
@@ -418,6 +424,17 @@
       if (r[0].error) note('חלק מהספרייה לא נטען. כדאי לרענן את הדף.');
       render();
     });
+  }
+
+  // The open courses for a visitor. No function yet (or no network): nothing changes.
+  function loadOpen() {
+    if (!window.bwcSupabase) return;
+    var ignore = function () {};
+    window.bwcSupabase.rpc('guest_open_shelf').then(function (r) {
+      if (user || loadedFor !== null || !r || r.error || !Array.isArray(r.data) || !r.data.length) return;
+      rows = r.data.map(function (c) { c.visibility = 'open'; return c; });
+      render();
+    }, ignore);
   }
 
   /* -------------------------------------------------------------- switch */

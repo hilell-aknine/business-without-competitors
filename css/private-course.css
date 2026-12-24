@@ -258,3 +258,14 @@ body { background: rgb(var(--bg-rgb)); color: var(--text-primary); }
   #pcPrint .pp-ans { white-space: pre-wrap; border-inline-start: 3px solid #111; padding: .2rem .7rem; margin-block-start: .3rem; }
   @page { margin: 16mm 15mm; }
 }
+
+/* A visitor without an account: the call to sign up under the open lesson.
+   Own colours, so it reads on every book's page. */
+html .pc .pc-join { margin-block-start: 1.6rem; padding: 1.3rem 1.2rem; border-radius: 18px; background: #fdf0d9; border: 1px solid #e7c78f; color: #3a2a14; text-align: start; font-family: 'Heebo', sans-serif; }
+html .pc .pc-join .pc-join__title { margin: 0 0 .4rem; padding: 0; border: 0; font: 800 1.25rem/1.35 'Heebo', sans-serif; letter-spacing: 0; text-transform: none; text-shadow: none; color: #3a2a14; }
+html .pc .pc-join p { margin: 0 0 1rem; font-size: 1rem; line-height: 1.7; color: #4b3a22; }
+html .pc .pc-join__row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+html .pc .pc-join__row button { min-block-size: 48px; font: inherit; cursor: pointer; }
+html .pc .pc-join button.pc-join__go { padding: .6rem 1.6rem; border: 0; border-radius: 999px; background: #8a4b0f; color: #fff; font-weight: 700; }
+html .pc .pc-join button.pc-join__in { padding: .4rem .2rem; border: 0; background: none; color: #5a3d12; text-decoration: underline; }
+html .pc .pc-join__row button:focus-visible { outline: 3px solid #1c5fa8; outline-offset: 2px; }
