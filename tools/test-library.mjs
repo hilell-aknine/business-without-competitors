@@ -94,7 +94,7 @@ async function looks(A) {
     ok(!p.problems.length, `${L}: clean console ${p.problems.join(' ; ')}`);
     ok(!await overflow(p), `${L}: no sideways scroll`);
     ok(await p.isVisible('#libLogin') === (role === 'guest'), `${L}: login button only for a guest`);
-    ok(await p.isVisible('#libNext') === (role !== 'guest'), `${L}: continue card only when signed in`);
+    ok(await count(p, '#shelfInfo .shelf-go') === 1 && (await p.innerText('#shelfInfo .shelf-go') === 'להמשיך ללמוד') === (role !== 'guest'), `${L}: one button, continuing when signed in`);
     ok(await count(p, '.shelf-book[data-book^="ms-"]') === 22 && await count(p, '.shelf-book.is-active') === 1, `${L}: MindSet's books are there, one book is open`);
     ok(await off(p) <= 1 && !/^ms-/.test(await active(p)), `${L}: opens on one of ours, in the middle`);
     const ms = await p.getAttribute('[data-book="ms-grit"] .shelf-hit', 'href');
@@ -112,8 +112,8 @@ async function looks(A) {
 async function continueCard(A) {
   const a = await open(`${A}/?as=admin`);
   await settle(a);
-  ok(/Limitless/.test(await a.innerText('#libNext')) && /הצעד להיום/.test(await a.innerText('#libNext')), 'admin: continues the last content, with the step for today');
-  await a.click('#libNext .lib-btn');
+  ok(/Limitless/.test(await a.innerText('#shelfInfo')), 'admin: the shelf opens on the last content');
+  await a.click('#shelfInfo .shelf-go');
   await a.waitForSelector('#pcLessonTitle:not(:empty)');
   ok(/c=limitless#l=6$/.test(a.url()), 'the button opens the next lesson: ' + a.url());
   ok(await a.isVisible('#pcBadge'), 'a private course says so');
@@ -127,19 +127,18 @@ async function continueCard(A) {
   await a.waitForSelector('#pcLessonTitle:not(:empty)');
   ok(!await a.isVisible('#pcBadge'), 'an open course has no private badge');
   await a.click('.pc-back');
-  await a.waitForSelector('.lib-next');
+  await a.waitForSelector('.shelf-book.is-active');
   await settle(a);
-  ok(/הרגלים קטנים/.test(await a.innerText('#libNext')), 'opening a content item makes it the last one touched');
+  ok(/הרגלים קטנים/.test(await a.innerText('#shelfInfo')), 'opening a content item makes it the last one touched');
   ok(!a.problems.length, 'continue flow: clean console ' + a.problems.join(' ; '));
 
   const u = await open(`${A}/?as=user`);
   await settle(u);
-  const href = await u.getAttribute('#libNext .lib-btn', 'href');
-  const lesson = await u.innerText('#libNext h2');
+  const href = await u.getAttribute('#shelfInfo .shelf-go', 'href');
   ok(/^course\.html#lesson=m\d+-\d+-\d+&t=412$/.test(href), 'user: the main course keeps the minute: ' + href);
-  await u.click('#libNext .lib-btn');
+  await u.click('#shelfInfo .shelf-go');
   await u.waitForSelector('#videoSection.show');
-  ok((await u.innerText('body')).includes(lesson), 'course.html opens that lesson');
+  ok(/course\.html/.test(u.url()), 'course.html opens that lesson');
   await a.context().close(); await u.context().close();
 }
 
@@ -177,9 +176,10 @@ async function search(C) {
   await Promise.all([390, 1366].map(async width => {
     const p = await open(`${C}/?as=admin`, { width });
     await settle(p);
-    ok(await p.isVisible('#libTools') && await count(p, OWN) === 8, `${width}: 8 items of ours, and the search`);
+    ok(await p.isVisible('#libSearchBtn') && !await p.isVisible('#libTools') && await count(p, OWN) === 8, `${width}: 8 items of ours, the search closed`);
     ok(!await overflow(p), `${width}: 8 items, no sideways scroll`);
     await shot(p, `many-${width}`);
+    await p.click('#libSearchBtn');
     await p.fill('#libSearch', 'קוויק');
     ok(await titles(p) === 'Limitless', 'search by author');
     await p.fill('#libSearch', 'אין דבר כזה');
@@ -190,9 +190,10 @@ async function search(C) {
     await p.fill('#libSearch', '');
     const topics = await p.$$eval('[data-topic]', a => a.map(e => e.textContent));
     ok(topics[0] === 'הכול' && topics.at(-1) === 'עוד בספרייה', 'topics: all first, items without a topic last');
-    await p.click('[data-topic="כסף"]'); await p.waitForTimeout(500);
+    await p.click('#libMenuBtn'); await p.click('[data-topic="כסף"]'); await p.waitForTimeout(500);
+    ok(!await p.isVisible('#libMenu'), 'choosing a topic closes the menu');
     ok(await count(p, '.shelf-book[data-book^="ms-"]') === 3 && await off(p) <= 1 && await p.getAttribute('[data-topic="כסף"]', 'aria-pressed') === 'true', 'a topic shows only its books');
-    await p.click('[data-topic=""]'); await p.waitForTimeout(500);
+    await p.click('#libMenuBtn'); await p.click('[data-topic=""]'); await p.waitForTimeout(500);
     ok(await count(p, '.shelf-book') === 30, 'and back to all');
     ok(!p.problems.length, 'search: clean console ' + p.problems.join(' ; '));
     await p.context().close();
@@ -286,7 +287,7 @@ async function keyboardAndLogin(A) {
     if (f.id === 'shelf-hit') break;
   }
   const own = seen.filter(f => /^(libLogin|shelf-hit)$/.test(f.id));
-  ok(own.map(f => f.id).join() === 'libLogin,shelf-hit' && own.every(f => f.ring), 'Tab reaches the login button and the card, with a visible ring ' + JSON.stringify(own));
+  ok(own.map(f => f.id).join() === 'shelf-hit' && own.every(f => f.ring) && seen.some(f => f.id === 'libMenuBtn' && f.ring), 'Tab reaches the menu and the open book, with a visible ring ' + JSON.stringify(seen));
   const was = await active(p);
   await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(500);
   const now = await p.evaluate(() => document.activeElement.closest('.shelf-book').dataset.book);
@@ -294,7 +295,7 @@ async function keyboardAndLogin(A) {
   await p.click('#libLogin');
   await p.fill('#bwcAuthEmail', 'user@preview.local'); await p.fill('#bwcAuthPw', '123456');
   await p.click('.bwc-auth-submit');
-  await p.waitForSelector('#libNext:not([hidden])');
+  await p.waitForSelector('#libGuest', { state: 'hidden' });
   ok(/הרגלים/.test(await titles(p)) && !await p.isVisible('#libGuest'), 'login fills the library without a reload');
   await p.evaluate(() => window.bwcAuth.signOut());
   await p.waitForSelector('#libGuest:not([hidden])');

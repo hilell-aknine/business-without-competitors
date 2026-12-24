@@ -27,7 +27,7 @@
   var canSwitch = {};                 // course id -> true
   var admin = false;
   var courseAt = '';                  // last completed lesson of the built-in course
-  var next = null;                    // what the continue card shows
+  var teasers = {};                   // 'course|lesson' -> {hook, cta} of that lesson
   var shown = {};                     // element id -> html on screen
 
   var $ = function (id) { return document.getElementById(id); };
@@ -172,20 +172,46 @@
         '<span class="lib-sr">' + esc(it.title + (it.author ? ', ' + it.author : '') + '. ' + progressText(it)) + '</span></a></li>';
   }
 
-  function panel(it, i, n) {
+  function panel(it) {
     var pct = it.total ? it.doneN / it.total * 100 : 0;
     // every book keeps its own place: the button goes straight to the lesson to continue from
-    var go = !it.outside && it.id && (it.last || it.doneN) ? nextLesson(it) : null, href = it.href + (go ? '#l=' + go.key : '');
-    var at = go ? it.lessons.indexOf(go) + 1 : 0;
-    return '<div class="shelf-info__text"><h2>' + esc(it.title) + '</h2>' +
-      '<p class="lib-meta">' + (it.open ? '' : '<i class="fa-solid fa-lock" aria-hidden="true"></i> פרטי · ') +
-        esc((it.author ? it.author + ' · ' : '') + progressText(it)) + '</p>' +
-      (it.about ? '<p class="shelf-info__about">' + esc(it.about) + '</p>' : '') +
-      (go ? '<p class="shelf-info__at">ממשיכים משיעור ' + at + ' מתוך ' + it.total + '</p>' : '') +
-      (pct ? '<span class="lib-bar" aria-hidden="true"><span style="inline-size:' + pct.toFixed(1) + '%"></span></span>' : '') + '</div>' +
-      '<div class="shelf-info__do"><a class="lib-btn" href="' + esc(href) + '"' + (it.outside ? ' target="_blank" rel="noopener"' : '') + '>' +
-        (it.login ? 'להתחבר כדי ללמוד' : it.outside ? 'לפתוח במיינדסט' : go || it.doneN ? 'להמשיך ללמוד' : 'לפתוח') + '</a>' +
-      (canSwitch[it.id] ? '<button type="button" class="lib-btn lib-btn--quiet" data-switch="' + esc(it.id) + '">' + (it.open ? 'להחזיר לפרטי' : 'לפתוח לכולם') + '</button>' : '') + '</div>';
+    var go = !it.outside && (it.last || it.doneN) ? nextLesson(it) : null, href = go ? resumeHref(it, go) : it.href;
+    var t = teaser(it, go || nextLesson(it)) || {};
+    return '<a class="shelf-go" href="' + esc(href) + '"' + (it.outside ? ' target="_blank" rel="noopener"' : '') + '>' +
+        esc(t.cta || (it.login ? 'להתחבר כדי ללמוד' : it.outside ? 'לפתוח במיינדסט' : go || it.doneN ? 'להמשיך ללמוד' : 'לפתוח')) + '</a>' +
+      '<div class="shelf-info__text"><h2' + (t.hook ? ' class="lib-sr"' : '') + '>' + esc(it.title) + '</h2>' +
+      (t.hook ? '<p class="shelf-hook">' + esc(t.hook) + '</p>' :
+        '<p class="lib-meta">' + (it.open ? '' : '<i class="fa-solid fa-lock" aria-hidden="true"></i> פרטי · ') +
+          esc((it.author ? it.author + ' · ' : '') + progressText(it)) + '</p>') +
+      (canSwitch[it.id] ? '<button type="button" class="lib-link" data-switch="' + esc(it.id) + '">' + (it.open ? 'להחזיר לפרטי' : 'לפתוח לכולם') + '</button>' : '') + '</div>';
+  }
+
+  // The curiosity line and the button's words are course text: they stay in the
+  // lesson's row (workbook.hook, workbook.cta) and are read for the open book
+  // only, after the shelf is drawn. Nothing there, or no right to read it: the
+  // usual button and line stay.
+  function teaser(it, l) {
+    if (!user || !it.id || it.outside || !l) return null;
+    var key = it.id + '|' + l.key, mine = teasers;
+    if (mine[key]) return mine[key];
+    var t = mine[key] = {};
+    var text = function (v) { return typeof v === 'string' ? v.trim() : ''; };
+    var failed = function () { delete mine[key]; };
+    window.bwcSupabase.from('private_course_lessons').select('workbook').eq('course_id', it.id).eq('ord', l.key).limit(1).then(function (r) {
+      if (!r || r.error) return failed();
+      var w = r.data && r.data[0] && r.data[0].workbook || {};
+      t.hook = text(w.hook); t.cta = text(w.cta);
+      if (teasers === mine && (t.hook || t.cta)) repaint();
+    }, failed);
+    return t;
+  }
+  function repaint() {
+    var i = activeIndex(), box = $('shelfInfo');
+    if (i < 0) return;
+    var had = box.contains(document.activeElement) && document.activeElement.className;
+    put('shelfInfo', panel(onShelf[i]));
+    var again = had && box.querySelector('.' + had);
+    if (again) again.focus({ preventScroll: true });
   }
 
   /* --------------------------------------------------------------- shelf
@@ -216,11 +242,13 @@
       // A closed book shows only its spine, so its cover picture is fetched when it comes within two places.
       if (Math.abs(n - i) <= 2) el.classList.add('is-near');
     });
-    put('shelfInfo', panel(it, i, onShelf.length));
+    put('shelfInfo', panel(it));
   }
   function center(i, jump) {
     var el = places()[i];
-    if (el) $('shelfTrack').scrollBy({ left: offset(el), behavior: jump || still.matches ? 'instant' : 'smooth' });
+    var by = el ? offset(el) : 0;
+    // Under scroll snapping a scrollBy of a fraction of a pixel goes on to the next book, so a book already there stays.
+    if (Math.abs(by) >= 1) $('shelfTrack').scrollBy({ left: by, behavior: jump || still.matches ? 'instant' : 'smooth' });
   }
   function activeIndex() { return onShelf.findIndex(function (x) { return x.id === activeId; }); }
   function nearest() {
@@ -235,7 +263,8 @@
     topics.sort(function (a, b) { return (a === OTHER) - (b === OTHER); });
     if (topics.indexOf(topic) === -1) topic = '';
     var many = all.length > MANY;
-    $('libTools').hidden = $('libTopics').hidden = !many;
+    $('libSearchBtn').hidden = $('libTopics').hidden = !many;
+    $('libMenuBtn').classList.toggle('has-filter', !!(many && topic));
     put('libTopics', [''].concat(topics).map(function (t) {
       return '<button type="button" data-topic="' + esc(t) + '" aria-pressed="' + (t === topic) + '">' + esc(t || 'הכול') + '</button>';
     }).join(''));
@@ -253,7 +282,7 @@
     put('shelfTrack', list.map(book).join(''));
     var i = same ? activeIndex() : -1;
     if (i < 0) {      // the last one studied, else the first of ours, else the middle
-      var recent = list.filter(function (x) { return x.at; }).sort(function (a, b) { return b.at - a.at; })[0];
+      var recent = list.filter(function (x) { return x.at && nextLesson(x); }).sort(function (a, b) { return b.at - a.at; })[0];
       i = recent ? list.indexOf(recent) : list.findIndex(function (x) { return !x.outside && !x.login; });
       if (i < 0) i = Math.floor(list.length / 2);
     }
@@ -326,47 +355,19 @@
     return it.lessons.find(function (l, i) { return i >= from && !it.done[l.key]; }) || open[0];
   }
 
-  function renderNext(list) {
-    var it = user && list.filter(function (x) { return x.at && nextLesson(x); }).sort(function (a, b) { return b.at - a.at; })[0];
-    var box = $('libNext');
-    if (!it) { next = null; box.hidden = true; return; }
-    var l = nextLesson(it);
-    var sig = it.id + '|' + l.key;
-    if (!next || next.sig !== sig) {
-      next = { sig: sig, title: l.title || '', today: '' };
-      if (it.id) loadLesson(it.id, l.key, next);
+  function resumeHref(it, l) {
+    if (it.id) return it.href + '#l=' + l.key;
+    var href = it.href + '#lesson=' + l.key;
+    if (it.last && it.last.key === l.key) { // same minute, same teacher
+      if (it.last.seconds) href += '&t=' + it.last.seconds;
+      if (it.last.variant) href += '&v=' + it.last.variant;
     }
-    var href = it.href;
-    if (it.id) href += '#l=' + l.key;
-    else {
-      href += '#lesson=' + l.key;
-      if (it.last && it.last.key === l.key) { // same minute, same teacher
-        if (it.last.seconds) href += '&t=' + it.last.seconds;
-        if (it.last.variant) href += '&v=' + it.last.variant;
-      }
-    }
-    put('libNext', '<div class="lib-next"><span class="lib-cover lib-cover--mini lib-cover--' + it.tone + '" data-course="' + esc(it.id || 'main') + '" aria-hidden="true">' + art(it) + '</span>' +
-      '<div class="lib-next__text"><p class="lib-next__from">ממשיכים מכאן · ' + esc(it.title) + '</p>' +
-      '<h2>' + esc(next.title || 'השיעור הבא') + '</h2>' +
-      (next.today ? '<p class="lib-next__today"><b>הצעד להיום:</b> ' + esc(next.today) + '</p>' : '') + '</div>' +
-      '<a class="lib-btn" href="' + esc(href) + '">להמשיך</a></div>');
-    box.hidden = false;
-  }
-
-  function loadLesson(courseId, ord, target) {
-    window.bwcSupabase.from('private_course_lessons').select('title,workbook').eq('course_id', courseId).eq('ord', ord).limit(1).then(function (r) {
-      var l = r && !r.error && r.data && r.data[0];
-      if (!l || next !== target) return;
-      target.title = l.title;
-      target.today = l.workbook && typeof l.workbook.today === 'string' ? l.workbook.today : '';
-      render();
-    }, function () { /* the card stays with its general text */ });
+    return href;
   }
 
   function render() {
     var list = items();
     $('libGuest').hidden = !!user;
-    renderNext(list);
     renderShelves(list);
     $('libShelf').setAttribute('aria-busy', 'false');
   }
@@ -379,7 +380,7 @@
     if (loadedFor === id) return;
     loadedFor = id;
     user = u || null;
-    rows = []; progress = {}; canSwitch = {}; admin = false; courseAt = ''; next = null;
+    rows = []; progress = {}; canSwitch = {}; admin = false; courseAt = ''; teasers = {};
     note('');
     if (!user) { render(); return; }
 
@@ -442,10 +443,41 @@
       .then(function () { var b = switchButton(); if (b) b.focus(); });
   }
 
+  /* ------------------------------------------------ the search and the menu */
+  function openSearch(on) {
+    $('libTools').hidden = !on;
+    $('libSearchBtn').setAttribute('aria-expanded', String(on));
+    if (on) { openMenu(false); $('libSearch').focus(); }
+    else if ($('libSearch').value) { $('libSearch').value = ''; render(); }
+  }
+  function openMenu(on) {
+    $('libMenu').hidden = !on;
+    $('libMenuBtn').setAttribute('aria-expanded', String(on));
+    if (on) openSearch(false);
+  }
+  function wireTop() {
+    $('libSearchBtn').addEventListener('click', function () { openSearch($('libTools').hidden); });
+    $('libMenuBtn').addEventListener('click', function () { openMenu($('libMenu').hidden); });
+    // Choosing a topic or signing in closes the menu (runs after their own handlers).
+    $('libMenu').addEventListener('click', function (e) {
+      if (e.target.closest('[data-topic]') || (!user && e.target.closest('[data-gnav-auth-trigger]'))) { openMenu(false); $('libMenuBtn').focus(); }
+    });
+    // Capture: the clicked topic is redrawn by its own handler before the click reaches the document.
+    document.addEventListener('click', function (e) {
+      if (!$('libMenu').hidden && !e.target.closest('#libMenu, #libMenuBtn')) openMenu(false);
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!$('libMenu').hidden) { openMenu(false); $('libMenuBtn').focus(); }
+      else if (!$('libTools').hidden) { openSearch(false); $('libSearchBtn').focus(); }
+    });
+  }
+
   /* -------------------------------------------------------------- wiring */
   function boot() {
     $('libSearch').addEventListener('input', render);
     wireShelf();
+    wireTop();
     $('libLogin').addEventListener('click', function () { if (window.bwcAuthModal) window.bwcAuthModal.open('login'); });
     document.addEventListener('click', function (e) {
       var l = e.target.closest && e.target.closest('a[href="#login"]');

@@ -35,37 +35,45 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/css/design-tokens.css">
 <link rel="stylesheet" href="css/global-nav.css?v=6">
-<link rel="stylesheet" href="css/library-home.css?v=6">
+<link rel="stylesheet" href="css/library-home.css?v=7">
   <link rel="stylesheet" href="css/course-themes.css?v=2">
   <link rel="stylesheet" href="css/book-themes.css?v=5">
 </head>
-<body>
-<header class="gnav" data-page="library"></header>
-
+<body class="lib-home">
 <main class="lib">
-  <div class="lib-top">
-    <h1 class="lib-h1">הספרייה</h1>
-    <div id="libTools" class="lib-tools" hidden>
-      <input type="search" id="libSearch" placeholder="חיפוש בספרייה" aria-label="חיפוש בספרייה" autocomplete="off">
+  <div class="lib-stage">
+    <div class="lib-top">
+      <h1 class="lib-h1">הספרייה</h1>
+      <div class="lib-actions">
+        <button type="button" class="lib-icon" id="libSearchBtn" aria-label="חיפוש" aria-expanded="false" aria-controls="libTools" hidden><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+        <button type="button" class="lib-icon" id="libMenuBtn" aria-label="תפריט" aria-expanded="false" aria-controls="libMenu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+      <div id="libTools" class="lib-tools" hidden>
+        <input type="search" id="libSearch" placeholder="חיפוש בספרייה" aria-label="חיפוש בספרייה" autocomplete="off">
+      </div>
+      <div id="libMenu" class="lib-menu" hidden>
+        <header class="gnav" data-page="library"></header>
+        <div id="libTopics" class="lib-topics" role="group" aria-label="נושאים" hidden></div>
+      </div>
+    </div>
+    <section id="libShelf" class="shelf" aria-busy="true" aria-label="המדף" hidden>
+      <div class="shelf-room">
+        <ul id="shelfTrack" class="shelf-track"></ul>
+      </div>
+      <div class="shelf-bar">
+        <button type="button" class="shelf-arrow shelf-arrow--prev" id="shelfPrev" aria-label="הספר הקודם"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+        <div id="shelfInfo" class="shelf-info"></div>
+        <button type="button" class="shelf-arrow shelf-arrow--next" id="shelfNext" aria-label="הספר הבא"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      </div>
+    </section>
+    <p id="libEmpty" class="lib-empty" hidden>לא נמצא כאן כלום. אפשר לנסות מילה אחרת.</p>
+    <div class="lib-under">
+      <div id="libGuest" class="lib-guest" hidden>
+        <button type="button" class="lib-link" id="libLogin">התחברות</button>
+      </div>
+      <p id="libNote" class="lib-note" role="status"></p>
     </div>
   </div>
-  <div id="libGuest" class="lib-guest" hidden>
-    <p>מתחברים, וממשיכים כל פעם מאיפה שעצרתם.</p>
-    <button type="button" class="lib-btn" id="libLogin">התחברות</button>
-  </div>
-  <section id="libNext" aria-label="ממשיכים מכאן" hidden></section>
-  <div id="libTopics" class="lib-topics" role="group" aria-label="נושאים" hidden></div>
-  <section id="libShelf" class="shelf" aria-busy="true" aria-label="המדף" hidden>
-    <div class="shelf-room">
-      <ul id="shelfTrack" class="shelf-track"></ul>
-      <div class="shelf-plank" aria-hidden="true"></div>
-    </div>
-    <button type="button" class="shelf-arrow shelf-arrow--prev" id="shelfPrev" aria-label="הספר הקודם"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-    <div id="shelfInfo" class="shelf-info"></div>
-    <button type="button" class="shelf-arrow shelf-arrow--next" id="shelfNext" aria-label="הספר הבא"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-  </section>
-  <p id="libEmpty" class="lib-empty" hidden>לא נמצא כאן כלום. אפשר לנסות מילה אחרת.</p>
-  <p id="libNote" class="lib-note" role="status"></p>
 </main>
 
 <footer class="lib-foot"><a href="pages/privacy.html">מדיניות פרטיות</a></footer>
@@ -89,6 +97,6 @@
 <script src="js/resume.js" defer></script>
 <script src="js/global-nav.js?v=8" defer></script>
 <script src="js/mindset-books.js?v=2" defer></script>
-<script src="js/library-home.js?v=8" defer></script>
+<script src="js/library-home.js?v=9" defer></script>
 </body>
 </html>
