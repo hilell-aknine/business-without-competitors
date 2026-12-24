@@ -485,7 +485,7 @@
     var p = $('pcPanel');
     var ready = l.content_status === 'ready';
     if (state.tab === 'summary') {
-      p.innerHTML = todayHtml(l.workbook) + (ready && l.summary ? summaryHtml(l) + claimsHtml(l.workbook) : pendingNote());
+      p.innerHTML = todayHtml(l.workbook) + (ready && l.summary ? summaryHtml(l) : pendingNote());
     } else if (state.tab === 'points') {
       var pts = Array.isArray(l.key_points) ? l.key_points : [];
       p.innerHTML = pts.length ? '<ol class="pc-points">' + pts.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : pendingNote();
