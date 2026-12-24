@@ -37,7 +37,7 @@
   var SKINS = ('atomic-habits limitless deep-work psychology-of-money happy-chemicals next-five-moves mindset-book awaken-the-giant ' +
     'power-of-now actionable-gamification millionaire-next-door grit seven-habits thinking-fast-slow blue-ocean-strategy think-and-grow-rich ' +
     'design-for-how-people-learn resultant-intelligence rich-dad-poor-dad strengths-finder positive-intelligence indistractable three-second-rule frogs-into-princes using-your-brain influence ultimate-sales-machine').split(' ');
-  var SKIN_V = '1';
+  var SKIN_V = '2';
 
   var state = {
     skin: null,         // window.bwcBook of the open book
@@ -330,7 +330,7 @@
     var done = state.lessons.filter(function (l) { return state.done[l.ord]; }).length;
     var pct = total ? Math.round(done / total * 100) : 0;
     var ready = state.lessons.filter(function (l) { return l.content_status === 'ready'; }).length;
-    $('pcCount').textContent = state.skin ? done + ' מתוך ' + total + ' שיעורים' : done + '/' + total + ' שיעורים הושלמו · ' + ready + ' עם חומר לימוד מלא';
+    $('pcCount').textContent = state.skin ? 'הושלמו ' + done + ' מתוך ' + total : done + ' מתוך ' + total + ' שיעורים הושלמו · ' + ready + ' עם חומר לימוד מלא';
     $('pcPct').textContent = pct + '%';
     $('pcFill').style.inlineSize = pct + '%';
     $('pcBar').setAttribute('aria-valuenow', String(pct));
@@ -447,10 +447,17 @@
     $('pcVideo').classList.toggle('pc-video--soon', soon);
     $('pcVideo').innerHTML = soon ? '<p class="pc-video__soon"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i><span>הסרטון של השיעור יעלה בקרוב</span></p>'
       : $('pcVideo').hidden ? '' : videoHtml(l);
-    $('pcCrumbs').innerHTML = crumbs(l);
+    // a visitor's line under the bar already says which lesson this is
+    $('pcCrumbs').innerHTML = (state.guest ? '' : '<span class="pc-pos">שיעור ' + (state.lessons.indexOf(l) + 1) + ' מתוך ' + state.lessons.length + '</span> ') + crumbs(l);
     $('pcLessonTitle').textContent = l.title;
     // the line borrows the lesson title's ink, so it reads on any book's background
-    if (soon) { try { $('pcVideo').style.color = getComputedStyle($('pcLessonTitle')).color; } catch (_) { /* keep the default */ } } else $('pcVideo').style.color = '';
+    $('pcVideo').style.color = '';
+    if (soon) {
+      var root = document.documentElement;
+      root.classList.add('pc-still'); // a colour still in transition would be copied half way
+      try { $('pcVideo').style.color = getComputedStyle($('pcLessonTitle')).color; } catch (_) { /* keep the default */ }
+      root.classList.remove('pc-still');
+    }
     var idx = state.lessons.indexOf(l);
     $('pcPrev').disabled = idx <= 0;
     $('pcNext').disabled = idx >= state.lessons.length - 1;
@@ -546,7 +553,12 @@
 
   function renderPanel() {
     renderTab();
-    if (state.guest) $('pcPanel').insertAdjacentHTML('beforeend', joinHtml());
+    if (state.guest) { $('pcPanel').insertAdjacentHTML('beforeend', joinHtml()); return; }
+    var i = state.lessons.indexOf(state.byOrd[state.current]);
+    if ((state.tab === 'summary' || state.tab === 'workbook') && i < state.lessons.length - 1) {
+      $('pcPanel').insertAdjacentHTML('beforeend', '<div class="pc-end"><button type="button" class="pc-btn pc-btn--primary" data-next>' +
+        'לשיעור הבא <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button></div>');
+    }
   }
   function renderTab() {
     var l = state.byOrd[state.current];
@@ -691,8 +703,10 @@
     Array.prototype.forEach.call(fs.querySelectorAll('.pc-opt'), function (b) {
       var o = Number(b.getAttribute('data-o'));
       b.disabled = true;
-      if (o === q.correct) b.classList.add('is-correct');
-      else if (o === oi) b.classList.add('is-chosen-wrong');
+      var tag = '';
+      if (o === q.correct) { b.classList.add('is-correct'); tag = right ? '✓ בחרת נכון' : '✓ התשובה הנכונה'; }
+      else if (o === oi) { b.classList.add('is-chosen-wrong'); tag = '✕ הבחירה שלך'; }
+      if (tag) b.insertAdjacentHTML('beforeend', '<span class="pc-opt__tag">' + tag + '</span>');
     });
     var ex = fs.querySelector('.pc-q__explain');
     ex.hidden = false;
@@ -803,6 +817,7 @@
     $('pcPanel').addEventListener('click', function (e) {
       var j = e.target.closest('[data-join]');
       if (j) { join(j.getAttribute('data-join')); return; }
+      if (e.target.closest('[data-next]')) { step(1); return; }
       var b = e.target.closest('.pc-opt');
       if (b) answer(Number(b.getAttribute('data-q')), Number(b.getAttribute('data-o')));
       var link = e.target.closest('.lmd-src a'); // from a practice step to its chapter, at the top

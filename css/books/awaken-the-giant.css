@@ -29,7 +29,7 @@
 /* the earth */
 [data-skin="awaken-the-giant"] .pc-layout { grid-template-columns: minmax(0, 1fr) 330px; gap: 64px; padding: 14px var(--pad) 0; }
 [data-skin="awaken-the-giant"] .pc-lesson { display: flex; flex-direction: column; }
-[data-skin="awaken-the-giant"] .pc-tabs { order: -1; gap: 2px 26px; padding: 0; border: 0; }
+[data-skin="awaken-the-giant"] .pc-tabs { gap: 2px 26px; padding: 0; border: 0; }
 [data-skin="awaken-the-giant"] .pc-tab { min-block-size: 50px; padding: 0; border: 0; border-block-end: 6px solid transparent; font: 800 1.15rem/1 'Open Sans', sans-serif; font-stretch: 78%; color: var(--cut); }
 [data-skin="awaken-the-giant"] .pc-tab i { display: none; }
 [data-skin="awaken-the-giant"] .pc-tab:hover { border-color: var(--furrow); }

@@ -208,3 +208,27 @@ img.is-placeholder { object-fit: cover; }
 /* The sample answer is the whole point of the empty teacher tab: it must not hide
    behind the chat log's own scrollbar. (A real conversation keeps the 320px scroll.) */
 .proto__chat-log:has(.proto__sample) { max-height: none; overflow: visible; }
+
+/* 6. course.html on a phone: every lesson tab in sight */
+@media (max-width: 700px) {
+  .lt__tablist { flex-wrap: wrap; overflow: visible; }
+  .lt__tab { flex: 1 0 auto; justify-content: center; }
+}
+
+/* 7. the two floating buttons get a strip of their own at the bottom, so they
+   never lie on the lesson's text or on the notes field */
+@media (max-width: 1100px) {
+  body:has(.v1-fabs) { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  body .v1-fabs {
+    inset-inline: 0; bottom: 0; flex-direction: row-reverse; justify-content: center; gap: 1.4rem;
+    padding: .5rem .8rem calc(.5rem + env(safe-area-inset-bottom, 0px));
+    background: rgb(var(--bg2-rgb)); border-top: 1px solid rgba(var(--fg-rgb), .14);
+  }
+  body .v1-fab.v1-fab { width: 44px; height: 44px; }
+  body .v1-fab.v1-fab--ai { animation: none; }
+  body .v1-toast { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* 8. a finger needs 40px */
+html .v1-side__close { width: 40px; height: 40px; }
+body .v1-hero__skip, body .v1-hero__actions .btn { min-height: 40px; }

@@ -25,12 +25,10 @@
 [data-skin="mindset-book"] .pc-art { grid-column: 1 / -1; order: 5; block-size: 260px; margin-block-start: -12px; pointer-events: none; }
 
 /* the sheet: tabs like index cards on the wall's foot, one crack between the lesson and the list */
-[data-skin="mindset-book"] .pc-layout { position: relative; grid-template-columns: minmax(0, 1fr) 300px; gap: 0; background: linear-gradient(rgb(var(--bg-rgb)) 0 52px, rgb(var(--fg-rgb)) 52px 54px, transparent 54px) var(--sheet); border: 1px solid var(--rule); border-block-start: 0; }
-[data-skin="mindset-book"] .pc-layout:has(.pc-tabs[hidden]) { background: var(--sheet); }
-[data-skin="mindset-book"] .pc-layout::before { content: ''; position: absolute; z-index: 1; inset-block: 54px 0; inset-inline-end: 278px; inline-size: 44px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='840'%3E%3Cpath d='M21.0 0L22.5 26L24.4 54L25.4 84L17.5 106L30.1 122L27.9 139L32.9 171L30.0 198L26.2 217L27.7 240L30.8 267L23.0 294L22.1 310L21.7 345L24.6 363L17.3 386L19.2 415L19.1 431L15.5 463L11.7 485L13.2 526L12.4 567L9.2 606L16.4 644L10.3 682L14.7 722L15.4 747L18.8 772L13.0 797L18.8 820L17.9 837L21.0 840L22.8 840L21.9 840L22.5 823L21.8 800L20.6 775L25.9 750L16.6 725L14.4 685L18.2 647L16.9 609L14.7 570L15.2 529L13.5 488L24.4 466L21.5 434L21.0 418L20.1 389L28.7 366L24.9 348L25.9 313L25.1 297L34.3 270L33.7 243L28.0 220L33.5 201L35.2 174L34.7 142L32.0 125L26.4 109L27.8 87L26.2 57L26.5 29L22.8 0ZM25 26l-8.1 5.7l-1.9 6.5l-6.5 4.9l7.3 -3.6l1.6 -5.7zM20 431l-5.7 4.0l-1.4 4.6l-4.6 3.4l5.1 -2.5l1.1 -4.0zM13 485l-8.3 5.8l-2.0 6.6l-6.6 5.0l7.4 -3.6l1.7 -5.8z' fill='%231F2B24'/%3E%3C/svg%3E") repeat-y; }
-[data-skin="mindset-book"] .pc-layout:has(.pc-tabs[hidden])::before { inset-block-start: 0; }
+[data-skin="mindset-book"] .pc-layout { position: relative; grid-template-columns: minmax(0, 1fr) 300px; gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-block-start: 0; }
+[data-skin="mindset-book"] .pc-layout::before { content: ''; position: absolute; z-index: 1; inset-block: 0; inset-inline-end: 278px; inline-size: 44px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='840'%3E%3Cpath d='M21.0 0L22.5 26L24.4 54L25.4 84L17.5 106L30.1 122L27.9 139L32.9 171L30.0 198L26.2 217L27.7 240L30.8 267L23.0 294L22.1 310L21.7 345L24.6 363L17.3 386L19.2 415L19.1 431L15.5 463L11.7 485L13.2 526L12.4 567L9.2 606L16.4 644L10.3 682L14.7 722L15.4 747L18.8 772L13.0 797L18.8 820L17.9 837L21.0 840L22.8 840L21.9 840L22.5 823L21.8 800L20.6 775L25.9 750L16.6 725L14.4 685L18.2 647L16.9 609L14.7 570L15.2 529L13.5 488L24.4 466L21.5 434L21.0 418L20.1 389L28.7 366L24.9 348L25.9 313L25.1 297L34.3 270L33.7 243L28.0 220L33.5 201L35.2 174L34.7 142L32.0 125L26.4 109L27.8 87L26.2 57L26.5 29L22.8 0ZM25 26l-8.1 5.7l-1.9 6.5l-6.5 4.9l7.3 -3.6l1.6 -5.7zM20 431l-5.7 4.0l-1.4 4.6l-4.6 3.4l5.1 -2.5l1.1 -4.0zM13 485l-8.3 5.8l-2.0 6.6l-6.6 5.0l7.4 -3.6l1.7 -5.8z' fill='%231F2B24'/%3E%3C/svg%3E") repeat-y; }
 [data-skin="mindset-book"] .pc-lesson { display: flex; flex-direction: column; padding-inline: 30px 52px; }
-[data-skin="mindset-book"] .pc-tabs { order: -1; block-size: 54px; padding: 0; gap: 2px; border: 0; margin-inline: -6px 0; align-items: stretch; }
+[data-skin="mindset-book"] .pc-tabs { min-block-size: 54px; padding: 6px 0 0; gap: 2px; border: 0; border-block-end: 2px solid rgb(var(--fg-rgb)); margin-block-start: 10px; align-items: stretch; }
 [data-skin="mindset-book"] .pc-tab { padding: 0 16px; border: 0; font-size: 1.15rem; font-weight: 400; color: inherit; }
 [data-skin="mindset-book"] .pc-tab i { display: none; }
 [data-skin="mindset-book"] .pc-tab.is-active { color: inherit; font-weight: 700; background: var(--sheet); box-shadow: inset 2px 2px 0 rgb(var(--fg-rgb)), inset -2px 0 0 rgb(var(--fg-rgb)); }
@@ -143,7 +141,7 @@
   [data-skin="mindset-book"] .pc-layout { grid-template-columns: minmax(0, 1fr); }
   [data-skin="mindset-book"] .pc-layout::before { content: none; }
   [data-skin="mindset-book"] .pc-lesson { padding-inline: 20px; }
-  [data-skin="mindset-book"] .pc-tabs { margin-inline: -14px -20px; }
+  [data-skin="mindset-book"] .pc-tabs { margin-inline: -14px; }
   [data-skin="mindset-book"] .pc-tab { padding-inline: 11px; font-size: 1.08rem; }
   [data-skin="mindset-book"] .pc-tab span { font-size: inherit; }
   [data-skin="mindset-book"] .pc-side { position: static; padding: 24px 20px; border-block-start: 1px solid var(--rule); }

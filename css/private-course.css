@@ -86,7 +86,7 @@ body { background: rgb(var(--bg-rgb)); color: var(--text-primary); }
 .pc-text { line-height: 1.9; color: var(--text-secondary); margin: 0 0 1rem; }
 .pc-h3 { font-size: 1rem; margin: 1.2rem 0 .5rem; }
 .pc-points { margin: 0; padding-inline-start: 1.3rem; display: grid; gap: .7rem; line-height: 1.8; color: var(--text-secondary); }
-.pc-points--q { list-style: "? "; }
+.pc-points--q { list-style: disc; }
 .pc-pending {
   display: flex; gap: .7rem; align-items: flex-start; padding: 1rem; border-radius: var(--radius-lg);
   background: rgba(var(--accent-rgb), .08); color: var(--text-secondary); line-height: 1.7;
@@ -269,3 +269,38 @@ html .pc .pc-join__row button { min-block-size: 48px; font: inherit; cursor: poi
 html .pc .pc-join button.pc-join__go { padding: .6rem 1.6rem; border: 0; border-radius: 999px; background: #8a4b0f; color: #fff; font-weight: 700; }
 html .pc .pc-join button.pc-join__in { padding: .4rem .2rem; border: 0; background: none; color: #5a3d12; text-decoration: underline; }
 html .pc .pc-join__row button:focus-visible { outline: 3px solid #1c5fa8; outline-offset: 2px; }
+
+/* ---------- rules that hold on every book's page (the extra html .pc outweighs a skin) ---------- */
+html.pc-still *, html.pc-still *::before, html.pc-still *::after { transition: none !important; }
+
+/* every tab in sight: the row wraps and is never cut */
+html .pc .pc-tabs { flex-wrap: wrap; overflow: visible; block-size: auto; }
+@media (max-width: 600px) { html .pc .pc-tabs .pc-tab { flex: 1 0 auto; justify-content: center; } }
+
+/* where the reader stands */
+.pc-pos { display: inline-block; margin-inline-end: .6rem; font-weight: 700; }
+
+/* a quiz answer says itself what it is, so colour is not the only sign */
+html .pc .pc-opt.pc-opt:is(.is-correct, .is-chosen-wrong) { text-decoration: none; }
+html .pc .pc-opt.pc-opt:is(.is-correct, .is-chosen-wrong)::before, html .pc .pc-opt.pc-opt:is(.is-correct, .is-chosen-wrong)::after { content: none; }
+.pc-opt__tag { display: block; margin-block-start: .2rem; font-size: .82em; font-weight: 800; line-height: 1.4; }
+
+/* books whose writing place was only a line: a box that reads as one */
+html:is([data-skin="atomic-habits"], [data-skin="blue-ocean-strategy"], [data-skin="indistractable"], [data-skin="influence"], [data-skin="mindset-book"], [data-skin="power-of-now"], [data-skin="psychology-of-money"], [data-skin="think-and-grow-rich"], [data-skin="thinking-fast-slow"]) .pc .pc-write {
+  border: 1.5px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 8px; background-color: rgba(255, 255, 255, .6);
+}
+html:is([data-skin="influence"], [data-skin="power-of-now"], [data-skin="mindset-book"], [data-skin="indistractable"], [data-skin="thinking-fast-slow"]) .pc .pc-write { padding-inline: 12px; }
+html[data-skin="atomic-habits"] .pc .pc-write { padding-inline-end: 12px; }
+html[data-skin="psychology-of-money"] .pc .pc-write { padding-inline-start: 12px; }
+html[data-skin="think-and-grow-rich"] .pc .pc-write::placeholder { font: 400 1rem/43px 'Heebo', sans-serif; }
+
+.pc-end { display: flex; justify-content: center; margin-block-start: 1.8rem; }
+html .pc .pc-end .pc-btn { flex: 0 0 auto; min-inline-size: min(100%, 15rem); }
+
+/* a finger needs 40px */
+.pc-les { min-block-size: 40px; }
+.pc-search { padding-block: 0; }
+.pc-search input { min-block-size: 42px; }
+html .pc .pc-panel > .pc-end { grid-column: 1 / -1; }
+
+.pc-video--soon + .pc-lesson__head { margin-block-start: .5rem; }

@@ -118,3 +118,6 @@
   [data-skin="design-for-how-people-learn"] .pc-lesson__actions .pc-btn { flex: 0 1 auto; }
   [data-skin="design-for-how-people-learn"] .pc-tab span { font-size: 1rem; }
 }
+
+/* long reading is in a plain face; the handwriting stays for headings, tabs and buttons */
+[data-skin="design-for-how-people-learn"] .pc .pc-panel :is(.pc-text, .pc-points, .pc-today p, .pc-claims li, .pc-claims li span, .pc-q__t, .pc-opt, .pc-q__explain, .pc-write, .pc-saved, .pc-msg, .sbx-msg, .sbx-hint, .sbx-what, .sbx-error, textarea, .pc-limud p, .pc-limud li) { font-family: 'Heebo', sans-serif; }

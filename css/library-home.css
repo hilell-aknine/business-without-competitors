@@ -216,3 +216,6 @@ button, input, select { font: inherit; }
 
 /* The cover picture of a book far from the open one is not fetched yet (27 pictures at once was most of the page's weight). */
 .shelf-book:not(.is-near) .shelf-face.lib-cover { --c-art: none !important; }
+
+/* a guest only: one line saying what this is, above the two buttons */
+.lib-guest p { flex: 1 0 100%; }

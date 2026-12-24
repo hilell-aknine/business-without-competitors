@@ -386,3 +386,6 @@ a.gnav__auth-item { text-decoration: none; }
     transition: none !important;
   }
 }
+
+/* a finger needs 40px (the library's own menu keeps its layout) */
+.gnav:not([data-page="library"]) :is(.gnav__brand, .gnav__theme, .gnav__auth) { min-width: 40px; min-height: 40px; }

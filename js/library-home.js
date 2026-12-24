@@ -495,6 +495,7 @@
     $('libSearch').addEventListener('input', render);
     wireShelf();
     wireTop();
+    $('libJoin').addEventListener('click', function () { if (window.bwcAuthModal) window.bwcAuthModal.open('signup'); });
     $('libLogin').addEventListener('click', function () { if (window.bwcAuthModal) window.bwcAuthModal.open('login'); });
     document.addEventListener('click', function (e) {
       var l = e.target.closest && e.target.closest('a[href="#login"]');
