@@ -22,7 +22,7 @@ button, input, select { font: inherit; }
    part of the picture's height. A new picture means new numbers. */
 .lib { container-type: size; block-size: 100vh; block-size: max(100svh, 600px); }
 .lib-stage {
-  --img: url("../images/library-bg-mobile.jpg");
+  --img: url("../images/library-bg-mobile.jpg?v=2");
   --ar: .5625; --sb: .5828; --sf: .612; --sl: .085; --ml: .671; --pr: .99; --aim: .6; --k: .232; --fit: .8; --fade: 10px;
   --bw: max(100cqw, 100cqh * var(--ar));
   --bh: calc(var(--bw) / var(--ar));
@@ -39,10 +39,10 @@ button, input, select { font: inherit; }
   background-repeat: no-repeat;
 }
 @media (min-width: 768px) and (orientation: landscape) {
-  .lib-stage { --img: url("../images/library-bg-desktop.jpg"); --ar: 1.7778; --sb: .629; --sf: .694; --sl: .125; --ml: .705; --pr: .945; --aim: .63; --k: .27; --fit: .88; --fade: 22px; }
+  .lib-stage { --img: url("../images/library-bg-desktop.jpg?v=2"); --ar: 1.7778; --sb: .629; --sf: .694; --sl: .125; --ml: .705; --pr: .945; --aim: .63; --k: .27; --fit: .88; --fade: 22px; }
 }
-/* The same room in the evening. */
-:root[data-theme="dark"] .lib-stage { --shade: rgba(18, 14, 12, .64); }
+/* Always daylight here, so no theme switch on this page. */
+.lib-menu .gnav__theme { display: none; }
 
 /* ---------- header ---------- */
 .lib-top { position: absolute; z-index: 20; inset-inline: 0; inset-block-start: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 4cqw, 3rem); }
