@@ -145,7 +145,7 @@ const MODULES = [
                 days: [
                     { title: 'לנסח חזון עסקי שמעורר מוטיבציה', seq: 'יום 1', videoId: 'aUIfp224dwY', origVideoId: 'lSJe09pT0uo' },
                     { title: 'לתמצת את החזון הגדול שלך', seq: 'יום 2', videoId: 'gLnTQ7hX1Gs', origVideoId: 'lqx_YCBIAas' },
-                    { title: 'לזהות את הצורך הפנימי של הקול המתנגד', seq: 'יום 3', videoId: 'ZhUjAWj99fk' },
+                    { title: 'לזהות את הצורך הפנימי של הקול המתנגד', seq: 'יום 3', videoId: 'qwIDLz5PQl0', origVideoId: 'ZhUjAWj99fk' },
                     { title: 'לצייר יומן הרגלים עם תגמולים אישיים', seq: 'יום 4', videoId: 'bP6whiZ0PcY' },
                     { title: 'לזהות את המוצר שמשנה את הזהות', seq: 'יום 5', videoId: 'saFQsrTjwFc' }
                 ]
@@ -440,7 +440,7 @@ const TRACKS = [
             { key: 'm0-1-2', mi: 0, wi: 1, di: 2, videoId: '5UqKaC3mQRQ', origVideoId: 'Kny7pRefdOY', title: 'למה תוכנית עסקית צריכה מטפלת רגשית', context: 'מודול 1 · שבוע 1' },
             { key: 'm0-2-2', mi: 0, wi: 2, di: 2, videoId: 'xho3sVoLbmg', origVideoId: 'YCzMHzLoc9w', title: 'פציעות — מה באמת עוצר אותנו מלבצע', context: 'מודול 1 · שבוע 2' },
             { key: 'm1-0-2', mi: 1, wi: 0, di: 2, videoId: 'QwDQMNpkFZo', origVideoId: 'GIUW676Zl4M', title: 'עדכון הגרסה הראשון במקום אנטי־וירוס', context: 'מודול 2 · שבוע 1' },
-            { key: 'm1-1-2', mi: 1, wi: 1, di: 2, videoId: 'ZhUjAWj99fk', title: 'הקולות שעולים מול החזון הגדול', context: 'מודול 2 · שבוע 2' },
+            { key: 'm1-1-2', mi: 1, wi: 1, di: 2, videoId: 'qwIDLz5PQl0', origVideoId: 'ZhUjAWj99fk', title: 'הקולות שעולים מול החזון הגדול', context: 'מודול 2 · שבוע 2' },
             { key: 'm1-2-2', mi: 1, wi: 2, di: 2, videoId: 'kjOaIHwRBDc', title: 'פרוטוקול הזהב — לגייס את החלק שמתנגד', context: 'מודול 2 · שבוע 3' },
             { key: 'm2-0-2', mi: 2, wi: 0, di: 2, videoId: 'KPChQLVaTNo', title: 'לעשות משהו אחר עם הווירוסים', context: 'מודול 3 · שבוע 1' },
             { key: 'm2-1-2', mi: 2, wi: 1, di: 2, videoId: 'U7PTP_X85UA', title: 'התיוגים השליליים שאנחנו מדביקים לעצמנו', context: 'מודול 3 · שבוע 2' },
