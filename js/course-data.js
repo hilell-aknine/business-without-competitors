@@ -146,7 +146,7 @@ const MODULES = [
                     { title: 'לנסח חזון עסקי שמעורר מוטיבציה', seq: 'יום 1', videoId: 'aUIfp224dwY', origVideoId: 'lSJe09pT0uo' },
                     { title: 'לתמצת את החזון הגדול שלך', seq: 'יום 2', videoId: 'gLnTQ7hX1Gs', origVideoId: 'lqx_YCBIAas' },
                     { title: 'לזהות את הצורך הפנימי של הקול המתנגד', seq: 'יום 3', videoId: 'qwIDLz5PQl0', origVideoId: 'ZhUjAWj99fk' },
-                    { title: 'לצייר יומן הרגלים עם תגמולים אישיים', seq: 'יום 4', videoId: 'bP6whiZ0PcY' },
+                    { title: 'לצייר יומן הרגלים עם תגמולים אישיים', seq: 'יום 4', videoId: 'V2gMRCepu54', origVideoId: 'bP6whiZ0PcY' },
                     { title: 'לזהות את המוצר שמשנה את הזהות', seq: 'יום 5', videoId: 'saFQsrTjwFc' }
                 ]
             },
