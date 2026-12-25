@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <script>(function(){var t='light';try{if(localStorage.getItem('bwc-theme')==='dark')t='dark'}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);var c=/[?&]c=([a-z0-9-]{1,60})(&|$)/.exec(location.search);if(c)d.setAttribute('data-course',c[1])})()</script>
   <link rel="stylesheet" href="../css/brand.css?v=1">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>קורס - עסק ללא מתחרים</title>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -20,6 +20,18 @@
   <link rel="stylesheet" href="../css/private-course.css?v=10">
   <link rel="stylesheet" href="../css/course-themes.css?v=2">
   <link rel="stylesheet" href="../css/book-themes.css?v=5">
+<!-- PWA -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#EAF7FC">
+<link rel="apple-touch-icon" href="../assets/pwa/apple-touch-icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="הספרייה">
+<link rel="stylesheet" href="../css/install-prompt.css">
+<script defer src="../js/pwa-register.js"></script>
+<script defer src="../js/install-prompt.js"></script>
 </head>
 <body>
   <header class="gnav" data-page="private-course"></header>
@@ -85,6 +97,7 @@
   <script src="../js/auth-modal.js" defer></script>
   <script src="../js/global-nav.js?v=8" defer></script>
   <script src="../js/limud-core.js?v=2" defer></script>
-  <script src="../js/private-course.js?v=17" defer></script>
+  <script src="https://assets.mediadelivery.net/playerjs/playerjs-latest.min.js" defer></script>
+  <script src="../js/private-course.js?v=19" defer></script>
 </body>
 </html>

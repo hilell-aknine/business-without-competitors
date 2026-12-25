@@ -17,7 +17,7 @@
 </script>
 <script>/* the home page is a room in daylight: always light, the other pages keep the chosen theme */document.documentElement.setAttribute('data-theme','light')</script>
 <link rel="stylesheet" href="css/brand.css?v=1">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>הספרייה · עסק ללא מתחרים</title>
 <meta name="description" content="הספרייה של עסק ללא מתחרים: כל הקורסים והספרים במקום אחד, וממשיכים מאיפה שעצרתם.">
 <meta property="og:type" content="website">
@@ -38,6 +38,18 @@
 <link rel="stylesheet" href="css/library-home.css?v=9">
   <link rel="stylesheet" href="css/course-themes.css?v=2">
   <link rel="stylesheet" href="css/book-themes.css?v=5">
+<!-- PWA -->
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e4ded5">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="הספרייה">
+<link rel="stylesheet" href="css/install-prompt.css">
+<script defer src="js/pwa-register.js"></script>
+<script defer src="js/install-prompt.js"></script>
 </head>
 <body class="lib-home">
 <main class="lib">

@@ -421,9 +421,18 @@
     return hideVideo(l) && !isPractice(l) && !!state.course && state.course.kind === 'book';
   }
 
-  function videoHtml(l) {
+  // A film kept on Bunny is marked in video_hash ("bunny:<library>/<video>"); the YouTube id stays as the spare copy.
+  function bunnyRef(l) {
+    var m = /^bunny:(\d+)\/([0-9a-f-]{36})$/.exec((l && l.video_hash) || '');
+    return m ? m[1] + '/' + m[2] : '';
+  }
+
+  function videoHtml(l, auto) {
+    if (bunnyRef(l)) {
+      return '<iframe data-bunny src="https://iframe.mediadelivery.net/embed/' + bunnyRef(l) + '?autoplay=' + (auto ? 'true' : 'false') + '&preload=false&playsinline=true" title="' + esc(l.title) + '" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    }
     if (l.video_type === 'youtube' && l.video_id) {
-      return '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(l.video_id) + '?rel=0&modestbranding=1" title="' + esc(l.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      return '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(l.video_id) + '?rel=0&modestbranding=1&playsinline=1&enablejsapi=1' + (auto ? '&autoplay=1' : '') + '&origin=' + encodeURIComponent(location.origin) + '" title="' + esc(l.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     }
     if (l.video_type === 'vimeo' && l.video_id) {
       var src = 'https://player.vimeo.com/video/' + encodeURIComponent(l.video_id) + '?dnt=1' + (l.video_hash ? '&h=' + encodeURIComponent(l.video_hash) : '');
@@ -435,7 +444,51 @@
     return '<div class="pc-video__none"><i class="fa-solid fa-video-slash" aria-hidden="true"></i><span>' + msg + '</span></div>';
   }
 
-  function select(ord, scroll) {
+  /* A film that played to its end marks the lesson done and goes on to the next one. */
+  var ytPlayer = null;
+  // an ended event counts only for the account and lesson it was started for
+  function onEnd(frame) {
+    var who = state.user && state.user.id, ord = state.current;
+    return function () { if (frame.isConnected && state.user && state.user.id === who && state.current === ord) advance(); };
+  }
+  function watchBunny(frame) {
+    if (!window.playerjs) return; // loaded by the page before this script
+    var p = new window.playerjs.Player(frame), ended = onEnd(frame);
+    p.on('ready', function () { p.on('ended', ended); });
+  }
+  function watchVideo() {
+    ytPlayer = null;
+    var bunny = $('pcVideo').querySelector('iframe[data-bunny]');
+    if (bunny) { watchBunny(bunny); return; }
+    var frame = $('pcVideo').querySelector('iframe[src*="enablejsapi=1"]');
+    if (!frame) return;
+    var tries = 0;
+    (function attach() {
+      if (!frame.isConnected) return;
+      if (!(window.YT && window.YT.Player)) {
+        if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+          var s = document.createElement('script');
+          s.src = 'https://www.youtube.com/iframe_api';
+          document.head.appendChild(s);
+        }
+        if (++tries < 50) setTimeout(attach, 300);
+        return;
+      }
+      var ended = null;
+      var p = new window.YT.Player(frame, { events: {
+        onReady: function () { if (frame.isConnected) ytPlayer = p; },
+        onStateChange: function (e) { if (e.data === 0 && ended) { var go = ended; ended = null; go(); } else if (e.data === 1) ended = onEnd(frame); }
+      } });
+    })();
+  }
+  function advance() {
+    if (state.guest) return;
+    var next = state.lessons[state.lessons.indexOf(state.byOrd[state.current]) + 1];
+    if (!state.done[state.current]) toggleDone();
+    if (next) select(next.ord, false, true);
+  }
+
+  function select(ord, scroll, auto) {
     var l = state.byOrd[ord];
     if (!l) return;
     state.current = ord;
@@ -445,8 +498,12 @@
     var soon = videoSoon(l);
     $('pcVideo').hidden = hideVideo(l) && !soon;
     $('pcVideo').classList.toggle('pc-video--soon', soon);
-    $('pcVideo').innerHTML = soon ? '<p class="pc-video__soon"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i><span>הסרטון של השיעור יעלה בקרוב</span></p>'
-      : $('pcVideo').hidden ? '' : videoHtml(l);
+    // going on by itself keeps the same player, so sound and full screen carry over
+    var keep = !!(auto && ytPlayer && l.video_type === 'youtube' && l.video_id && !bunnyRef(l));
+    if (keep) { ytPlayer.loadVideoById(l.video_id); ytPlayer.getIframe().title = l.title; }
+    else $('pcVideo').innerHTML = soon ? '<p class="pc-video__soon"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i><span>הסרטון של השיעור יעלה בקרוב</span></p>'
+      : $('pcVideo').hidden ? '' : videoHtml(l, auto);
+    if (!keep) watchVideo();
     // a visitor's line under the bar already says which lesson this is
     $('pcCrumbs').innerHTML = (state.guest ? '' : '<span class="pc-pos">שיעור ' + (state.lessons.indexOf(l) + 1) + ' מתוך ' + state.lessons.length + '</span> ') + crumbs(l);
     $('pcLessonTitle').textContent = l.title;

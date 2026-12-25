@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
   <script>(function(){var t='light';try{if(localStorage.getItem('bwc-theme')==='dark')t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
   <link rel="stylesheet" href="css/brand.css?v=1">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#04161b">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EAF7FC">
 <title>עסק ללא מתחרים · פורטל הלמידה</title>
 <meta name="description" content="פורטל הלמידה של תוכנית ״עסק ללא מתחרים״ — 8 מודולים, 7 סמינרים, 120+ שיעורים ותרגול.">
 <meta property="og:type" content="website">
@@ -778,6 +778,17 @@
     .v1-side{width:min(320px,88vw);}
   }
 </style>
+<!-- PWA -->
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="הספרייה">
+<link rel="stylesheet" href="css/install-prompt.css">
+<script defer src="js/pwa-register.js"></script>
+<script defer src="js/install-prompt.js"></script>
 </head>
 <body>
 

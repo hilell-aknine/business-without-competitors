@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <script>(function(){var t='light';try{if(localStorage.getItem('bwc-theme')==='dark')t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
   <link rel="stylesheet" href="../css/brand.css?v=1">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#003B46">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#EAF7FC">
   <title>מדיניות פרטיות · עסק ללא מתחרים</title>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,6 +32,17 @@
     .pv a:focus-visible { outline: 3px solid rgb(var(--brand-rgb)); outline-offset: 2px; }
     .pv .pv-back { display: inline-block; margin-block-end: 1.2rem; min-block-size: 44px; line-height: 44px; }
   </style>
+<!-- PWA -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/pwa/apple-touch-icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="הספרייה">
+<link rel="stylesheet" href="../css/install-prompt.css">
+<script defer src="../js/pwa-register.js"></script>
+<script defer src="../js/install-prompt.js"></script>
 </head>
 <body>
   <header class="gnav" data-page="privacy"></header>
