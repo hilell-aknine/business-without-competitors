@@ -385,7 +385,7 @@
   function lessonBtn(l) {
     var active = l.ord === state.current;
     var done = !!state.done[l.ord];
-    var icon = done ? 'fa-circle-check' : isPractice(l) ? 'fa-dumbbell' : (l.video_type === 'youtube' || l.video_type === 'vimeo' ? 'fa-circle-play' : 'fa-file-lines');
+    var icon = done ? 'fa-circle-check' : isPractice(l) ? 'fa-dumbbell' : (bunnyRef(l) || l.video_type === 'youtube' || l.video_type === 'vimeo' ? 'fa-circle-play' : 'fa-file-lines');
     return '<button type="button" class="pc-les' + (active ? ' is-active' : '') + (done ? ' is-done' : '') + '" data-ord="' + l.ord + '"' +
       (active ? ' aria-current="true"' : '') + '>' +
       (state.skin ? skinMark(l, done) : '<i class="fa-solid ' + icon + '" aria-hidden="true"></i>') +
@@ -413,7 +413,7 @@
   // A lesson built without a video (a book chapter, a practice) needs no empty video box.
   function hideVideo(l) {
     var some = function (a) { return Array.isArray(a) && a.length > 0; };
-    return l.video_type === 'none' && !!(l.summary || some(l.key_points) || some(l.practice_questions) || isPractice(l));
+    return l.video_type === 'none' && !bunnyRef(l) && !!(l.summary || some(l.key_points) || some(l.practice_questions) || isPractice(l));
   }
 
   // A book chapter whose film is not made yet says so in one quiet line instead of an empty box.
