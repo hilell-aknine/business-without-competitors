@@ -151,6 +151,15 @@ body { background: rgb(var(--bg-rgb)); color: var(--text-primary); }
 .pc-saved { font-size: .88rem; color: var(--text-secondary); }
 .pc-saved.is-bad { color: rgb(var(--brand-rgb)); font-weight: 700; }
 
+/* ---------- notes: one free page per lesson ---------- */
+.pc-notes__label { display: block; }
+.pc-notes__hint { margin: 0; line-height: 1.7; color: var(--text-secondary); }
+.pc-write.pc-notes { min-block-size: 11rem; }
+.pc-notes__list { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .9rem; }
+.pc-notes__list li { border-inline-start: 3px solid rgb(var(--brand-rgb)); padding-inline-start: .8rem; min-inline-size: 0; }
+.pc-notes__list a { font-weight: 700; color: var(--text-primary); }
+.pc-notes__list p { margin: .25rem 0 0; line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
+
 /* ---------- quiz ---------- */
 .pc-q { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: .9rem; margin: 0 0 .9rem; display: grid; gap: .45rem; min-inline-size: 0; }
 .pc-q__t { font-weight: 700; line-height: 1.6; padding: 0 .3rem; margin: 0 0 .4rem; }

@@ -29,6 +29,7 @@
     { id: 'points', label: 'נקודות מפתח', icon: 'fa-list-check' },
     { id: 'quiz', label: 'תרגול', icon: 'fa-circle-question' },
     { id: 'workbook', label: 'חוברת עבודה', icon: 'fa-pen-to-square' },
+    { id: 'notes', label: 'ההערות שלי', icon: 'fa-note-sticky' },
     { id: 'coach', label: 'שאל את השיעור', icon: 'fa-robot' },
   ];
 
@@ -166,6 +167,7 @@
           .select('ord,stage_ord,module_ord,title,video_type,video_id,video_hash,content_status,summary,key_points,practice_questions,workbook')
           .eq('course_id', course.id).order('ord'),
         sb.from('private_course_progress').select('ord').eq('course_id', course.id),
+        sb.from('private_course_notes').select('ord,body,updated_at').eq('course_id', course.id).then(function (x) { return x; }, function () { return null; }),
         sb.from('private_course_last').select('course_id,ord,at').eq('course_id', course.id).then(function (x) { return x; }, function () { return null; }),
       ]).then(function (r) {
         if (state.loadedFor !== user.id) return;
@@ -179,7 +181,8 @@
           r[1].data.forEach(function (p) { state.done[p.ord] = true; });
           writeLocalDone();
         }
-        if (r[2] && !r[2].error && Array.isArray(r[2].data)) mergeLast(r[2].data);
+        if (r[3] && !r[3].error && Array.isArray(r[3].data)) mergeLast(r[3].data);
+        if (r[2] && !r[2].error && Array.isArray(r[2].data)) mergeNotes(r[2].data);
         start();
       });
     }).catch(function (e) {
@@ -540,7 +543,7 @@
     $('pcPanel').setAttribute('role', practice ? 'region' : 'tabpanel');
     if (practice) { $('pcPanel').setAttribute('aria-label', 'תרגול'); renderPractice(); return; }
     $('pcPanel').removeAttribute('aria-label');
-    var tabs = state.guest ? TABS.filter(function (t) { return t.id !== 'coach'; }) : TABS; // the teacher needs an account
+    var tabs = state.guest ? TABS.filter(function (t) { return t.id !== 'coach' && t.id !== 'notes'; }) : TABS; // the teacher and the notes need an account
     $('pcTabs').innerHTML = tabs.map(function (t) {
       var sel = t.id === state.tab;
       return '<button type="button" role="tab" class="pc-tab' + (sel ? ' is-active' : '') + '" data-tab="' + t.id + '" aria-selected="' + sel + '">' +
@@ -650,6 +653,8 @@
       pb.innerHTML = '<i class="fa-solid fa-print" aria-hidden="true"></i> להדפיס את חוברת העבודה של כל הספר';
       pb.addEventListener('click', printWorkbook);
       p.appendChild(pb);
+    } else if (state.tab === 'notes') {
+      renderNotes(p, l);
     } else if (state.tab === 'coach') {
       renderCoach(p, l);
     }
@@ -735,6 +740,88 @@
         } catch (_) { paint(false); note.textContent = 'לא הצלחנו לשמור במכשיר. כדאי להעתיק את הטקסט למקום אחר.'; note.classList.add('is-bad'); }
       });
     });
+  }
+
+  /* -------------------------------------------------------------- notes
+     One free page per lesson. Saved on this device at every key, and in the
+     account a moment later (migration 021), so the phone and the computer show
+     the same page. "dirty" = written here and not yet in the account. When both
+     sides were written meanwhile, both texts are kept, nothing is overwritten. */
+  var NOTE_MAX = 20000, noteTimer = null;
+  function notesKey() { return 'bwc_pc_notes_v1:' + state.user.id + ':' + state.course.id; }
+  function readNotes() { try { return JSON.parse(localStorage.getItem(notesKey()) || '{}') || {}; } catch (_) { return {}; } }
+  function writeNotes(all) { try { localStorage.setItem(notesKey(), JSON.stringify(all)); return true; } catch (_) { return false; } }
+  function mergeNotes(rows) {
+    var all = readNotes();
+    rows.forEach(function (r) {
+      var mine = all[r.ord];
+      if (!mine || !mine.dirty) { all[r.ord] = { body: r.body, at: r.updated_at }; return; }
+      joinNote(mine, r);
+    });
+    writeNotes(all);
+    Object.keys(all).forEach(function (o) { if (all[o].dirty) sendNote(Number(o)); });
+  }
+  // Written here and, since then, also on another device: keep both.
+  function joinNote(mine, r) {
+    var seen = mine.base && new Date(mine.base).getTime() === new Date(r.updated_at).getTime();
+    if (!seen && r.body && mine.body.indexOf(r.body) < 0) mine.body = (r.body + '\n\n' + mine.body).slice(0, NOTE_MAX);
+    mine.base = r.updated_at;
+  }
+  // Resolves to true when the account has exactly what this device has.
+  function sendNote(ord) {
+    var key = notesKey(), uid = state.user.id, cid = state.course.id, n = readNotes()[ord], at;
+    if (!n || !n.dirty) return Promise.resolve(true);
+    var table = function () { return window.bwcSupabase.from('private_course_notes'); };
+    return Promise.resolve(table().select('ord,body,updated_at').eq('course_id', cid).eq('ord', ord)).then(function (res) {
+      if (!res || res.error) return { error: true };
+      if (!state.user || notesKey() !== key) return { error: true };
+      var all = readNotes(), was = all[ord].body;
+      n = all[ord];
+      if (res.data && res.data[0]) joinNote(n, res.data[0]);
+      if (n.body !== was) { var ta = $('pcNote'); if (ta && state.current === ord) { ta.value = n.body; grow(ta); } }
+      writeNotes(all); n = { body: n.body }; at = new Date().toISOString();
+      return table().upsert({ user_id: uid, course_id: cid, ord: ord, body: n.body, updated_at: at }, { onConflict: 'user_id,course_id,ord' });
+    }).then(function (res) {
+        if (!res || res.error) return false;
+        if (!state.user || notesKey() !== key) return true;
+        var all = readNotes(), now = all[ord];
+        if (!now || now.body !== n.body) { if (now) { now.base = at; writeNotes(all); } return false; }
+        all[ord] = { body: n.body, at: at }; writeNotes(all);
+        return true;
+      }).catch(function () { return false; });
+  }
+  function renderNotes(p, l) {
+    var mine = readNotes()[l.ord] || { body: '' };
+    p.innerHTML = '<label class="pc-h3 pc-notes__label" for="pcNote">ההערות שלי לשיעור הזה</label>' +
+      '<p class="pc-notes__hint">מה פגש אותך כאן? איפה זה קורה אצלך? ומה לא התחבר? אפשר לכתוב חופשי, רק מי שכתב רואה את זה.</p>' +
+      '<textarea class="pc-write pc-notes" id="pcNote" rows="7" dir="auto" maxlength="' + NOTE_MAX + '" placeholder="לכתוב כאן">' + esc(mine.body) + '</textarea>' +
+      '<p class="pc-saved" id="pcNoteState" role="status"></p><div id="pcNoteAll"></div>';
+    var ta = $('pcNote'), st = $('pcNoteState');
+    var say = function (t, bad) { st.textContent = t; st.classList.toggle('is-bad', !!bad); };
+    var send = function () {
+      sendNote(l.ord).then(function (ok) {
+        if (!ta.isConnected) return;
+        if (ok) say('נשמר בחשבון.'); else say('נשמר במכשיר הזה. יישמר גם בחשבון כשיהיה חיבור.');
+      });
+    };
+    grow(ta);
+    say(mine.dirty ? 'נשמר במכשיר הזה. יישמר גם בחשבון כשיהיה חיבור.' : 'מה שכותבים נשמר לבד, ומופיע גם במכשירים האחרים שלך.');
+    ta.addEventListener('input', function () {
+      grow(ta);
+      var all = readNotes(), old = all[l.ord] || {};
+      all[l.ord] = { body: ta.value, dirty: true, base: old.dirty ? old.base : old.at };
+      if (!writeNotes(all)) { say('לא הצלחנו לשמור במכשיר. כדאי להעתיק את הטקסט למקום אחר.', true); return; }
+      say('שומר…');
+      clearTimeout(noteTimer); noteTimer = setTimeout(send, 900);
+    });
+    ta.addEventListener('blur', function () { if ((readNotes()[l.ord] || {}).dirty) { clearTimeout(noteTimer); send(); } });
+    var all = readNotes();
+    var rest = state.lessons.filter(function (x) { return x.ord !== l.ord && all[x.ord] && all[x.ord].body.trim(); });
+    if (rest.length) {
+      $('pcNoteAll').innerHTML = '<h3 class="pc-h3">מה כתבתי בשיעורים אחרים</h3><ul class="pc-notes__list">' + rest.map(function (x) {
+        return '<li><a href="#l=' + x.ord + '">' + esc(x.title) + '</a><p dir="auto">' + esc(all[x.ord].body.trim()) + '</p></li>';
+      }).join('') + '</ul>';
+    }
   }
 
   function renderQuiz(p, l) {
