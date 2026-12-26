@@ -184,7 +184,7 @@ const MODULES = [
                 title: 'שבוע 2',
                 days: [
                     { title: 'לכתוב את ארבעת הכאבים מהפער', seq: 'יום 1', videoId: '-LwwD6ZsVts', origVideoId: 'H8mFC1Adfak' },
-                    { title: 'לזהות את הרווח המשני שמחזיק אותך', seq: 'יום 2', videoId: 'kUBHkPr8Y3c' },
+                    { title: 'לזהות את הרווח המשני שמחזיק אותך', seq: 'יום 2', videoId: '5EdmUVifojY', origVideoId: 'kUBHkPr8Y3c' },
                     { title: 'להפוך תיוגים שליליים לחוזקות', seq: 'יום 3', videoId: 'U7PTP_X85UA' },
                     { title: 'להפוך תכונות רעות לכוחות על', seq: 'יום 4', videoId: 'wQzieVpgZVs' },
                     { title: 'לכתוב רשימת אבני הדרך והסולמות', seq: 'יום 5', videoId: 'XKljnYtP144' }
