@@ -90,6 +90,13 @@
       if (window.bwcAuthModal && typeof window.bwcAuthModal.open === 'function') window.bwcAuthModal.open();
     });
   }
+  // "coming soon": the card is readable, the lessons are closed in the database (migration 022)
+  function showSoon(title) {
+    document.title = 'בקרוב - עסק ללא מתחרים';
+    showState('<i class="fa-solid fa-lock" aria-hidden="true"></i><span id="pcSoon"></span>' +
+      '<a class="pc-btn" href="../index.html">חזרה לספרייה</a>');
+    $('pcSoon').textContent = (title ? '״' + title + '״ ' : 'הקורס ') + 'ייפתח בקרוב. השיעורים והסרטונים בהכנה.';
+  }
   function showNotFound() {
     document.title = 'לא נמצא - עסק ללא מתחרים';
     showState(
@@ -119,7 +126,13 @@
     window.bwcSupabase.rpc('guest_first_lesson', { p_course_id: wanted }).then(function (res) {
       if (state.loadedFor !== GUEST) return;
       var d = res && !res.error && res.data;
-      if (!d || !d.course || !d.lesson) { showLogin(); return; }
+      if (!d || !d.course || !d.lesson) {
+        return window.bwcSupabase.rpc('guest_open_shelf').then(function (r) {
+          if (state.loadedFor !== GUEST) return;
+          var row = r && !r.error && Array.isArray(r.data) && r.data.find(function (c) { return c.id === wanted; });
+          if (row && row.soon) showSoon(row.title); else showLogin();
+        });
+      }
       var l = d.lesson;
       state.course = d.course;
       state.course.structure = [{ ord: l.stage_ord, title: l.stage_title || 'שלב ' + l.stage_ord,
@@ -172,7 +185,7 @@
       ]).then(function (r) {
         if (state.loadedFor !== user.id) return;
         var lessons = r[0] && !r[0].error ? (r[0].data || []) : [];
-        if (!lessons.length) { showNotFound(); return; }
+        if (!lessons.length) { if (course.soon) showSoon(course.title); else showNotFound(); return; }
         state.lessons = lessons;
         state.byOrd = {};
         lessons.forEach(function (l) { state.byOrd[l.ord] = l; });

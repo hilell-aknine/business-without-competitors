@@ -28,6 +28,7 @@
   var loadedFor;                      // user id the data belongs to
   var rows = [];                      // private_courses
   var progress = {};                  // course id -> {done: {ord: true}, at}
+  var granted = {};                   // course id -> true, a personal grant
   var canSwitch = {};                 // course id -> true
   var admin = false;
   var courseAt = '';                  // last completed lesson of the built-in course
@@ -96,6 +97,8 @@
       id: row.id, title: row.title, author: row.author || '', kind: KINDS[row.kind] ? row.kind : 'course',
       topic: row.topic || OTHER, cover: row.cover, open: row.visibility === 'open',
       href: 'pages/private-course.html?c=' + encodeURIComponent(row.id),
+      // "coming soon" (migration 022): the lessons are closed in the database, except for a personal grant
+      soon: row.soon === true, locked: row.soon === true && !granted[row.id],
       lessons: lessonOrds(row).map(function (n) { return { key: n }; }), done: p.done,
       // a visitor's row has no structure, only the number of lessons and the line of the first one
       count: user ? 0 : row.lesson_count, guest: !user, hook: user ? '' : row.hook,
@@ -155,6 +158,7 @@
   /* -------------------------------------------------------------- render */
   function progressText(it) {
     var kind = KINDS[it.kind];
+    if (it.locked) return kind + ' · בקרוב';
     if (!it.total) return kind;
     if (it.status === 'done') return kind + ' · הושלם';
     if (it.status === 'mid') return kind + ' · ' + it.doneN + ' מתוך ' + it.total;
@@ -174,11 +178,20 @@
         '<span class="shelf-spine__title">' + esc(it.title) + '</span></span>' +
       '</div></div>' +
       // The click sits on a flat link: a face turned 90 degrees has almost no area to hit.
-      '<a class="shelf-hit" href="' + esc(it.href) + '"' + (it.outside ? ' target="_blank" rel="noopener"' : '') + '>' +
-        '<span class="lib-sr">' + esc(it.title + (it.author ? ', ' + it.author : '') + '. ' + progressText(it)) + '</span></a></li>';
+      '<a class="shelf-hit"' + (it.locked ? ' role="link" aria-disabled="true"' : ' href="' + esc(it.href) + '"') + (it.outside ? ' target="_blank" rel="noopener"' : '') + '>' +
+        '<span class="lib-sr">' + esc(it.title + (it.author ? ', ' + it.author : '') + '. ' + progressText(it)) + '</span></a>' + soonTag(it) + '</li>';
+  }
+
+  function soonTag(it) {
+    return it.soon ? '<span class="shelf-soon" aria-hidden="true"><i class="fa-solid fa-lock"></i> בקרוב</span>' : '';
   }
 
   function panel(it) {
+    if (it.locked) {
+      return '<span class="shelf-go shelf-go--soon"><i class="fa-solid fa-lock" aria-hidden="true"></i> בקרוב</span>' +
+        '<div class="shelf-info__text"><h2>' + esc(it.title) + '</h2><p class="lib-meta">' +
+        esc((it.author ? it.author + ' · ' : '') + 'השיעורים והסרטונים בהכנה') + '</p></div>';
+    }
     var pct = it.total ? it.doneN / it.total * 100 : 0;
     // every book keeps its own place: the button goes straight to the lesson to continue from
     var go = !it.outside && (it.last || it.doneN) ? nextLesson(it) : null, href = go ? resumeHref(it, go) : it.href;
@@ -187,7 +200,7 @@
         esc(t.cta || (it.login ? 'להתחבר כדי ללמוד' : it.outside ? 'לפתוח במיינדסט' : go || it.doneN ? 'להמשיך ללמוד' : 'לפתוח')) + '</a>' +
       '<div class="shelf-info__text"><h2' + (t.hook ? ' class="lib-sr"' : '') + '>' + esc(it.title) + '</h2>' +
       (t.hook ? '<p class="shelf-hook">' + esc(t.hook) + '</p>' :
-        '<p class="lib-meta">' + (it.open ? '' : '<i class="fa-solid fa-lock" aria-hidden="true"></i> פרטי · ') +
+        '<p class="lib-meta">' + (it.open ? '' : '<i class="fa-solid fa-lock" aria-hidden="true"></i> פרטי · ') + (it.soon ? 'נעול לאחרים, בקרוב · ' : '') +
           esc((it.author ? it.author + ' · ' : '') + progressText(it)) + '</p>') +
       (canSwitch[it.id] ? '<button type="button" class="lib-link" data-switch="' + esc(it.id) + '">' + (it.open ? 'להחזיר לפרטי' : 'לפתוח לכולם') + '</button>' : '') + '</div>';
   }
@@ -288,7 +301,7 @@
     put('shelfTrack', list.map(book).join(''));
     var i = same || !user ? activeIndex() : -1;   // a visitor keeps the book in hand when the open courses arrive
     if (i < 0) {      // the last one studied, else the first of ours, else the middle
-      var recent = list.filter(function (x) { return x.at && nextLesson(x); }).sort(function (a, b) { return b.at - a.at; })[0];
+      var recent = list.filter(function (x) { return x.at && !x.locked && nextLesson(x); }).sort(function (a, b) { return b.at - a.at; })[0];
       i = recent ? list.indexOf(recent) : list.findIndex(function (x) { return !x.outside && !x.login; });
       if (i < 0) i = Math.floor(list.length / 2);
     }
@@ -386,7 +399,7 @@
     if (loadedFor === id) return;
     loadedFor = id;
     user = u || null;
-    rows = []; progress = {}; canSwitch = {}; admin = false; courseAt = ''; teasers = {};
+    rows = []; progress = {}; granted = {}; canSwitch = {}; admin = false; courseAt = ''; teasers = {};
     note('');
     if (!user) { render(); loadOpen(); return; }
 
@@ -416,6 +429,7 @@
         if (time(p.completed_at) > time(c.at)) c.at = p.completed_at;
       });
       admin = r[3].data === true;
+      (r[2].data || []).forEach(function (a) { granted[a.course_id] = true; });
       // The switch needs an admin, a grant, and migration 018 in place.
       if (r[3].data === true) (r[2].data || []).forEach(function (a) {
         if (rows.some(function (c) { return c.id === a.course_id && c.visibility; })) canSwitch[a.course_id] = true;

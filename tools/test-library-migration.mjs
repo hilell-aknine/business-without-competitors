@@ -155,6 +155,26 @@ ok(await text('limitless', 'plain') === '55000', '019: an open course takes no p
 ok(await text('limitless', '') === 'ok', '019: empty text is fine');
 ok((await set(A, ADMIN, 'limitless', 'private')).rows?.[0].v === 'private', '019: closing always works');
 
+// ---- 022: "coming soon" keeps the card and closes the lessons
+const M22 = MIG('022_course_soon.sql');
+await db.exec(M22); await db.exec(M22);
+await set(A, ADMIN, 'limitless', 'open');
+const guest = async (sql) => (await as('anon', '', sql));
+const soon = (v) => db.query(`UPDATE public.private_courses SET soon = ${v} WHERE id = 'limitless'`);
+ok(await lessons(USER, 'limitless') === 2, '022: an open course that is not locked reads as before');
+ok((await guest(`SELECT public.guest_first_lesson('limitless') j`)).rows[0].j?.lesson?.ord === 1, '022: a visitor still gets its first lesson');
+await soon(true);
+ok((await courses(USER)).includes('limitless'), '022: a locked course keeps its card');
+ok(await lessons(USER, 'limitless') === 0, '022: its lessons are closed to a learner');
+ok(await lessons(GRANTED, 'limitless') === 2 && await lessons(ADMIN, 'limitless') === 2, '022: a personal grant still reads them');
+ok((await guest(`SELECT public.guest_first_lesson('limitless') j`)).rows[0].j === null, '022: a visitor gets no lesson');
+const shelfRow = (await guest(`SELECT * FROM public.guest_open_shelf() WHERE id = 'limitless'`)).rows?.[0];
+ok(shelfRow?.soon === true && shelfRow.hook === null, '022: the visitor shelf says it is locked and gives no lesson text');
+ok(!!(await guest('SELECT * FROM public.private_course_lessons')).error, '022: the lessons table stays closed to visitors');
+ok(!!(await as(A, ADMIN, `UPDATE public.private_courses SET soon = false`)).error, '022: nobody unlocks from the browser');
+await soon(false);
+ok(await lessons(USER, 'limitless') === 2, '022: unlocked, it reads again');
+
 await db.close();
 console.log(`passed: ${pass} · failed: ${fail}\nRESULT: ${fail ? 'FAIL' : 'PASS'}`);
 process.exit(fail ? 1 : 0);

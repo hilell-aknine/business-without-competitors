@@ -182,6 +182,10 @@ button, input, select { font: inherit; }
 .shelf-info { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; align-items: center; gap: .7rem; text-align: center; }
 .shelf-go { display: inline-flex; align-items: center; justify-content: center; min-block-size: 50px; padding: .4rem clamp(1rem, 4cqw, 2rem); border-radius: 999px; background: #D4744F; color: #fff; font-size: clamp(1.02rem, 4.6cqw, 1.2rem); font-weight: 700; line-height: 1.3; text-align: center; text-wrap: balance; text-decoration: none; box-shadow: 0 10px 22px rgba(120, 56, 30, .35); transition: transform .18s ease; }
 .shelf-go:hover { transform: translateY(-2px); }
+/* "coming soon": the book stays on the shelf, closed */
+.shelf-go--soon, .shelf-go--soon:hover { gap: .5rem; background: #5b5048; box-shadow: none; transform: none; cursor: default; }
+.shelf-soon { position: absolute; z-index: 3; inset-block-end: calc(var(--h) - 6px); left: 50%; transform: translateX(-50%); display: none; align-items: center; gap: .35rem; padding: .2rem .6rem; border-radius: 999px; background: #2b2521; color: #fff; font-size: .8rem; font-weight: 700; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.is-active .shelf-soon { display: inline-flex; }
 .shelf-info__text { max-inline-size: 100%; }
 .shelf-info h2 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; }
 .shelf-hook { margin: 0; max-inline-size: 34ch; font-size: clamp(.92rem, 4cqw, 1.05rem); font-weight: 500; line-height: 1.45; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
