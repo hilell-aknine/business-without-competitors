@@ -173,7 +173,7 @@ const MODULES = [
             {
                 title: 'שבוע 1',
                 days: [
-                    { title: 'לזהות את המתנות שיש לך לתת', seq: 'יום 1', videoId: 'f9z6yCgl8cs' },
+                    { title: 'לזהות את המתנות שיש לך לתת', seq: 'יום 1', videoId: 've6AnNqzeAk', origVideoId: 'f9z6yCgl8cs' },
                     { title: 'לצייר את הלקוח האידיאלי שלך', seq: 'יום 2', videoId: 'Ng-CoLYLWXI' },
                     { title: 'לתת לעצמך תיוגים שליליים', seq: 'יום 3', videoId: 'KPChQLVaTNo' },
                     { title: 'לצייר מטרת תהליך שמושכת קהל', seq: 'יום 4', videoId: 'kzzE-fisVIE' },
