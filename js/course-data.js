@@ -153,7 +153,7 @@ const MODULES = [
             {
                 title: 'שבוע 3',
                 days: [
-                    { title: 'להדליק חזון בכל חלקי הארגון', seq: 'יום 1', videoId: 'GEX3-Ejfsvs' },
+                    { title: 'להדליק חזון בכל חלקי הארגון', seq: 'יום 1', videoId: '3a4h_Z9NMus', origVideoId: 'GEX3-Ejfsvs' },
                     { title: 'לעדכן את החזון הגדול שלך', seq: 'יום 2', videoId: '96YU_T6bMMI' },
                     { title: 'לבחון את הבחירות שלך ברגעי חוסר מוטיבציה', seq: 'יום 3', videoId: 'kjOaIHwRBDc' },
                     { title: 'לבנות נוסחת שפע משודרגת לעסק', seq: 'יום 4', videoId: 'wHjf3PztETs' },
