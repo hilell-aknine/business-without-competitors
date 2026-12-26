@@ -175,7 +175,7 @@ const MODULES = [
                 days: [
                     { title: 'לזהות את המתנות שיש לך לתת', seq: 'יום 1', videoId: 've6AnNqzeAk', origVideoId: 'f9z6yCgl8cs' },
                     { title: 'לצייר את הלקוח האידיאלי שלך', seq: 'יום 2', videoId: 'dl3SlsDjt4Y', origVideoId: 'Ng-CoLYLWXI' },
-                    { title: 'לתת לעצמך תיוגים שליליים', seq: 'יום 3', videoId: 'KPChQLVaTNo' },
+                    { title: 'לתת לעצמך תיוגים שליליים', seq: 'יום 3', videoId: 'rnbT3bcFM8A', origVideoId: 'KPChQLVaTNo' },
                     { title: 'לצייר מטרת תהליך שמושכת קהל', seq: 'יום 4', videoId: 'kzzE-fisVIE' },
                     { title: 'לשלב חוזקות ותשוקות לשיטה ייחודית', seq: 'יום 5', videoId: 'HCYTCwQud4M' }
                 ]
@@ -442,7 +442,7 @@ const TRACKS = [
             { key: 'm1-0-2', mi: 1, wi: 0, di: 2, videoId: 'QwDQMNpkFZo', origVideoId: 'GIUW676Zl4M', title: 'עדכון הגרסה הראשון במקום אנטי־וירוס', context: 'מודול 2 · שבוע 1' },
             { key: 'm1-1-2', mi: 1, wi: 1, di: 2, videoId: 'qwIDLz5PQl0', origVideoId: 'ZhUjAWj99fk', title: 'הקולות שעולים מול החזון הגדול', context: 'מודול 2 · שבוע 2' },
             { key: 'm1-2-2', mi: 1, wi: 2, di: 2, videoId: 'PwbHLyyqzVg', origVideoId: 'kjOaIHwRBDc', title: 'פרוטוקול הזהב — לגייס את החלק שמתנגד', context: 'מודול 2 · שבוע 3' },
-            { key: 'm2-0-2', mi: 2, wi: 0, di: 2, videoId: 'KPChQLVaTNo', title: 'לעשות משהו אחר עם הווירוסים', context: 'מודול 3 · שבוע 1' },
+            { key: 'm2-0-2', mi: 2, wi: 0, di: 2, videoId: 'rnbT3bcFM8A', origVideoId: 'KPChQLVaTNo', title: 'לעשות משהו אחר עם הווירוסים', context: 'מודול 3 · שבוע 1' },
             { key: 'm2-1-2', mi: 2, wi: 1, di: 2, videoId: 'U7PTP_X85UA', title: 'התיוגים השליליים שאנחנו מדביקים לעצמנו', context: 'מודול 3 · שבוע 2' },
             { key: 'm2-2-2', mi: 2, wi: 2, di: 2, videoId: 'nnRYt-ISNQE', title: 'המכתב ללקוח והמשימה של השבוע', context: 'מודול 3 · שבוע 3' },
             { key: 'm3-0-2', mi: 3, wi: 0, di: 2, videoId: 'OpiNVVxPpfU', title: 'עדכוני גרסה בדרך למוצר משנה חיים', context: 'מודול 4 · שבוע 1' },
