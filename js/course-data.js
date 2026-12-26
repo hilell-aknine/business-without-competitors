@@ -176,7 +176,7 @@ const MODULES = [
                     { title: 'לזהות את המתנות שיש לך לתת', seq: 'יום 1', videoId: 've6AnNqzeAk', origVideoId: 'f9z6yCgl8cs' },
                     { title: 'לצייר את הלקוח האידיאלי שלך', seq: 'יום 2', videoId: 'dl3SlsDjt4Y', origVideoId: 'Ng-CoLYLWXI' },
                     { title: 'לתת לעצמך תיוגים שליליים', seq: 'יום 3', videoId: 'rnbT3bcFM8A', origVideoId: 'KPChQLVaTNo' },
-                    { title: 'לצייר מטרת תהליך שמושכת קהל', seq: 'יום 4', videoId: 'kzzE-fisVIE' },
+                    { title: 'לצייר מטרת תהליך שמושכת קהל', seq: 'יום 4', videoId: '09zp2fUuYYo', origVideoId: 'kzzE-fisVIE' },
                     { title: 'לשלב חוזקות ותשוקות לשיטה ייחודית', seq: 'יום 5', videoId: 'HCYTCwQud4M' }
                 ]
             },
