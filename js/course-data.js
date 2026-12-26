@@ -185,7 +185,7 @@ const MODULES = [
                 days: [
                     { title: 'לכתוב את ארבעת הכאבים מהפער', seq: 'יום 1', videoId: '-LwwD6ZsVts', origVideoId: 'H8mFC1Adfak' },
                     { title: 'לזהות את הרווח המשני שמחזיק אותך', seq: 'יום 2', videoId: '5EdmUVifojY', origVideoId: 'kUBHkPr8Y3c' },
-                    { title: 'להפוך תיוגים שליליים לחוזקות', seq: 'יום 3', videoId: 'U7PTP_X85UA' },
+                    { title: 'להפוך תיוגים שליליים לחוזקות', seq: 'יום 3', videoId: 'CVCRrauP-TE', origVideoId: 'U7PTP_X85UA' },
                     { title: 'להפוך תכונות רעות לכוחות על', seq: 'יום 4', videoId: 'wQzieVpgZVs' },
                     { title: 'לכתוב רשימת אבני הדרך והסולמות', seq: 'יום 5', videoId: 'XKljnYtP144' }
                 ]
@@ -443,7 +443,7 @@ const TRACKS = [
             { key: 'm1-1-2', mi: 1, wi: 1, di: 2, videoId: 'qwIDLz5PQl0', origVideoId: 'ZhUjAWj99fk', title: 'הקולות שעולים מול החזון הגדול', context: 'מודול 2 · שבוע 2' },
             { key: 'm1-2-2', mi: 1, wi: 2, di: 2, videoId: 'PwbHLyyqzVg', origVideoId: 'kjOaIHwRBDc', title: 'פרוטוקול הזהב — לגייס את החלק שמתנגד', context: 'מודול 2 · שבוע 3' },
             { key: 'm2-0-2', mi: 2, wi: 0, di: 2, videoId: 'rnbT3bcFM8A', origVideoId: 'KPChQLVaTNo', title: 'לעשות משהו אחר עם הווירוסים', context: 'מודול 3 · שבוע 1' },
-            { key: 'm2-1-2', mi: 2, wi: 1, di: 2, videoId: 'U7PTP_X85UA', title: 'התיוגים השליליים שאנחנו מדביקים לעצמנו', context: 'מודול 3 · שבוע 2' },
+            { key: 'm2-1-2', mi: 2, wi: 1, di: 2, videoId: 'CVCRrauP-TE', origVideoId: 'U7PTP_X85UA', title: 'התיוגים השליליים שאנחנו מדביקים לעצמנו', context: 'מודול 3 · שבוע 2' },
             { key: 'm2-2-2', mi: 2, wi: 2, di: 2, videoId: 'nnRYt-ISNQE', title: 'המכתב ללקוח והמשימה של השבוע', context: 'מודול 3 · שבוע 3' },
             { key: 'm3-0-2', mi: 3, wi: 0, di: 2, videoId: 'OpiNVVxPpfU', title: 'עדכוני גרסה בדרך למוצר משנה חיים', context: 'מודול 4 · שבוע 1' },
             { key: 'm3-1-2', mi: 3, wi: 1, di: 2, videoId: 'vuarz_Ych-M', variantIndex: 1, title: 'מוצר משנה חיים — הגרסה של תמר', context: 'מודול 4 · שבוע 2', note: 'לשיעור הזה שתי גרסאות בקורס. המסלול פותח את הגרסה של תמר.' },
