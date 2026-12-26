@@ -156,7 +156,7 @@ const MODULES = [
                     { title: 'להדליק חזון בכל חלקי הארגון', seq: 'יום 1', videoId: '3a4h_Z9NMus', origVideoId: 'GEX3-Ejfsvs' },
                     { title: 'לעדכן את החזון הגדול שלך', seq: 'יום 2', videoId: '96YU_T6bMMI' },
                     { title: 'לבחון את הבחירות שלך ברגעי חוסר מוטיבציה', seq: 'יום 3', videoId: 'PwbHLyyqzVg', origVideoId: 'kjOaIHwRBDc' },
-                    { title: 'לבנות נוסחת שפע משודרגת לעסק', seq: 'יום 4', videoId: 'wHjf3PztETs' },
+                    { title: 'לבנות נוסחת שפע משודרגת לעסק', seq: 'יום 4', videoId: 'fI_p2rO-xDo', origVideoId: 'wHjf3PztETs' },
                     { title: 'להציב זמני שפע ביומן', seq: 'יום 5', videoId: 'UCGLqxAcXlc' }
                 ]
             }
