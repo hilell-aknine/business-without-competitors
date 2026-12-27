@@ -213,7 +213,7 @@ const MODULES = [
             {
                 title: 'שבוע 1',
                 days: [
-                    { title: 'לבנות מוצר שמשנה חיים', seq: 'יום 1', videoId: 'zvGGZxBf6BE' },
+                    { title: 'לבנות מוצר שמשנה חיים', seq: 'יום 1', videoId: 'ETn7F5k0NV8', origVideoId: 'zvGGZxBf6BE' },
                     { title: 'לזהות את האמונות שהמוצר צריך לשנות', seq: 'יום 2', videoId: 'JAnDd7SXpWE' },
                     { title: 'לזהות את הבור המוטיבציוני שלך', seq: 'יום 3', videoId: 'OpiNVVxPpfU' },
                     { title: 'לצור חווייה משנת זהות במוצר', seq: 'יום 4', videoId: '4cP64cEdDA0' },
