@@ -215,7 +215,7 @@ const MODULES = [
                 days: [
                     { title: 'לבנות מוצר שמשנה חיים', seq: 'יום 1', videoId: 'ETn7F5k0NV8', origVideoId: 'zvGGZxBf6BE' },
                     { title: 'לזהות את האמונות שהמוצר צריך לשנות', seq: 'יום 2', videoId: 'goopjU8_iII', origVideoId: 'JAnDd7SXpWE' },
-                    { title: 'לזהות את הבור המוטיבציוני שלך', seq: 'יום 3', videoId: 'OpiNVVxPpfU' },
+                    { title: 'לזהות את הבור המוטיבציוני שלך', seq: 'יום 3', videoId: 'Ir_aGNCMLdg', origVideoId: 'OpiNVVxPpfU' },
                     { title: 'לצור חווייה משנת זהות במוצר', seq: 'יום 4', videoId: '4cP64cEdDA0' },
                     { title: 'לזהות את הנטייה שגומרת את העסק', seq: 'יום 5', videoId: 'FR2il4NCMHE' }
                 ]
@@ -445,7 +445,7 @@ const TRACKS = [
             { key: 'm2-0-2', mi: 2, wi: 0, di: 2, videoId: 'rnbT3bcFM8A', origVideoId: 'KPChQLVaTNo', title: 'לעשות משהו אחר עם הווירוסים', context: 'מודול 3 · שבוע 1' },
             { key: 'm2-1-2', mi: 2, wi: 1, di: 2, videoId: 'CVCRrauP-TE', origVideoId: 'U7PTP_X85UA', title: 'התיוגים השליליים שאנחנו מדביקים לעצמנו', context: 'מודול 3 · שבוע 2' },
             { key: 'm2-2-2', mi: 2, wi: 2, di: 2, videoId: 'DsAsS8DErX0', origVideoId: 'nnRYt-ISNQE', title: 'המכתב ללקוח והמשימה של השבוע', context: 'מודול 3 · שבוע 3' },
-            { key: 'm3-0-2', mi: 3, wi: 0, di: 2, videoId: 'OpiNVVxPpfU', title: 'עדכוני גרסה בדרך למוצר משנה חיים', context: 'מודול 4 · שבוע 1' },
+            { key: 'm3-0-2', mi: 3, wi: 0, di: 2, videoId: 'Ir_aGNCMLdg', origVideoId: 'OpiNVVxPpfU', title: 'עדכוני גרסה בדרך למוצר משנה חיים', context: 'מודול 4 · שבוע 1' },
             { key: 'm3-1-2', mi: 3, wi: 1, di: 2, videoId: 'vuarz_Ych-M', variantIndex: 1, title: 'מוצר משנה חיים — הגרסה של תמר', context: 'מודול 4 · שבוע 2', note: 'לשיעור הזה שתי גרסאות בקורס. המסלול פותח את הגרסה של תמר.' },
             { key: 'm4-0-2', mi: 4, wi: 0, di: 2, videoId: '_XpNiXeOg3Y', origVideoId: 'DO_YqMtyvWY', title: 'שיח מנהיגות בפתח הפיצוח האטומי', context: 'מודול 5 · שבוע 1' },
             { key: 'm4-2-2', mi: 4, wi: 2, di: 2, videoId: 'mGDhy22jnX4', origVideoId: 'S5K4bFR4-LI', title: 'קולות הזהב — אמפתיה עם החלק שמתנגד', context: 'מודול 5 · שבוע 3' },
