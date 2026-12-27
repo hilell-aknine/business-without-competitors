@@ -197,7 +197,7 @@ const MODULES = [
                     { title: 'לכתוב את הכאבים והחסמים של הלקוח', seq: 'יום 2', videoId: 'qWBPIfk6Z3Q', origVideoId: 'cy3YVIpqk14' },
                     { title: 'לזהות את הקולות הפנימיים שמפריעים לך', seq: 'יום 3', videoId: 'DsAsS8DErX0', origVideoId: 'nnRYt-ISNQE' },
                     { title: 'לזהות את הרווח המשני של הלקוח', seq: 'יום 4', videoId: 'H-E88iARdtY', origVideoId: 'T1pvpNWdMPg' },
-                    { title: 'יום 5 - משימת הטמעה', videoId: 'uVJmjA6Uirk' }
+                    { title: 'יום 5 - משימת הטמעה', videoId: 'BkHuywAIToQ', origVideoId: 'uVJmjA6Uirk' }
                 ]
             }
         ]
