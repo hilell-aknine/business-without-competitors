@@ -195,7 +195,7 @@ const MODULES = [
                 days: [
                     { title: 'לכתוב מדיטציה לאהוב את הלקוח', seq: 'יום 1', videoId: '7JESTOdTs14', variants: [ { label: 'גברים', videoId: '7JESTOdTs14' }, { label: 'נשים', videoId: 'lt_vbGVVaq4' } ] },
                     { title: 'לכתוב את הכאבים והחסמים של הלקוח', seq: 'יום 2', videoId: 'qWBPIfk6Z3Q', origVideoId: 'cy3YVIpqk14' },
-                    { title: 'לזהות את הקולות הפנימיים שמפריעים לך', seq: 'יום 3', videoId: 'nnRYt-ISNQE' },
+                    { title: 'לזהות את הקולות הפנימיים שמפריעים לך', seq: 'יום 3', videoId: 'DsAsS8DErX0', origVideoId: 'nnRYt-ISNQE' },
                     { title: 'לזהות את הרווח המשני של הלקוח', seq: 'יום 4', videoId: 'T1pvpNWdMPg' },
                     { title: 'יום 5 - משימת הטמעה', videoId: 'uVJmjA6Uirk' }
                 ]
@@ -444,7 +444,7 @@ const TRACKS = [
             { key: 'm1-2-2', mi: 1, wi: 2, di: 2, videoId: 'PwbHLyyqzVg', origVideoId: 'kjOaIHwRBDc', title: 'פרוטוקול הזהב — לגייס את החלק שמתנגד', context: 'מודול 2 · שבוע 3' },
             { key: 'm2-0-2', mi: 2, wi: 0, di: 2, videoId: 'rnbT3bcFM8A', origVideoId: 'KPChQLVaTNo', title: 'לעשות משהו אחר עם הווירוסים', context: 'מודול 3 · שבוע 1' },
             { key: 'm2-1-2', mi: 2, wi: 1, di: 2, videoId: 'CVCRrauP-TE', origVideoId: 'U7PTP_X85UA', title: 'התיוגים השליליים שאנחנו מדביקים לעצמנו', context: 'מודול 3 · שבוע 2' },
-            { key: 'm2-2-2', mi: 2, wi: 2, di: 2, videoId: 'nnRYt-ISNQE', title: 'המכתב ללקוח והמשימה של השבוע', context: 'מודול 3 · שבוע 3' },
+            { key: 'm2-2-2', mi: 2, wi: 2, di: 2, videoId: 'DsAsS8DErX0', origVideoId: 'nnRYt-ISNQE', title: 'המכתב ללקוח והמשימה של השבוע', context: 'מודול 3 · שבוע 3' },
             { key: 'm3-0-2', mi: 3, wi: 0, di: 2, videoId: 'OpiNVVxPpfU', title: 'עדכוני גרסה בדרך למוצר משנה חיים', context: 'מודול 4 · שבוע 1' },
             { key: 'm3-1-2', mi: 3, wi: 1, di: 2, videoId: 'vuarz_Ych-M', variantIndex: 1, title: 'מוצר משנה חיים — הגרסה של תמר', context: 'מודול 4 · שבוע 2', note: 'לשיעור הזה שתי גרסאות בקורס. המסלול פותח את הגרסה של תמר.' },
             { key: 'm4-0-2', mi: 4, wi: 0, di: 2, videoId: '_XpNiXeOg3Y', origVideoId: 'DO_YqMtyvWY', title: 'שיח מנהיגות בפתח הפיצוח האטומי', context: 'מודול 5 · שבוע 1' },
