@@ -436,6 +436,19 @@
   .v1-side__legend .dot--default{background:rgba(var(--fg-rgb), .18);border:1.5px solid rgba(var(--fg-rgb),.32);}
   .v1-side__legend .dot--done{background:#10B981;}
   .v1-side__legend .dot--active{background:var(--lg-gold);box-shadow:0 0 4px rgba(var(--brand-rgb),.7);}
+  .v1-les__lock{position:absolute!important;inset:0;background:rgba(0,0,0,.55);color:#fff!important;display:flex;align-items:center;justify-content:center;font-size:.85rem!important;}
+  body.is-guest .v1-side__resource{display:none;}
+  .v1-join{display:none;margin-block-start:1.4rem;padding:1.3rem 1.2rem;border-radius:18px;background:#fdf0d9;border:1px solid #e7c78f;color:#3a2a14;text-align:start;}
+  body.is-guest .v1-tabs:not([hidden]) ~ .v1-join,.v1-join--dialog[open]{display:block;}
+  .v1-join--dialog{margin:auto;max-inline-size:min(27rem,calc(100vw - 2rem));}
+  .v1-join--dialog::backdrop{background:rgba(0,0,0,.6);}
+  .v1-join h3{margin:0 0 .4rem;font-weight:800;font-size:1.25rem;line-height:1.35;color:#3a2a14;}
+  .v1-join p{margin:0 0 1rem;font-size:1rem;line-height:1.7;color:#4b3a22;}
+  .v1-join__row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;}
+  .v1-join__row button{min-block-size:48px;font:inherit;cursor:pointer;border:0;}
+  .v1-join__go{padding:.6rem 1.6rem;border-radius:999px;background:#8a4b0f;color:#fff;font-weight:700;}
+  .v1-join__in{padding:.4rem .2rem;background:none;color:#5a3d12;text-decoration:underline;}
+  .v1-join__row button:focus-visible{outline:3px solid #1c5fa8;outline-offset:2px;}
   .v1-side__resource{display:flex;align-items:center;gap:.6rem;padding:.5rem .55rem;font-size:.74rem;color:rgba(var(--brand-hi-rgb),.85);text-decoration:none;border-radius:10px;}
   .v1-side__resource:hover{background:rgba(var(--brand-hi-rgb),.06);color:var(--lg-gold);}
   .v1-side__resource i{font-size:.78rem;}
@@ -966,6 +979,16 @@
       </div>
     </div>
 
+    <!-- Shown under the first lesson to a visitor who is not signed in. -->
+    <aside class="v1-join" id="guestJoin" aria-labelledby="guestJoinTitle">
+      <h3 id="guestJoinTitle">זה השיעור הראשון. ממשיכים?</h3>
+      <p>בקורס מחכים עוד <span id="guestJoinMore"></span> שיעורים. ההרשמה בחינם, ואחריה הכול פתוח.</p>
+      <div class="v1-join__row">
+        <button type="button" class="v1-join__go" onclick="guestJoin('signup')">להרשמה בחינם</button>
+        <button type="button" class="v1-join__in" onclick="guestJoin('login')">יש לי כבר חשבון</button>
+      </div>
+    </aside>
+
     <!-- FIX-ENGINE F-008/F-009/F-010 (2026-07-22): הוסרו שלוש קוביות הסטטיסטיקה; המידע עבר לרצועת הברוכים-הבאים (F-011) לבקשת הלל. -->
 
     <!-- ANNOUNCE — hidden by default; unhide via JS when announcements array has content. -->
@@ -1024,6 +1047,17 @@
 
 <!-- FIX-ENGINE F-017 (2026-07-22): לשונית החזרת הסרגל כשהוא ממוזער (דסקטופ). -->
 <button class="v1-side-expand" id="sidebarExpand" type="button" aria-label="פתח את הסרגל" title="פתח את הסרגל"><i class="fa-solid fa-angles-right" aria-hidden="true"></i></button>
+
+<!-- A visitor who is not signed in asked for a locked lesson. -->
+<dialog class="v1-join v1-join--dialog" id="guestDialog" aria-labelledby="guestDialogTitle">
+  <h3 id="guestDialogTitle">השיעור הזה נפתח אחרי הרשמה</h3>
+  <p>השיעור הראשון פתוח לכולם. אחרי הרשמה בחינם נפתחים גם שאר <span id="guestDialogMore"></span> השיעורים.</p>
+  <div class="v1-join__row">
+    <button type="button" class="v1-join__go" onclick="guestJoin('signup')">להרשמה בחינם</button>
+    <button type="button" class="v1-join__in" onclick="guestJoin('login')">יש לי כבר חשבון</button>
+    <button type="button" class="v1-join__in" onclick="this.closest('dialog').close()">לא עכשיו</button>
+  </div>
+</dialog>
 
 <!-- Toast region for status announcements -->
 <div class="v1-toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
@@ -1092,6 +1126,58 @@ function currentLessonKey(){
   if (currentType === 'module')  return `m${currentMi}-${currentWi}-${currentDi}`;
   return null;
 }
+/* ---------------------------------------------------------------------------
+   A visitor who is not signed in gets the first lesson; the rest opens after
+   the free sign-up (Hillel, 2026-12-27), like every other course in the library.
+   This is a gate on the page, not a secret: the video ids are still in
+   js/course-data.js. A stored session counts as a member until auth.js answers,
+   so a learner never sees the locks flash.
+   --------------------------------------------------------------------------- */
+let isGuest = (() => {
+  try { return !localStorage.getItem('bwc_auth_v1') && !/access_token=|[?&]code=/.test(location.href); }
+  catch (_) { return false; }
+})();
+let guestWanted = null;           // the locked lesson they asked for, opened after sign-in
+function guestLocked(key){ return isGuest && flatLessons.length > 0 && key !== lessonKey(flatLessons[0]); }
+/** True when the lesson is locked for this visitor; the invitation is on screen then. */
+function guestBlocked(key){
+  if (!guestLocked(key)) return false;
+  guestWanted = key;
+  showGuestJoin();
+  return true;
+}
+function showGuestJoin(){
+  const d = document.getElementById('guestDialog');
+  if (d && !d.open) d.showModal();
+}
+function guestJoin(mode){
+  const d = document.getElementById('guestDialog');
+  if (d && d.open) d.close();
+  if (window.bwcAuthModal) window.bwcAuthModal.open(mode);
+}
+function setGuest(on){
+  const changed = on !== isGuest;
+  isGuest = on;
+  document.body.classList.toggle('is-guest', on);
+  if (!changed) return;
+  if (on && ((currentType && guestLocked(currentLessonKey())) || currentLimud >= 0)) {
+    closeLimud();
+    clearLesson();
+  }
+  if (!on) {
+    const d = document.getElementById('guestDialog');
+    if (d && d.open) d.close();
+  }
+  renderSidebar(document.getElementById('lessonSearch').value);
+  renderHero();
+  const wanted = guestWanted;
+  guestWanted = null;
+  if (!on && wanted) {
+    const item = flatLessons.find(l => lessonKey(l) === wanted);
+    if (item) playByItem(item);
+  }
+}
+const LOCK_MARK = '<i class="fa-solid fa-lock v1-les__lock"></i>';
 function flatIndexOfCurrent(){
   return flatLessons.findIndex(l =>
     (l.type === currentType) &&
@@ -1205,10 +1291,10 @@ function renderSidebar(filter=''){
           const done = completedLessons.includes(key);
           const active = currentType === 'module' && currentMi === mi && currentWi === wi && currentDi === di;
           const thumb = `<img src="${window.bwcVideoGuard ? bwcVideoGuard.poster(day.videoId) : `https://img.youtube.com/vi/${day.videoId}/mqdefault.jpg`}" loading="lazy" alt="" onerror="window.bwcThumbFail&&bwcThumbFail(this)" onload="window.bwcThumbCheck&&bwcThumbCheck(this)">`;
-          const overlay = done
+          const overlay = guestLocked(key) ? LOCK_MARK : done
             ? `<i class="fa-solid fa-check v1-les__check"></i>`
             : (active ? `<i class="fa-solid fa-play v1-les__play"></i>` : '');
-          const lessonAria = `${day.title} (${week.title})${active?' — נצפה כעת':done?' — הושלם':' — לא נצפה'}`;
+          const lessonAria = `${day.title} (${week.title})${guestLocked(key)?' — נפתח אחרי הרשמה':active?' — נצפה כעת':done?' — הושלם':' — לא נצפה'}`;
           return `<button type="button" class="v1-les ${done?'done':''} ${active?'active':''}" onclick="selectLesson(${mi},${wi},${di},true)" aria-label="${lessonAria}"${active?' aria-current="true"':''}>
             <span class="v1-les__thumb" aria-hidden="true">${thumb}${overlay}</span>
             <span class="v1-les__txt">
@@ -1278,10 +1364,10 @@ function renderSidebar(filter=''){
         const done = completedLessons.includes(lesson.key);
         const active = currentType === 'module' && currentMi === lesson.mi && currentWi === lesson.wi && currentDi === lesson.di;
         const thumb = `<img src="${window.bwcVideoGuard ? bwcVideoGuard.poster(lesson.videoId) : `https://img.youtube.com/vi/${lesson.videoId}/mqdefault.jpg`}" loading="lazy" alt="" onerror="window.bwcThumbFail&&bwcThumbFail(this)" onload="window.bwcThumbCheck&&bwcThumbCheck(this)">`;
-        const overlay = done
+        const overlay = guestLocked(lesson.key) ? LOCK_MARK : done
           ? `<i class="fa-solid fa-check v1-les__check"></i>`
           : (active ? `<i class="fa-solid fa-play v1-les__play"></i>` : '');
-        const lessonAria = `${lesson.title} (${lesson.context})${active?' — נצפה כעת':done?' — הושלם':' — לא נצפה'}`;
+        const lessonAria = `${lesson.title} (${lesson.context})${guestLocked(lesson.key)?' — נפתח אחרי הרשמה':active?' — נצפה כעת':done?' — הושלם':' — לא נצפה'}`;
         return `<button type="button" class="v1-les ${done?'done':''} ${active?'active':''}" onclick="selectTrackLesson(${ti},${li},true)" aria-label="${lessonAria}"${active?' aria-current="true"':''}>
           <span class="v1-les__thumb" aria-hidden="true">${thumb}${overlay}</span>
           <span class="v1-les__txt">
@@ -1326,10 +1412,10 @@ function renderSidebar(filter=''){
         const thumb = part.videoId
           ? `<img src="${window.bwcVideoGuard ? bwcVideoGuard.poster(part.videoId) : `https://img.youtube.com/vi/${part.videoId}/mqdefault.jpg`}" loading="lazy" alt="" onerror="window.bwcThumbFail&&bwcThumbFail(this)" onload="window.bwcThumbCheck&&bwcThumbCheck(this)">`
           : `<i class="fa-solid fa-circle-play"></i>`;
-        const overlay = done
+        const overlay = guestLocked(key) ? LOCK_MARK : done
           ? `<i class="fa-solid fa-check v1-les__check"></i>`
           : (active ? `<i class="fa-solid fa-play v1-les__play"></i>` : '');
-        const lessonAria = `${part.title}${active?' — נצפה כעת':done?' — הושלם':' — לא נצפה'}`;
+        const lessonAria = `${part.title}${guestLocked(key)?' — נפתח אחרי הרשמה':active?' — נצפה כעת':done?' — הושלם':' — לא נצפה'}`;
         return `<button type="button" class="v1-les ${done?'done':''} ${active?'active':''}" onclick="selectSeminar(${si},${pi},true)" aria-label="${lessonAria}"${active?' aria-current="true"':''}>
           <span class="v1-les__thumb" aria-hidden="true">${thumb}${overlay}</span>
           <span class="v1-les__txt">
@@ -1396,6 +1482,7 @@ function clearLesson(){
 // ===== 10X practice (modules 1-3) =====
 function selectLimud(mi){
   if (!hasLimud(mi)) return false;
+  if (isGuest) { showGuestJoin(); return false; }
   clearLesson();
   currentLimud = mi;
   document.getElementById('hero').style.display = 'none';
@@ -1482,11 +1569,11 @@ function renderHero(){
   // remember where I was".
   const resumeUsable = !!resumeRec &&
     ((resumeRec.seconds || 0) >= 30 || !completedLessons.includes(resumeRec.key));
-  const resumeItem = resumeUsable
+  const resumeItem = resumeUsable && !guestLocked(resumeRec.key)
     ? flatLessons.find(l => lessonKey(l) === resumeRec.key)
     : null;
   const resumeSecs = resumeItem ? (resumeRec.seconds || 0) : 0;
-  const next = (!allDone && resumeItem) ? resumeItem : upNext;
+  const next = isGuest ? flatLessons[0] : (!allDone && resumeItem) ? resumeItem : upNext;
 
   if (!next) {
     return;   // no lesson data loaded
@@ -1591,6 +1678,7 @@ function renderHero(){
 }
 
 function playByItem(item, seconds){
+  if (guestBlocked(lessonKey(item))) return;
   if (item.type === 'seminar') selectSeminar(item.si, item.pi);
   else selectLesson(item.mi, item.wi, item.di);
   pendingResumeSeconds = Math.max(0, Math.floor(seconds || 0));
@@ -1609,6 +1697,7 @@ function persistCurrentLesson(){
 }
 
 function selectSeminar(si, pi, autoPlay){
+  if (guestBlocked(`s${si}-${pi}`)) return;
   currentType = 'seminar';
   currentSi = si; currentPi = pi;
   currentMi = currentWi = currentDi = -1;
@@ -1624,6 +1713,7 @@ function selectSeminar(si, pi, autoPlay){
 }
 
 function selectLesson(mi, wi, di, autoPlay){
+  if (guestBlocked(`m${mi}-${wi}-${di}`)) return;
   currentType = 'module';
   currentMi = mi; currentWi = wi; currentDi = di;
   currentSi = currentPi = -1;
@@ -1683,6 +1773,7 @@ function selectTrackLesson(ti, li, autoPlay){
   const TRACK_LIST = (typeof TRACKS !== 'undefined' && TRACKS) || [];
   const lesson = TRACK_LIST?.[ti]?.lessons?.[li];
   if (!lesson) { console.warn('[selectTrackLesson] no lesson at', { ti, li }); return; }
+  if (guestBlocked(`m${lesson.mi}-${lesson.wi}-${lesson.di}`)) return;
   selectLesson(lesson.mi, lesson.wi, lesson.di, false);
   const day = MODULES?.[lesson.mi]?.weeks?.[lesson.wi]?.days?.[lesson.di];
   applyVariantParam(day, lesson.variantIndex);
@@ -1903,7 +1994,7 @@ window.bwcPlayer = {
 /** מוצא שיעור לפי מפתח (m{mi}-{wi}-{di} / s{si}-{pi}) ובוחר אותו. */
 function selectLessonByKey(key){
   const item = flatLessons.find(l => lessonKey(l) === key);
-  if (!item) return false;
+  if (!item || guestBlocked(key)) return false;
   if (item.type === 'seminar') selectSeminar(item.si, item.pi);
   else selectLesson(item.mi, item.wi, item.di);
   return true;
@@ -2486,7 +2577,7 @@ function restoreCurrentLesson(){
   isRestoringResume = true;
   try {
     const rec = window.bwcResume ? window.bwcResume.get() : null;
-    if (rec && selectLessonByKey(rec.key)) {
+    if (rec && !guestLocked(rec.key) && selectLessonByKey(rec.key)) {
       applyVariantIndex(rec.variant);
       pendingResumeSeconds = rec.seconds || 0;
       return true;
@@ -2495,6 +2586,7 @@ function restoreCurrentLesson(){
     const raw = localStorage.getItem('bwc_current_lesson');
     if (!raw) return false;
     const s = JSON.parse(raw);
+    if (s && guestLocked(s.type === 'seminar' ? `s${s.si}-${s.pi}` : `m${s.mi}-${s.wi}-${s.di}`)) return false;
     if (s && s.type === 'module'
         && Number.isInteger(s.mi) && Number.isInteger(s.wi) && Number.isInteger(s.di)
         && MODULES[s.mi] && MODULES[s.mi].weeks[s.wi] && MODULES[s.mi].weeks[s.wi].days[s.di]) {
@@ -2540,6 +2632,8 @@ function formatResumeTime(seconds){
 // ===== Init =====
 document.addEventListener('DOMContentLoaded', () => {
   buildFlat();
+  document.body.classList.toggle('is-guest', isGuest);
+  document.getElementById('guestDialogMore').textContent = document.getElementById('guestJoinMore').textContent = flatLessons.length - 1;
   // Deep link ב-hash קודם לשיעור השמור: #lesson=m0-1-0&tab=practice
   const hashLesson = window.LessonTabs ? window.LessonTabs.hashLesson() : null;
   // `&t=<seconds>` (+ optional `&v=<variant>`) come from a note in "המסמכים שלי":
@@ -2576,6 +2670,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('bwc:auth-change', (ev) => {
     const user = ev && ev.detail && ev.detail.user;
     applyAuthState(user);
+    setGuest(!user);
   });
   // 2026-08-07: sync-localstorage.js מושך מהשרת וממזג אחרי ההתחברות (אסינכרוני,
   // מסתיים אחרי bwc:auth-change). בלי זה, לומד שנכנס ממכשיר חדש היה רואה 0 שיעורים
@@ -2628,7 +2723,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.bwcAuth && typeof window.bwcAuth.getUser === 'function') {
       applyAuthState(window.bwcAuth.getUser());
       if (typeof window.bwcAuth.ready === 'function') {
-        window.bwcAuth.ready().then(() => applyAuthState(window.bwcAuth.getUser()));
+        window.bwcAuth.ready().then(() => { applyAuthState(window.bwcAuth.getUser()); setGuest(!window.bwcAuth.getUser()); });
       }
     } else if (authInitRetries++ < 25) {
       setTimeout(tryInit, 200);
@@ -2664,7 +2759,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const mod = MODULES[mi];
       if (wi < mod.weeks.length && di < mod.weeks[wi].days.length) {
         selectLesson(mi, wi, di);
-        deepLinkApplied = true;
+        deepLinkApplied = !!currentType;
         // `&v=` picks a specific instructor variant (e.g. the Tamar cut of a
         // lesson that also has a Tzvika cut). Without it selectLesson always
         // lands on variant 0, so the curated tracks could never open their own
@@ -2678,7 +2773,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pi = parseInt(params.get('part') || '0');
     if (si >= 0 && si < SEMINARS.length && pi < SEMINARS[si].parts.length) {
       selectSeminar(si, pi);
-      deepLinkApplied = true;
+      deepLinkApplied = !!currentType;
     }
   }
   // A deep link is used once: a reload later stays on the lesson the learner moved to.
