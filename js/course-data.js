@@ -216,7 +216,7 @@ const MODULES = [
                     { title: 'לבנות מוצר שמשנה חיים', seq: 'יום 1', videoId: 'ETn7F5k0NV8', origVideoId: 'zvGGZxBf6BE' },
                     { title: 'לזהות את האמונות שהמוצר צריך לשנות', seq: 'יום 2', videoId: 'goopjU8_iII', origVideoId: 'JAnDd7SXpWE' },
                     { title: 'לזהות את הבור המוטיבציוני שלך', seq: 'יום 3', videoId: 'Ir_aGNCMLdg', origVideoId: 'OpiNVVxPpfU' },
-                    { title: 'לצור חווייה משנת זהות במוצר', seq: 'יום 4', videoId: '4cP64cEdDA0' },
+                    { title: 'לצור חווייה משנת זהות במוצר', seq: 'יום 4', videoId: 'IXitG9xIKa4', origVideoId: '4cP64cEdDA0' },
                     { title: 'לזהות את הנטייה שגומרת את העסק', seq: 'יום 5', videoId: 'FR2il4NCMHE' }
                 ]
             },
