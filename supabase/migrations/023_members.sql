@@ -170,6 +170,7 @@ END $$;
 
 -- 7. The bot. It never gets a database key: it sends its own token, the database knows only
 --    the SHA-256 of it, and one function decides what may be done. Cancel: set revoked_at.
+CREATE EXTENSION IF NOT EXISTS pg_net;
 CREATE SCHEMA IF NOT EXISTS bot;
 REVOKE ALL ON SCHEMA bot FROM PUBLIC, anon, authenticated;
 CREATE TABLE IF NOT EXISTS bot.tokens (
@@ -220,18 +221,16 @@ BEGIN
   em := pg_catalog.lower(pg_catalog.left(pg_catalog.btrim(coalesce(a ->> 'email', '')), 254));
   IF p_tool IN ('find_member', 'member_activity', 'confirm_phone', 'add_feedback', 'login_help') OR (p_tool = 'send_login_link' AND em = '') THEN
     IF ph IS NULL THEN out := '{"error":"bad_phone"}';
-    ELSE -- never guess between two accounts with one number: only a single verified one wins
-      SELECT CASE WHEN count(*) = 1 THEN (pg_catalog.array_agg(x.id))[1]
-                  WHEN count(*) FILTER (WHERE x.phone_verified) = 1 THEN (pg_catalog.array_agg(x.id) FILTER (WHERE x.phone_verified))[1] END,
-             CASE WHEN count(*) = 0 THEN '{"found":false}'::jsonb
-                  WHEN count(*) > 1 AND count(*) FILTER (WHERE x.phone_verified) <> 1 THEN '{"error":"several_members_with_this_phone"}'::jsonb END
+    ELSE -- never guess between two accounts with one number
+      SELECT CASE WHEN count(*) = 1 THEN (pg_catalog.array_agg(x.id))[1] END,
+             CASE WHEN count(*) = 0 THEN '{"found":false}'::jsonb WHEN count(*) > 1 THEN '{"error":"several_members_with_this_phone"}'::jsonb END
         INTO m, out FROM bot.members x WHERE x.phone = ph;
     END IF;
   END IF;
 
   IF out IS NOT NULL THEN NULL;
   ELSIF p_tool = 'find_member' THEN
-    SELECT pg_catalog.jsonb_build_object('found', true, 'member', pg_catalog.to_jsonb(x) - 'id') INTO out FROM bot.members x WHERE x.id = m;
+    SELECT pg_catalog.jsonb_build_object('found', true, 'member', (pg_catalog.to_jsonb(x) - 'id') || CASE WHEN sc = 'owner' THEN '{}' ELSE pg_catalog.jsonb_build_object('full_name', pg_catalog.split_part(coalesce(x.full_name, ''), ' ', 1)) END::jsonb) INTO out FROM bot.members x WHERE x.id = m;
   ELSIF p_tool = 'member_activity' THEN
     SELECT pg_catalog.jsonb_build_object('found', true, 'lessons', coalesce(pg_catalog.jsonb_agg(z), '[]')) INTO out FROM (
       SELECT c.title AS course, l.title AS lesson, w.ord AS lesson_number, pg_catalog.round(w.watched / 60.0, 1) AS minutes_watched,
@@ -244,14 +243,25 @@ BEGIN
       'signs_in_with', (SELECT coalesce(pg_catalog.jsonb_agg(DISTINCT CASE i.provider WHEN 'email' THEN 'password' ELSE i.provider END), '[]') FROM auth.identities i WHERE i.user_id = m),
       'email_hint', pg_catalog.left(u.email, 2) || '***@' || pg_catalog.split_part(u.email, '@', 2),
       'email_confirmed', u.email_confirmed_at IS NOT NULL, 'last_sign_in', u.last_sign_in_at) INTO out FROM auth.users u WHERE u.id = m;
-  ELSIF p_tool = 'send_login_link' THEN -- the endpoint sends it to the registered address only; the reply never says whether an address is registered
+  ELSIF p_tool = 'send_login_link' THEN
+    -- The database itself asks the site's sign-in service for a "forgot password" mail (the public key every page carries).
+    -- The address never leaves the database, and the reply never says whether an address is registered.
     IF em <> '' THEN m := NULL; END IF;
-    SELECT pg_catalog.lower(u.email) INTO body FROM auth.users u WHERE CASE WHEN em = '' THEN u.id = m ELSE pg_catalog.lower(u.email) = em END;
-    eh := pg_catalog.encode(pg_catalog.sha256(pg_catalog.convert_to(coalesce(body, em), 'UTF8')), 'hex');
-    IF (SELECT count(*) FROM bot.calls c WHERE c.email_hash = eh AND c.at > now() - interval '1 day') >= 3
-      OR (SELECT count(*) FROM bot.calls c WHERE c.email_hash IS NOT NULL AND c.at > now() - interval '1 hour') >= 30
-    THEN out := '{"error":"too_many_links_today"}'; eh := NULL;
-    ELSE out := pg_catalog.jsonb_build_object('send_to', body); END IF;
+    SELECT u.id, pg_catalog.lower(u.email) INTO m, body FROM auth.users u JOIN bot.members x ON x.id = u.id
+      WHERE CASE WHEN em = '' THEN u.id = m ELSE pg_catalog.lower(u.email) = em END;
+    out := '{"done":true,"note":"If this person is registered, a link is on its way to the registered email. Check the spam folder too."}';
+    IF body IS NOT NULL THEN
+      PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('library_bot_mail')); -- one shared limit for all tokens
+      eh := pg_catalog.encode(pg_catalog.sha256(pg_catalog.convert_to(body, 'UTF8')), 'hex');
+      IF (SELECT count(*) FROM bot.calls c WHERE c.email_hash = eh AND c.at > now() - interval '1 day') >= 3
+        OR (SELECT count(*) FROM bot.calls c WHERE c.email_hash IS NOT NULL AND c.at > now() - interval '1 hour') >= 30
+      THEN eh := NULL; IF em = '' THEN out := '{"error":"too_many_links_today"}'; END IF;
+      ELSE
+        PERFORM net.http_post(url := 'https://hiosnmkszdktirpfzjqi.supabase.co/auth/v1/recover?redirect_to=https%3A%2F%2Fbusiness-without-competitors.vercel.app%2Fpages%2Freset-password.html',
+          body := pg_catalog.jsonb_build_object('email', body),
+          headers := '{"Content-Type":"application/json","apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhpb3NubWtzemRrdGlycGZ6anFpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0MjkyNzksImV4cCI6MjA5NDAwNTI3OX0.05RyNeLVWLXDMUVBV-C7kq2e0hamg5oQttMiKp8UaMQ"}'::jsonb);
+      END IF;
+    END IF;
   ELSIF p_tool = 'list_courses' THEN
     SELECT pg_catalog.jsonb_build_object('courses', coalesce(pg_catalog.jsonb_agg(z ORDER BY z.ready DESC, z.title), '[]')) INTO out FROM (
       SELECT c.title, c.subtitle, c.author AS based_on, NOT c.soon AS ready,
@@ -269,7 +279,7 @@ BEGIN
   ELSIF p_tool = 'set_member_phone' THEN
     IF ph IS NULL THEN out := '{"error":"bad_phone"}';
     ELSE
-      UPDATE public.profiles p SET phone = ph, phone_at = now(), phone_verified_at = NULL FROM auth.users u
+      UPDATE public.profiles p SET phone = ph, phone_at = now(), phone_verified_at = NULL, wa_ok = false, wa_ok_at = NULL FROM auth.users u
         WHERE u.id = p.id AND pg_catalog.lower(u.email) = em AND p.role IS DISTINCT FROM 'admin' RETURNING p.id INTO m;
       out := pg_catalog.jsonb_build_object('found', m IS NOT NULL, 'saved', m IS NOT NULL);
     END IF;

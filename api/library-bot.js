@@ -42,17 +42,7 @@ async function callDb(token, name, args) {
   return r.json();
 }
 
-// The same "forgot password" request the site itself makes. The full address never goes back to the bot.
-async function sendLink(to) {
-  const back = encodeURIComponent('https://business-without-competitors.vercel.app/pages/reset-password.html');
-  const r = await fetch(`${DB.split('/rest/')[0]}/auth/v1/recover?redirect_to=${back}`, {
-    method: 'POST', signal: AbortSignal.timeout(15000),
-    headers: { apikey: PUBLIC_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: to }),
-  });
-  if (!r.ok) throw new Error('mail');
-}
-
-export function createHandler(call = callDb, mail = sendLink) {
+export function createHandler(call = callDb) {
   return async function handler(req, res) {
     const send = (status, body) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.end(body ? JSON.stringify(body) : ''); };
     const rpcError = (status, id, code, message) => send(status, { jsonrpc: '2.0', id: id ?? null, error: { code, message } });
@@ -88,11 +78,6 @@ export function createHandler(call = callDb, mail = sendLink) {
     try {
       const data = await call(m[1], p.name, args);
       if (data?.error === 'unauthorized') return unauthorized();
-      if (p.name === 'send_login_link' && data && 'send_to' in data) {
-        // a failure is reported the same way for everyone who asks by phone; by email it stays neutral
-        if (data.send_to) try { await mail(data.send_to); } catch { if (!args.email) return say({ error: 'mail_not_sent' }, true); }
-        return say({ done: true, note: 'If this person is registered, a link is on its way to the registered email. Check the spam folder too.' });
-      }
       return say(data, !!data?.error);
     } catch { return say({ error: 'temporarily_unavailable' }, true); }
   };

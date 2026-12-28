@@ -4,10 +4,11 @@
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MIG = (n) => fs.readFileSync(path.join(ROOT, 'supabase', 'migrations', n), 'utf8');
+const MIG = (n) => fs.readFileSync(path.join(ROOT, 'supabase', 'migrations', n), 'utf8').replace(/CREATE EXTENSION[^;]*pg_net;/, ''); // net.http_post is a stub here
 const dir = process.argv[2] || path.join(os.tmpdir(), 'bnc-pglite');
 const { PGlite } = await import(pathToFileURL(path.join(dir, 'node_modules/@electric-sql/pglite/dist/index.js')).href);
 const db = new PGlite();
+await db.exec(`CREATE SCHEMA net; CREATE TABLE net.sent (url text, body jsonb, headers jsonb); CREATE FUNCTION net.http_post(url text, body jsonb, headers jsonb) RETURNS bigint LANGUAGE sql AS 'INSERT INTO net.sent VALUES ($1,$2,$3) RETURNING 1::bigint';`);
 await db.exec(`CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN; CREATE SCHEMA auth;
 CREATE TABLE auth.users (id uuid PRIMARY KEY, email text, raw_user_meta_data jsonb, email_confirmed_at timestamptz, last_sign_in_at timestamptz);
 CREATE TABLE auth.identities (user_id uuid, provider text);
@@ -94,9 +95,11 @@ await db.exec(`UPDATE public.profiles SET phone=NULL WHERE id='${U(3)}'`);
   const h = await bot('login_help', { phone: '0501234568' }, T2);
   ok(h.found && h.signs_in_with.length === 2 && h.email_hint === 'a@***@x.test' && !JSON.stringify(h).includes('"a@x.test"'), 'login help: way in, masked email');
   const c = (await bot('list_courses', {}, T2)).courses; ok(c.length === 2 && c.find((x) => x.ready).link.endsWith('?c=open') && !c.find((x) => !x.ready).lessons, 'courses: open and soon, never private');
-  ok((await bot('send_login_link', { phone: '0501234568' }, T2)).send_to === 'a@x.test' && (await bot('send_login_link', { email: 'A@x.test' }, T2)).send_to === 'a@x.test', 'link by phone or email');
-  await bot('send_login_link', { email: 'a@x.test' }); ok((await bot('send_login_link', { phone: '0501234568' }, T2)).error === 'too_many_links_today', 'three links a day');
-  ok((await bot('send_login_link', { email: 'no@x.test' }, T2)).send_to === null, 'unknown address: nobody to send to');
+  const mails = async () => (await q('SELECT body FROM net.sent')).map((x) => x.body.email);
+  const l1 = await bot('send_login_link', { phone: '0501234568' }, T2), l2 = await bot('send_login_link', { email: 'A@x.test' }, T2), l0 = await bot('send_login_link', { email: 'no@x.test' }, T2), la = await bot('send_login_link', { email: 'adm@x.test' }, T2);
+  ok(l1.done && JSON.stringify(l1) === JSON.stringify(l2) && JSON.stringify(l2) === JSON.stringify(l0) && JSON.stringify(l0) === JSON.stringify(la) && !JSON.stringify(l1).includes('@'), 'link: one answer for everybody, no address in it');
+  ok((await mails()).join() === 'a@x.test,a@x.test', 'link: mailed to the member only, never to the admin or a stranger');
+  await bot('send_login_link', { email: 'a@x.test' }); ok((await bot('send_login_link', { phone: '0501234568' }, T2)).error === 'too_many_links_today' && (await bot('send_login_link', { email: 'a@x.test' }, T2)).done && (await mails()).length === 3, 'three links a day');
   ok((await bot('search_members', { text: 'X.TEST' })).members.length >= 2 && (await bot('search_members', { text: 'adm@' })).members.length === 0, 'search: members, not the admin');
   ok((await bot('set_member_phone', { email: 'adm@x.test', phone: '0520000000' })).saved === false && (await bot('set_member_phone', { email: 'nobody@x.test', phone: '0520000000' })).saved === false, 'phone: not the admin, not unknown'); }
 ok((await bot('drop_all')).error === 'unknown_tool', 'unknown tool');
@@ -113,8 +116,4 @@ ok((await call(rpc('initialize', { protocolVersion: '2025-03-26' }))).body.resul
 ok((await call(rpc('tools/list'))).body.result.tools.length === 12 && JSON.parse((await call(rpc('tools/call', { name: 'summary', arguments: {} }))).body.result.content[0].text).n === 'summary', 'tools');
 ok((await call(rpc('tools/list'), { authorization: 'Bearer ' + T2 })).body.result.tools.length === 7, 'member token sees seven tools');
 ok((await call(rpc('tools/call', { name: 'find_member' }))).body.result.isError && (await call(rpc('tools/call', { name: 'nope' }))).body.error, 'tool errors');
-{ const sent = []; const go = async (to, args, fail) => { let b; await createHandler(async () => ({ send_to: to }), async (e) => { if (fail) throw 1; sent.push(e); })({ method: 'POST', headers: { authorization: 'Bearer ' + T }, body: rpc('tools/call', { name: 'send_login_link', arguments: args }) }, { setHeader() {}, end(x) { b = x; } }); return b; };
-  const yes = await go('a@x.test', { email: 'a@x.test' }), no = await go(null, { email: 'z@x.test' }), bad = await go('a@x.test', { email: 'a@x.test' }, true);
-  ok(yes === no && yes === bad && !yes.includes('a@x.test') && sent.length === 1, 'link by email: one answer for everybody, address never returned');
-  ok((await go('a@x.test', { phone: '1' }, true)).includes('mail_not_sent'), 'link by phone: a mail failure is reported'); }
 console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
