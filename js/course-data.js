@@ -233,7 +233,7 @@ const MODULES = [
             {
                 title: 'שבוע 3 - שבוע הטמעה אישי',
                 days: [
-                    { title: 'לזהות את המוצר שמשנה לך את החיים', seq: 'יום 1', videoId: 'G4izsR_45Wk' },
+                    { title: 'לזהות את המוצר שמשנה לך את החיים', seq: 'יום 1', videoId: 'MijQmlb0_IU', origVideoId: 'G4izsR_45Wk' },
                     { title: 'להגדיר את נקודת התיקון של הלקוח', seq: 'יום 2', videoId: '-4V3z_2H07c', origVideoId: 'F_KXh0ZZB0M' },
                     { title: 'יום 3 (צביקה)', videoId: 'xAqKguOdhgw', origVideoId: 'yhMCeGOe1YA' },
                     { title: 'להגדיר את ההרגלים האטומים של הלקוח', seq: 'יום 4', videoId: '-jUKvy6CW8A', origVideoId: 'UQge4OvcvqA' },
