@@ -223,7 +223,7 @@ const MODULES = [
             {
                 title: 'שבוע 2',
                 days: [
-                    { title: 'לזהות את מוצר משנה החיים שלך', seq: 'יום 1', videoId: 'eELg9ST93VQ' },
+                    { title: 'לזהות את מוצר משנה החיים שלך', seq: 'יום 1', videoId: 'b12fQuEeMZg', origVideoId: 'eELg9ST93VQ' },
                     { title: 'לזהות את הפיצול בין הרצונות הסותרים', seq: 'יום 2', videoId: 'SSjBYxPyLgU', origVideoId: '3bVy40j3YII' },
                     { title: 'לנסח מטרה עם שריטה לעסק', seq: 'יום 3', videoId: 'QnMY5QZBzyE', origVideoId: 'hfjk11y28m8', variants: [ { label: 'צביקה', videoId: 'hfjk11y28m8' }, { label: 'תמר', videoId: 'vuarz_Ych-M' } ] },
                     { title: 'לבנות אבני דרך בתהליך', seq: 'יום 4', videoId: 'yjZbA9zxbqU', origVideoId: 'flcxwJkJsDY' },
