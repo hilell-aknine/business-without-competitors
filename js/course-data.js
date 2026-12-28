@@ -227,7 +227,7 @@ const MODULES = [
                     { title: 'לזהות את הפיצול בין הרצונות הסותרים', seq: 'יום 2', videoId: 'SSjBYxPyLgU', origVideoId: '3bVy40j3YII' },
                     { title: 'לנסח מטרה עם שריטה לעסק', seq: 'יום 3', videoId: 'QnMY5QZBzyE', origVideoId: 'hfjk11y28m8', variants: [ { label: 'צביקה', videoId: 'hfjk11y28m8' }, { label: 'תמר', videoId: 'vuarz_Ych-M' } ] },
                     { title: 'לבנות אבני דרך בתהליך', seq: 'יום 4', videoId: 'yjZbA9zxbqU', origVideoId: 'flcxwJkJsDY' },
-                    { title: 'לבנות סולמות יציאה לבורות', seq: 'יום 5', videoId: 'noKTvTuHwmI' }
+                    { title: 'לבנות סולמות יציאה לבורות', seq: 'יום 5', videoId: 'IoN6KQHHJnA', origVideoId: 'noKTvTuHwmI' }
                 ]
             },
             {
