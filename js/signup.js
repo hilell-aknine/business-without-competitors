@@ -7,7 +7,8 @@
    so every profiles row had a NULL full_name — which is why the admin
    dashboard had nothing but UUIDs to show.
 
-   Email is the only contact field. No phone (decision, 2026-08-07).
+   Email and phone. The phone was added on 2026-12-28 (migration 023); with Google
+   sign-in it is asked once by contact-gate.js.
 
    Belt and braces: the name is also cached locally under
    `bwc_pending_profile`, and auth.js pushes it into profiles the first time a
@@ -21,7 +22,7 @@
   'use strict';
 
   var PENDING_KEY = 'bwc_pending_profile';
-  var FIELDS = ['name', 'email', 'pw', 'pw2'];
+  var FIELDS = ['name', 'phone', 'email', 'pw', 'pw2'];
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -58,6 +59,9 @@
     else if (name.length < 2) errors.name = 'השם קצר מדי.';
     else if (name.indexOf(' ') === -1) errors.name = 'שם פרטי ושם משפחה, בבקשה.';
 
+    var phone = window.bwcPhone ? window.bwcPhone(values.phone) : values.phone.trim();
+    if (!phone) errors.phone = values.phone.trim() ? 'מספר הטלפון לא נראה תקין. למשל 050-1234567.' : 'צריך מספר טלפון נייד.';
+
     var email = values.email.trim();
     if (!email) errors.email = 'צריך כתובת מייל.';
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = 'כתובת המייל לא נראית תקינה.';
@@ -68,7 +72,7 @@
     if (!values.pw2) errors.pw2 = 'צריך לאשר את הסיסמה.';
     else if (values.pw && values.pw !== values.pw2) errors.pw2 = 'הסיסמאות לא תואמות.';
 
-    return { errors: errors, clean: { name: name, email: email } };
+    return { errors: errors, clean: { name: name, email: email, phone: phone } };
   }
 
   /* ------------------------------------------------- profile backfill hook */
@@ -95,6 +99,7 @@
 
     var values = {
       name:  $('suName').value  || '',
+      phone: $('suPhone').value || '',
       email: $('suEmail').value || '',
       pw:    $('suPw').value    || '',
       pw2:   $('suPw2').value   || ''
@@ -126,7 +131,9 @@
       lsSet(PENDING_KEY, JSON.stringify({ full_name: v.clean.name }));
 
       var res = await window.bwcAuth.signUp(v.clean.email, values.pw, {
-        full_name: v.clean.name
+        full_name: v.clean.name,
+        phone: v.clean.phone,
+        wa_ok: $('suWaOk').checked
       });
 
       if (res && res.error) {

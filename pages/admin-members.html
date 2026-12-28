@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>חברי הספרייה</title><link rel="icon" href="../assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#e4ded5;color:#161d21;font:17px/1.55 Heebo,Arial,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px 16px 60px}h1{font-size:34px;line-height:1.1;margin:0 0 16px;font-weight:800}a{color:#8a3512}
+[hidden]{display:none!important}#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:20px}
+#stats div{background:#fff;padding:14px;border-radius:10px}#stats b{display:block;font-size:34px;line-height:1.1}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.bar>*{font:inherit;min-height:48px;padding:0 12px;border:1px solid #8b8378;border-radius:8px;background:#fff;color:inherit}.bar input{flex:1 1 220px}
+details{background:#fff;border-radius:10px;margin-bottom:8px}summary{cursor:pointer;padding:14px;display:grid;grid-template-columns:1.3fr 1fr 1.4fr .8fr;gap:4px 12px}
+.in{padding:0 14px 14px;overflow-wrap:anywhere}blockquote{margin:10px 0;padding:10px 12px;background:#f5eadb;border-radius:8px}small{display:block;color:#4f4a43}ul{padding-inline-start:20px}
+:focus-visible{outline:3px solid #1c5fa8;outline-offset:2px}@media(max-width:650px){summary{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<h1>חברי הספרייה</h1><p id="msg">טוען…</p>
+<div id="dash" hidden><div id="stats"></div>
+<div class="bar"><input id="q" type="search" placeholder="חיפוש לפי שם, טלפון או מייל" aria-label="חיפוש"><select id="show" aria-label="מי להציג"><option value="all">כולם</option><option value="new">נרשמו ולא התחילו</option><option value="started">התחילו שיעור</option><option value="back">חזרו ביום אחר</option><option value="said">כתבו פידבק</option></select></div>
+<div id="list"></div></div>
+<p><a href="admin-users.html">ללומדים של הקורס הראשי</a> · <a href="../index.html">לספרייה</a></p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="../js/supabase-config.js" defer></script>
+<script src="../js/auth.js?v=3" defer></script><script src="../js/library-members.js" defer></script>
+</body></html>

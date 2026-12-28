@@ -12,7 +12,7 @@
    practice_stats / onboarding_answers / application_docs. A non-admin session
    gets empty arrays, not an error — so we gate on the RPC before rendering.
 
-   Contact fields: name + email only. There is no phone anywhere in this
+   Contact fields here: name + email. Phones are in library-members.js, not in this
    system (decision, 2026-08-07).
 
    ---------------------------------------------------------------------------

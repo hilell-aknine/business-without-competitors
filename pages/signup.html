@@ -212,6 +212,13 @@
                     <div class="su-err" id="errName" aria-live="polite"></div>
                 </div>
 
+                <div class="su-field" data-field="phone">
+                    <label class="su-label" for="suPhone">טלפון נייד<span class="req">*</span></label>
+                    <input class="su-input" id="suPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                           dir="ltr" required maxlength="30" placeholder="050-1234567">
+                    <div class="su-err" id="errPhone" aria-live="polite"></div>
+                </div>
+
                 <div class="su-field" data-field="email">
                     <label class="su-label" for="suEmail">מייל<span class="req">*</span></label>
                     <input class="su-input" id="suEmail" name="email" type="email" autocomplete="email"
@@ -244,6 +251,11 @@
                     <div class="su-err" id="errPw2" aria-live="polite"></div>
                 </div>
 
+                <label style="display:flex;gap:.6rem;align-items:flex-start;margin:0 0 1rem;line-height:1.5">
+                    <input type="checkbox" id="suWaOk" style="inline-size:20px;block-size:20px;flex:none;margin-top:.15rem">
+                    <span>אפשר לכתוב לי בוואטסאפ על הספרייה ולשאול מה דעתי (לא חובה)</span>
+                </label>
+
                 <button type="submit" class="su-submit" id="suSubmit">פתח חשבון</button>
                 <div class="su-status" id="suStatus" role="status" aria-live="polite"></div>
             </form>
@@ -253,7 +265,7 @@
                 <button type="button" id="suLoginLink">התחבר כאן</button>
             </div>
 
-            <p class="su-privacy">אנחנו שומרים שם ומייל בלבד. אין מספר טלפון ואין דיוור פרסומי.</p>
+            <p class="su-privacy">אנחנו שומרים שם, טלפון ומייל, ואת מה שלמדת בספרייה. הודעות בוואטסאפ נשלחות רק למי שאישר.</p>
         </section>
 
         <section class="g su-why" id="suWhy">
@@ -283,10 +295,11 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="../js/supabase-config.js" defer></script>
-    <script src="../js/auth.js?v=2" defer></script>
-    <script src="../js/auth-modal.js" defer></script>
+    <script src="../js/auth.js?v=3" defer></script>
+    <script src="../js/auth-modal.js?v=2" defer></script>
+<script src="../js/contact-gate.js" defer></script>
     <script src="../js/global-nav.js?v=8" defer></script>
-    <script src="../js/signup.js" defer></script>
+    <script src="../js/signup.js?v=2" defer></script>
     <script>
       // Google sign-up, when it is switched on; afterwards the learner lands in the library.
       document.addEventListener('DOMContentLoaded', function () {

@@ -313,3 +313,14 @@ html .pc .pc-end .pc-btn { flex: 0 0 auto; min-inline-size: min(100%, 15rem); }
 html .pc .pc-panel > .pc-end { grid-column: 1 / -1; }
 
 .pc-video--soon + .pc-lesson__head { margin-block-start: .5rem; }
+
+/* feedback under a lesson */
+html .pc #pcFeedback fieldset { margin: 0 0 1rem; padding: 0; border: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+html .pc #pcFeedback legend { padding: 0; margin-block-end: .4rem; font-weight: 700; }
+html .pc #pcFeedback fieldset label { position: relative; cursor: pointer; }
+html .pc #pcFeedback input { position: absolute; opacity: 0; }
+html .pc #pcFeedback fieldset span { display: grid; place-content: center; min-inline-size: 48px; min-block-size: 48px; padding-inline: .8rem; border: 2px solid #8a4b0f; border-radius: 10px; background: #fff; font-weight: 700; }
+html .pc #pcFeedback input:checked + span { background: #8a4b0f; color: #fff; }
+html .pc #pcFeedback input:focus-visible + span { outline: 3px solid #1c5fa8; outline-offset: 2px; }
+html .pc #pcFeedback .pc-fb__text { display: block; margin-block-end: 1rem; font-weight: 700; }
+html .pc #pcFeedback textarea { display: block; inline-size: 100%; margin-block-start: .4rem; padding: .7rem; border: 1px solid #8a4b0f; border-radius: 10px; background: #fff; color: #3a2a14; font: 400 1rem/1.6 Heebo, sans-serif; }

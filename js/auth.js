@@ -9,7 +9,7 @@
                                   auth.users.raw_user_meta_data and copied into
                                   public.profiles by handle_new_user()
                                   (migration 006). Email is the only contact
-                                  field we collect — no phone, by decision.
+                                  field we collect, with a phone since 2026-12-28 (migration 023).
      bwcAuth.signIn(email, pw)  -> Promise<{ user?, error? }>
      bwcAuth.signOut()          -> Promise<void>
      bwcAuth.onChange(cb)       -> () => void  (unsubscribe)
@@ -268,6 +268,7 @@
     var out = {};
     var name = String(meta.full_name || '').trim().replace(/\s+/g, ' ');
     if (name) out.full_name = name.slice(0, 120);
+    if (meta.phone) { out.phone = String(meta.phone).slice(0, 30); out.wa_ok = meta.wa_ok === true; } // kept by handle_new_user (migration 023)
     return Object.keys(out).length ? out : null;
   }
 

@@ -467,10 +467,48 @@
     var who = state.user && state.user.id, ord = state.current;
     return function () { if (frame.isConnected && state.user && state.user.id === who && state.current === ord) advance(); };
   }
+  // Seconds that really played go to the account every 20 seconds (migration 023). Jumps do not count.
+  function tracker(frame) {
+    var ord = state.current, course = state.course.id, who = state.user && state.user.id, last = null, played = 0, at = 0, dur = 0;
+    function flush() {
+      if (!who || played < 1 || !state.user || state.user.id !== who) return;
+      var n = Math.min(60, Math.round(played)); played -= n;
+      window.bwcSupabase.rpc('watch_ping', { p_course: course, p_ord: ord, p_played: n, p_at: Math.round(at), p_duration: Math.round(dur) }).then(function (r) { if (r && r.error && r.error.message !== 'not_signed_in') played += n; }, function () { played += n; });
+    }
+    return { flush: flush, tick: function (d) {
+      if (!d || !frame.isConnected) return;
+      var step = last === null ? 0 : d.seconds - last;
+      last = at = d.seconds; dur = d.duration || dur;
+      if (step > 0 && step < 3) played += step;
+      if (played >= 20) flush();
+    } };
+  }
+  function feedbackHtml() {
+    return '<form class="pc-join" id="pcFeedback" novalidate><h3 class="pc-join__title">איך היה השיעור?</h3>' +
+      '<fieldset><legend>ציון</legend>' + [1, 2, 3, 4, 5].map(function (n) { return '<label><input type="radio" name="r" value="' + n + '"><span>' + n + '</span></label>'; }).join('') + '<small>1 חלש, 5 מצוין</small></fieldset>' +
+      '<fieldset><legend>עשית את התרגיל של השיעור?</legend><label><input type="radio" name="did" value="1"><span>כן</span></label><label><input type="radio" name="did" value="0"><span>עוד לא</span></label></fieldset>' +
+      '<fieldset><legend>היית משלם על קורסים כאלה?</legend><label><input type="radio" name="pay" value="1"><span>כן</span></label><label><input type="radio" name="pay" value="0"><span>לא</span></label></fieldset>' +
+      '<label class="pc-fb__text">מה עבד ומה חסר?<textarea name="t" rows="3" maxlength="2000"></textarea></label>' +
+      '<div class="pc-join__row"><button type="submit" class="pc-join__go">לשלוח</button><span role="status"></span></div></form>';
+  }
+  function sendFeedback(form) {
+    var st = form.querySelector('[role=status]'), r = form.querySelector('[name=r]:checked'), pay = form.querySelector('[name=pay]:checked'), did = form.querySelector('[name=did]:checked'), b = form.querySelector('button');
+    if (!r) { st.textContent = 'צריך לבחור ציון.'; return; }
+    b.disabled = true; st.textContent = 'שולח…';
+    window.bwcSupabase.rpc('send_feedback', { p_course: state.course.id, p_ord: state.current, p_rating: +r.value, p_would_pay: pay ? pay.value === '1' : null, p_did_exercise: did ? did.value === '1' : null, p_body: form.querySelector('textarea').value }).then(function (x) {
+      if (x && x.error) throw x.error;
+      form.innerHTML = '<p role="status">תודה, זה עוזר לנו לשפר.</p>';
+    }).catch(function () { b.disabled = false; st.textContent = 'לא נשלח. נסה שוב.'; });
+  }
   function watchBunny(frame) {
     if (!window.playerjs) return; // loaded by the page before this script
     var p = new window.playerjs.Player(frame), ended = onEnd(frame);
-    p.on('ready', function () { p.on('ended', ended); });
+    var w = state.watch = tracker(frame);
+    p.on('ready', function () {
+      p.on('ended', function () { w.flush(); ended(); });
+      p.on('timeupdate', w.tick);
+      p.on('pause', w.flush);
+    });
   }
   function watchVideo() {
     ytPlayer = null;
@@ -507,6 +545,7 @@
   function select(ord, scroll, auto) {
     var l = state.byOrd[ord];
     if (!l) return;
+    if (state.watch) { state.watch.flush(); state.watch = null; }
     state.current = ord;
     // a visitor's address is left alone, so signing in opens the account's own place
     if (!state.guest) { try { history.replaceState(null, '', location.pathname + location.search + '#l=' + ord); } catch (_) { /* file:// */ } }
@@ -627,6 +666,7 @@
   function renderPanel() {
     renderTab();
     if (state.guest) { $('pcPanel').insertAdjacentHTML('beforeend', joinHtml()); return; }
+    if (state.tab === 'summary' && bunnyRef(state.byOrd[state.current])) $('pcPanel').insertAdjacentHTML('beforeend', feedbackHtml());
     var i = state.lessons.indexOf(state.byOrd[state.current]);
     if ((state.tab === 'summary' || state.tab === 'workbook') && i < state.lessons.length - 1) {
       $('pcPanel').insertAdjacentHTML('beforeend', '<div class="pc-end"><button type="button" class="pc-btn pc-btn--primary" data-next>' +
@@ -965,6 +1005,7 @@
       var b = e.target.closest('.pc-les');
       if (b) select(Number(b.getAttribute('data-ord')), window.matchMedia('(max-width: 960px)').matches);
     });
+    document.addEventListener('submit', function (e) { if (e.target.id === 'pcFeedback') { e.preventDefault(); sendFeedback(e.target); } });
     $('pcTabs').addEventListener('click', function (e) {
       var b = e.target.closest('.pc-tab');
       if (!b) return;
