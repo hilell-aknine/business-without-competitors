@@ -92,13 +92,13 @@
   }
   // "coming soon": the card is readable, the lessons are closed in the database (migration 022)
   function showSoon(title) {
-    document.title = 'בקרוב - עסק ללא מתחרים';
+    document.title = 'בקרוב · הספרייה';
     showState('<i class="fa-solid fa-lock" aria-hidden="true"></i><span id="pcSoon"></span>' +
       '<a class="pc-btn" href="../index.html">חזרה לספרייה</a>');
     $('pcSoon').textContent = (title ? '״' + title + '״ ' : 'הקורס ') + 'ייפתח בקרוב. השיעורים והסרטונים בהכנה.';
   }
   function showNotFound() {
-    document.title = 'לא נמצא - עסק ללא מתחרים';
+    document.title = 'לא נמצא · הספרייה';
     showState(
       '<i class="fa-solid fa-circle-info" aria-hidden="true"></i>' +
       '<span>הקורס לא נמצא, או שאין לחשבון הזה גישה אליו.</span>' +
@@ -303,7 +303,7 @@
   function show() {
     var c = state.course;
     document.documentElement.setAttribute('data-course', c.id);
-    document.title = c.title + ' - עסק ללא מתחרים';
+    document.title = c.title + ' · הספרייה';
     $('pcBadge').hidden = c.visibility === 'open';
     $('pcTitle').textContent = c.title;
     $('pcSub').textContent = c.subtitle || '';

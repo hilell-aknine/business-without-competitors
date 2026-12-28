@@ -8,7 +8,7 @@
  * Never cached, never even intercepted: Supabase and every other origin, anything
  * that is not a GET, /api/, admin pages, requests carrying Authorization, Range.
  */
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CODE_CACHE = 'library-code-' + CACHE_VERSION;    // pages, JS, CSS
 const IMAGE_CACHE = 'library-images-' + CACHE_VERSION; // images, fonts
 const IMAGE_LIMIT = 120;
