@@ -8,6 +8,7 @@ const PUBLIC_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSI
 const VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 
 const phone = { type: 'string', maxLength: 30, description: 'Phone in any form: 050-1234567 or 972501234567. Use the number the WhatsApp message came from.' };
+const email = { type: 'string', maxLength: 254, description: 'Full email address.' };
 const limit = { type: 'integer', minimum: 1, maximum: 200, description: 'Most rows. Default 50.' };
 const tool = (name, description, properties, required, readOnlyHint) => ({
   name, description, inputSchema: { type: 'object', properties, required, additionalProperties: false },
@@ -19,11 +20,16 @@ export const TOOLS = [
   tool('list_members', 'Members, newest first. filter: all, not_started (joined, never played a lesson), started, returned (watched on 2+ days), inactive (watched, then nothing for 7 days). Write first ONLY to members with wa_ok=true.', { filter: { type: 'string', enum: ['all', 'not_started', 'started', 'returned', 'inactive'] }, limit }, [], true),
   tool('list_feedback', 'Feedback from the site and from WhatsApp, newest first.', { limit }, [], true),
   tool('summary', 'Totals for the owner: members, new members, started, finished a lesson, came back another day, feedback, would pay.', { days: { type: 'integer', minimum: 1, maximum: 99, description: 'Period for the "new" numbers. Default 1.' } }, [], true),
+  tool('login_help', 'For someone who forgot how they signed up: whether they sign in with google or password, a masked email hint, and the last sign-in.', { phone }, ['phone'], true),
+  tool('send_login_link', 'Email a set-new-password link to the registered address. Give phone, or email when the phone is not found. The reply is the same whether or not the address is registered. At most 3 a day per person.', { phone, email }, [], false),
+  tool('list_courses', 'The courses: title, what it is based on, whether it is ready, link and lesson titles. ready=false means coming soon.', {}, [], true),
+  tool('search_members', 'Find members by part of a name or email.', { text: { type: 'string', minLength: 2, maxLength: 100 }, limit }, ['text'], true),
+  tool('set_member_phone', 'Set or correct the phone of the member with this exact email. Only when the owner asked for it.', { email, phone }, ['email', 'phone'], false),
   tool('add_feedback', 'Save what a member wrote about the library, in their own words. would_pay only if they said it themselves.', { phone, text: { type: 'string', minLength: 1, maxLength: 2000 }, rating: { type: 'integer', minimum: 1, maximum: 5 }, would_pay: { type: 'boolean' } }, ['phone', 'text'], false),
   tool('confirm_phone', 'Mark the phone as verified. Only when the member wrote to you from this very number.', { phone }, ['phone'], false),
 ];
 // Two kinds of token: 'member' for the bot that talks with members, 'owner' for the owner's private chat only.
-const MEMBER = new Set(['find_member', 'add_feedback', 'confirm_phone']);
+const MEMBER = new Set(['find_member', 'member_activity', 'login_help', 'send_login_link', 'list_courses', 'add_feedback', 'confirm_phone']);
 const NAMES = new Set(TOOLS.map((t) => t.name));
 
 async function callDb(token, name, args) {
@@ -36,7 +42,17 @@ async function callDb(token, name, args) {
   return r.json();
 }
 
-export function createHandler(call = callDb) {
+// The same "forgot password" request the site itself makes. The full address never goes back to the bot.
+async function sendLink(to) {
+  const back = encodeURIComponent('https://business-without-competitors.vercel.app/pages/reset-password.html');
+  const r = await fetch(`${DB.split('/rest/')[0]}/auth/v1/recover?redirect_to=${back}`, {
+    method: 'POST', signal: AbortSignal.timeout(15000),
+    headers: { apikey: PUBLIC_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: to }),
+  });
+  if (!r.ok) throw new Error('mail');
+}
+
+export function createHandler(call = callDb, mail = sendLink) {
   return async function handler(req, res) {
     const send = (status, body) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.end(body ? JSON.stringify(body) : ''); };
     const rpcError = (status, id, code, message) => send(status, { jsonrpc: '2.0', id: id ?? null, error: { code, message } });
@@ -72,6 +88,11 @@ export function createHandler(call = callDb) {
     try {
       const data = await call(m[1], p.name, args);
       if (data?.error === 'unauthorized') return unauthorized();
+      if (p.name === 'send_login_link' && data && 'send_to' in data) {
+        // a failure is reported the same way for everyone who asks by phone; by email it stays neutral
+        if (data.send_to) try { await mail(data.send_to); } catch { if (!args.email) return say({ error: 'mail_not_sent' }, true); }
+        return say({ done: true, note: 'If this person is registered, a link is on its way to the registered email. Check the spam folder too.' });
+      }
       return say(data, !!data?.error);
     } catch { return say({ error: 'temporarily_unavailable' }, true); }
   };

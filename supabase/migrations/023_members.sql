@@ -178,7 +178,7 @@ CREATE TABLE IF NOT EXISTS bot.tokens (
   created_at timestamptz NOT NULL DEFAULT now(), revoked_at timestamptz);
 CREATE TABLE IF NOT EXISTS bot.calls (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, label text NOT NULL, tool text NOT NULL,
-  member uuid, ok boolean NOT NULL, at timestamptz NOT NULL DEFAULT now());
+  member uuid, email_hash text, ok boolean NOT NULL, at timestamptz NOT NULL DEFAULT now());
 CREATE INDEX IF NOT EXISTS calls_label_at ON bot.calls (label, at DESC);
 ALTER TABLE bot.tokens ENABLE ROW LEVEL SECURITY;
 ALTER TABLE bot.calls ENABLE ROW LEVEL SECURITY;
@@ -199,7 +199,7 @@ WHERE p.role IS DISTINCT FROM 'admin';
 CREATE OR REPLACE FUNCTION public.library_bot(p_token text, p_tool text, p_args jsonb DEFAULT '{}'::jsonb) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path TO '' AS $$
 DECLARE
-  who text; sc text; a jsonb := coalesce(p_args, '{}'::jsonb); ph text; n integer; m uuid; out jsonb; body text; since timestamptz;
+  who text; sc text; a jsonb := coalesce(p_args, '{}'::jsonb); ph text; em text; eh text; n integer; m uuid; out jsonb; body text; since timestamptz;
 BEGIN
   SELECT t.label, t.scope INTO who, sc FROM bot.tokens t
    WHERE pg_catalog.length(p_token) BETWEEN 40 AND 200 AND t.revoked_at IS NULL
@@ -210,14 +210,15 @@ BEGIN
     THEN RETURN '{"error":"rate_limited"}'; END IF;
 
   IF p_tool = 'scope' THEN RETURN pg_catalog.jsonb_build_object('scope', sc); END IF;
-  IF sc <> 'owner' AND p_tool NOT IN ('find_member', 'add_feedback', 'confirm_phone') THEN
+  IF sc <> 'owner' AND p_tool NOT IN ('find_member', 'member_activity', 'add_feedback', 'confirm_phone', 'login_help', 'send_login_link', 'list_courses') THEN
     INSERT INTO bot.calls (label, tool, ok) VALUES (who, pg_catalog.left(coalesce(p_tool, ''), 40), false);
     RETURN '{"error":"not_allowed"}';
   END IF;
 
   n := CASE WHEN a ->> 'limit' ~ '^[0-9]{1,3}$' THEN least(greatest((a ->> 'limit')::int, 1), 200) ELSE 50 END;
   ph := public.norm_phone(a ->> 'phone');
-  IF p_tool IN ('find_member', 'member_activity', 'confirm_phone', 'add_feedback') THEN
+  em := pg_catalog.lower(pg_catalog.left(pg_catalog.btrim(coalesce(a ->> 'email', '')), 254));
+  IF p_tool IN ('find_member', 'member_activity', 'confirm_phone', 'add_feedback', 'login_help') OR (p_tool = 'send_login_link' AND em = '') THEN
     IF ph IS NULL THEN out := '{"error":"bad_phone"}';
     ELSE -- never guess between two accounts with one number: only a single verified one wins
       SELECT CASE WHEN count(*) = 1 THEN (pg_catalog.array_agg(x.id))[1]
@@ -238,6 +239,40 @@ BEGIN
       FROM public.lesson_watch w JOIN public.private_courses c ON c.id = w.course_id
       JOIN public.private_course_lessons l ON l.course_id = w.course_id AND l.ord = w.ord
       WHERE w.user_id = m ORDER BY w.last_at DESC LIMIT n) z;
+  ELSIF p_tool = 'login_help' THEN -- "I forgot how I signed up": the way in and a masked email, never the full one
+    SELECT pg_catalog.jsonb_build_object('found', true,
+      'signs_in_with', (SELECT coalesce(pg_catalog.jsonb_agg(DISTINCT CASE i.provider WHEN 'email' THEN 'password' ELSE i.provider END), '[]') FROM auth.identities i WHERE i.user_id = m),
+      'email_hint', pg_catalog.left(u.email, 2) || '***@' || pg_catalog.split_part(u.email, '@', 2),
+      'email_confirmed', u.email_confirmed_at IS NOT NULL, 'last_sign_in', u.last_sign_in_at) INTO out FROM auth.users u WHERE u.id = m;
+  ELSIF p_tool = 'send_login_link' THEN -- the endpoint sends it to the registered address only; the reply never says whether an address is registered
+    IF em <> '' THEN m := NULL; END IF;
+    SELECT pg_catalog.lower(u.email) INTO body FROM auth.users u WHERE CASE WHEN em = '' THEN u.id = m ELSE pg_catalog.lower(u.email) = em END;
+    eh := pg_catalog.encode(pg_catalog.sha256(pg_catalog.convert_to(coalesce(body, em), 'UTF8')), 'hex');
+    IF (SELECT count(*) FROM bot.calls c WHERE c.email_hash = eh AND c.at > now() - interval '1 day') >= 3
+      OR (SELECT count(*) FROM bot.calls c WHERE c.email_hash IS NOT NULL AND c.at > now() - interval '1 hour') >= 30
+    THEN out := '{"error":"too_many_links_today"}'; eh := NULL;
+    ELSE out := pg_catalog.jsonb_build_object('send_to', body); END IF;
+  ELSIF p_tool = 'list_courses' THEN
+    SELECT pg_catalog.jsonb_build_object('courses', coalesce(pg_catalog.jsonb_agg(z ORDER BY z.ready DESC, z.title), '[]')) INTO out FROM (
+      SELECT c.title, c.subtitle, c.author AS based_on, NOT c.soon AS ready,
+        CASE WHEN NOT c.soon THEN 'https://business-without-competitors.vercel.app/pages/private-course.html?c=' || c.id END AS link,
+        CASE WHEN NOT c.soon THEN (SELECT pg_catalog.jsonb_agg(l.title ORDER BY l.ord) FROM public.private_course_lessons l WHERE l.course_id = c.id) END AS lessons
+      FROM public.private_courses c WHERE c.visibility = 'open') z;
+  ELSIF p_tool = 'search_members' THEN
+    body := pg_catalog.lower(pg_catalog.btrim(coalesce(a ->> 'text', '')));
+    IF pg_catalog.length(body) < 2 THEN out := '{"error":"text_required"}';
+    ELSE SELECT pg_catalog.jsonb_build_object('members', coalesce(pg_catalog.jsonb_agg(z), '[]')) INTO out FROM (
+      SELECT x.full_name, x.phone, u.email, x.joined_at, x.last_watched_at FROM bot.members x JOIN auth.users u ON u.id = x.id
+      WHERE pg_catalog.strpos(pg_catalog.lower(coalesce(x.full_name, '')), body) > 0 OR pg_catalog.strpos(pg_catalog.lower(coalesce(u.email, '')), body) > 0
+      ORDER BY x.joined_at DESC LIMIT n) z;
+    END IF;
+  ELSIF p_tool = 'set_member_phone' THEN
+    IF ph IS NULL THEN out := '{"error":"bad_phone"}';
+    ELSE
+      UPDATE public.profiles p SET phone = ph, phone_at = now(), phone_verified_at = NULL FROM auth.users u
+        WHERE u.id = p.id AND pg_catalog.lower(u.email) = em AND p.role IS DISTINCT FROM 'admin' RETURNING p.id INTO m;
+      out := pg_catalog.jsonb_build_object('found', m IS NOT NULL, 'saved', m IS NOT NULL);
+    END IF;
   ELSIF p_tool = 'confirm_phone' THEN
     UPDATE public.profiles p SET phone_verified_at = coalesce(p.phone_verified_at, now()) WHERE p.id = m AND p.phone = ph;
     out := pg_catalog.jsonb_build_object('found', FOUND, 'saved', FOUND);
@@ -277,7 +312,7 @@ BEGIN
   ELSE out := '{"error":"unknown_tool"}';
   END IF;
 
-  INSERT INTO bot.calls (label, tool, member, ok) VALUES (who, pg_catalog.left(coalesce(p_tool, ''), 40), m, NOT (out ? 'error'));
+  INSERT INTO bot.calls (label, tool, member, email_hash, ok) VALUES (who, pg_catalog.left(coalesce(p_tool, ''), 40), m, eh, NOT (out ? 'error'));
   RETURN out;
 END $$;
 
